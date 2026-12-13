@@ -115,7 +115,7 @@ Semua akun member demo menggunakan password **`member123`** (bisa login dengan `
 
 ## 4. Melengkapi Data Profil UMKM & Gambar Toko
 
-Data identitas UMKM yang sebelumnya bernilai `xyz` (Nama Pemilik, Alamat Toko, Link Google Maps, Jam Operasional, WhatsApp, Nomor Rekening Bank, Foto QRIS Statis, dan Foto Dokumentasi Toko) **dapat diubah langsung tanpa menyentuh kode** melalui:
+Alamat outlet (`Jl. Lintas Sumatera, Bunut, Kota Kisaran Barat`), tautan Google Maps, jam buka (`Setiap Hari, 07.00 - 22.00 WIB`), nomor WhatsApp (`+62 812-6435-474`), serta contoh rekening bank sudah terpasang. Untuk melengkapi nama pemilik (masih `xyz`), mengubah rekening asli, mengganti **QRIS Statis**, atau mengunggah **Foto Outlet / Owner / Suasana Toko**, semuanya **dapat diubah langsung tanpa menyentuh kode** melalui:
 
 1. Login sebagai **Owner** (`/login` -> `owner` / `owner123`).
 2. Buka menu **Profil & Pengaturan Toko** (`/owner/profil`).

@@ -329,7 +329,6 @@ class OwnerController extends BaseController
             'maps_url'      => trim((string) $this->request->getPost('maps_url')) ?: 'xyz',
             'jam_buka'      => trim((string) $this->request->getPost('jam_buka')) ?: 'xyz',
             'no_wa'         => trim((string) $this->request->getPost('no_wa')) ?: 'xyz',
-            'no_wa_2'       => trim((string) $this->request->getPost('no_wa_2')) ?: 'xyz',
             'rekening_json' => json_encode($rekening, JSON_UNESCAPED_UNICODE),
             'updated_at'    => date('Y-m-d H:i:s'),
         ];

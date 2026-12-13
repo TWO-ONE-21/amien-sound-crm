@@ -25,13 +25,10 @@
                 <label class="block text-xs font-bold">Jam Operasional
                     <input type="text" name="jam_buka" value="<?= esc($profil['jam_buka'] ?? 'xyz', 'attr') ?>" class="<?= $input ?>">
                 </label>
-                <label class="block text-xs font-bold">WhatsApp Utama
+                <label class="block text-xs font-bold">No. WhatsApp
                     <input type="text" name="no_wa" value="<?= esc($profil['no_wa'] ?? 'xyz', 'attr') ?>" class="<?= $input ?>">
                 </label>
-                <label class="block text-xs font-bold">WhatsApp Cadangan
-                    <input type="text" name="no_wa_2" value="<?= esc($profil['no_wa_2'] ?? 'xyz', 'attr') ?>" class="<?= $input ?>">
-                </label>
-                <label class="block text-xs font-bold">Tautan Google Maps
+                <label class="block text-xs font-bold sm:col-span-2 lg:col-span-2">Tautan Google Maps
                     <input type="text" name="maps_url" value="<?= esc($profil['maps_url'] ?? 'xyz', 'attr') ?>" class="<?= $input ?>">
                 </label>
                 <label class="block text-xs font-bold sm:col-span-2 lg:col-span-3">Alamat Lengkap Toko

@@ -43,7 +43,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `keranjang_aktif` WRITE;
 /*!40000 ALTER TABLE `keranjang_aktif` DISABLE KEYS */;
 INSERT INTO `keranjang_aktif` VALUES
-(1,3,'[{\"id\":1,\"nmproduk\":\"Joran Carbon Spinning 180cm\",\"harga\":265000,\"qty\":1,\"jumlah\":265000,\"gambar\":\"joran-carbon.svg\"},{\"id\":5,\"nmproduk\":\"Essen Oplosan Amis Wangi 30ml\",\"harga\":55000,\"qty\":1,\"jumlah\":55000,\"gambar\":\"essen-galatama.svg\"}]',2,320000,'2026-12-13 20:45:39');
+(1,3,'[{\"id\":1,\"nmproduk\":\"Joran Carbon Spinning 180cm\",\"harga\":265000,\"qty\":1,\"jumlah\":265000,\"gambar\":\"joran-carbon.svg\"},{\"id\":5,\"nmproduk\":\"Essen Oplosan Amis Wangi 30ml\",\"harga\":55000,\"qty\":1,\"jumlah\":55000,\"gambar\":\"essen-galatama.svg\"}]',2,320000,'2026-12-14 00:38:47');
 /*!40000 ALTER TABLE `keranjang_aktif` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -85,12 +85,12 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `kupon` WRITE;
 /*!40000 ALTER TABLE `kupon` DISABLE KEYS */;
 INSERT INTO `kupon` VALUES
-(1,'NONMEMBER2K','Voucher Hemat Pembeli Baru & Non-Member','Potongan ringan Rp 2.000 untuk pembeli non-member kasir atau transaksi pertama.','nominal',2000,2000,20000,0,'non_member','2026-12-06','2027-06-11','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(2,'STRIKE10','Promo Umum Strike Hemat 10%','Diskon 10% (maks. Rp 25.000) untuk semua pelanggan dengan minimal belanja Rp 75.000.','persen',10,25000,75000,0,'all','2026-12-06','2027-06-11','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(3,'CHAMP15','Voucher Eksklusif Champions 15%','Apresiasi khusus member segmen Champions, diskon 15% hingga Rp 50.000.','persen',15,50000,100000,0,'champions','2026-12-06','2027-06-11','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(4,'LOYAL12','Bonus Loyal Customers 12%','Potongan 12% khusus member Loyal untuk pembelian alat pancing & essen.','persen',12,35000,80000,0,'loyal','2026-12-06','2027-06-11','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(5,'POTEN10K','Voucher Potential Loyalist Rp 10.000','Potongan langsung Rp 10.000 agar makin rutin berbelanja perlengkapan pancing.','nominal',10000,10000,60000,0,'potential','2026-12-06','2027-06-11','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(6,'WINBACK15K','Promo Kangen Mancing (At Risk)','Potongan Rp 15.000 khusus pelanggan yang sudah lama belum kembali berbelanja.','nominal',15000,15000,50000,0,'at_risk','2026-12-06','2027-06-11','Y','2026-12-13 22:45:38','2026-12-13 22:45:38');
+(1,'NONMEMBER2K','Voucher Hemat Pembeli Baru & Non-Member','Potongan ringan Rp 2.000 untuk pembeli non-member kasir atau transaksi pertama.','nominal',2000,2000,20000,0,'non_member','2026-12-07','2027-06-12','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(2,'STRIKE10','Promo Umum Strike Hemat 10%','Diskon 10% (maks. Rp 25.000) untuk semua pelanggan dengan minimal belanja Rp 75.000.','persen',10,25000,75000,0,'all','2026-12-07','2027-06-12','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(3,'CHAMP15','Voucher Eksklusif Champions 15%','Apresiasi khusus member segmen Champions, diskon 15% hingga Rp 50.000.','persen',15,50000,100000,0,'champions','2026-12-07','2027-06-12','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(4,'LOYAL12','Bonus Loyal Customers 12%','Potongan 12% khusus member Loyal untuk pembelian alat pancing & essen.','persen',12,35000,80000,0,'loyal','2026-12-07','2027-06-12','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(5,'POTEN10K','Voucher Potential Loyalist Rp 10.000','Potongan langsung Rp 10.000 agar makin rutin berbelanja perlengkapan pancing.','nominal',10000,10000,60000,0,'potential','2026-12-07','2027-06-12','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(6,'WINBACK15K','Promo Kangen Mancing (At Risk)','Potongan Rp 15.000 khusus pelanggan yang sudah lama belum kembali berbelanja.','nominal',15000,15000,50000,0,'at_risk','2026-12-07','2027-06-12','Y','2026-12-14 02:38:46','2026-12-14 02:38:46');
 /*!40000 ALTER TABLE `kupon` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -128,11 +128,11 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `members` WRITE;
 /*!40000 ALTER TABLE `members` DISABLE KEYS */;
 INSERT INTO `members` VALUES
-(1,'Salsa Nabila','salsa','salsa@member.local','081367910001','Jl. Pemancingan Raya No. 12','$2y$12$lyj.43zLmhTTa/uvHaVLo.B4ccUO0sz0zcbEf0cdsG9Vdk5Du4f2O','2026-07-26 22:45:39','2026-12-13 22:45:38',225),
-(2,'Rizky Pratama','rizky','rizky@member.local','081367910002','Jl. Kolam Galatama Blok B4','$2y$12$lyj.43zLmhTTa/uvHaVLo.B4ccUO0sz0zcbEf0cdsG9Vdk5Du4f2O','2026-08-25 22:45:39','2026-12-13 22:45:38',110),
-(3,'Dika Mahendra','dika','dika@member.local','081367910003','Jl. Dermaga Baru No. 8','$2y$12$lyj.43zLmhTTa/uvHaVLo.B4ccUO0sz0zcbEf0cdsG9Vdk5Du4f2O','2026-11-03 22:45:39','2026-12-13 22:45:38',45),
-(4,'Fajar Nugroho','fajar','fajar@member.local','081367910004','Jl. Sungai Indah No. 21','$2y$12$lyj.43zLmhTTa/uvHaVLo.B4ccUO0sz0zcbEf0cdsG9Vdk5Du4f2O','2026-09-09 22:45:39','2026-12-13 22:45:38',20),
-(5,'Bagas Saputra','bagas','bagas@member.local','081367910005','Jl. Merdeka Selatan No. 5','$2y$12$lyj.43zLmhTTa/uvHaVLo.B4ccUO0sz0zcbEf0cdsG9Vdk5Du4f2O','2026-07-16 22:45:39','2026-12-13 22:45:38',8);
+(1,'Salsa Nabila','salsa','salsa@member.local','081367910001','Jl. Pemancingan Raya No. 12','$2y$12$DGwhSNud3oLh9SqS8j8CQ.iPm68DwuftOGmMcYc0rAl67fgeAFJau','2026-07-27 02:38:47','2026-12-14 02:38:46',225),
+(2,'Rizky Pratama','rizky','rizky@member.local','081367910002','Jl. Kolam Galatama Blok B4','$2y$12$DGwhSNud3oLh9SqS8j8CQ.iPm68DwuftOGmMcYc0rAl67fgeAFJau','2026-08-26 02:38:47','2026-12-14 02:38:46',110),
+(3,'Dika Mahendra','dika','dika@member.local','081367910003','Jl. Dermaga Baru No. 8','$2y$12$DGwhSNud3oLh9SqS8j8CQ.iPm68DwuftOGmMcYc0rAl67fgeAFJau','2026-11-04 02:38:47','2026-12-14 02:38:46',45),
+(4,'Fajar Nugroho','fajar','fajar@member.local','081367910004','Jl. Sungai Indah No. 21','$2y$12$DGwhSNud3oLh9SqS8j8CQ.iPm68DwuftOGmMcYc0rAl67fgeAFJau','2026-09-10 02:38:47','2026-12-14 02:38:46',20),
+(5,'Bagas Saputra','bagas','bagas@member.local','081367910005','Jl. Merdeka Selatan No. 5','$2y$12$DGwhSNud3oLh9SqS8j8CQ.iPm68DwuftOGmMcYc0rAl67fgeAFJau','2026-07-17 02:38:47','2026-12-14 02:38:46',8);
 /*!40000 ALTER TABLE `members` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -154,7 +154,7 @@ CREATE TABLE `migrations` (
   `time` int(11) NOT NULL,
   `batch` int(11) unsigned NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=71 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=91 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -165,11 +165,11 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
 INSERT INTO `migrations` VALUES
-(66,'2026-10-27-114313','App\\Database\\Migrations\\CreateProdukTable','default','App',1797176736,1),
-(67,'2026-11-19-064610','App\\Database\\Migrations\\CreateUserTable','default','App',1797176736,1),
-(68,'2026-12-08-000001','App\\Database\\Migrations\\CreateMembers','default','App',1797176736,1),
-(69,'2026-12-08-000002','App\\Database\\Migrations\\CreatePesananTables','default','App',1797176736,1),
-(70,'2026-12-13-000001','App\\Database\\Migrations\\UpgradeAmienSoundCrmSchema','default','App',1797176737,1);
+(86,'2026-10-27-114313','App\\Database\\Migrations\\CreateProdukTable','default','App',1797190724,1),
+(87,'2026-11-19-064610','App\\Database\\Migrations\\CreateUserTable','default','App',1797190724,1),
+(88,'2026-12-08-000001','App\\Database\\Migrations\\CreateMembers','default','App',1797190724,1),
+(89,'2026-12-08-000002','App\\Database\\Migrations\\CreatePesananTables','default','App',1797190724,1),
+(90,'2026-12-13-000001','App\\Database\\Migrations\\UpgradeAmienSoundCrmSchema','default','App',1797190724,1);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -205,9 +205,9 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `notifikasi` WRITE;
 /*!40000 ALTER TABLE `notifikasi` DISABLE KEYS */;
 INSERT INTO `notifikasi` VALUES
-(1,'admin',NULL,'Stok Menipis: Kail Carbon Chinu Ring No. 7 (Isi 12)','Tersisa 4 pcs (batas minimum 6 pcs). Segera lakukan restock.','admin/produk','warning',0,'2026-12-13 22:45:38'),
-(2,'owner',NULL,'Stok Menipis: Senar PE Braided X8 100m (18lb)','Tersisa 3 pcs (batas minimum 5 pcs). Segera lakukan restock.','owner/produk','warning',0,'2026-12-13 22:45:38'),
-(3,'member',1,'Pesanan Sedang Dikirim','Pesanan terbaru Anda sedang diantar kurir. Klik Pesanan Diterima jika sudah sampai.','pesanan','info',0,'2026-12-13 22:45:38');
+(1,'admin',NULL,'Stok Menipis: Kail Carbon Chinu Ring No. 7 (Isi 12)','Tersisa 4 pcs (batas minimum 6 pcs). Segera lakukan restock.','admin/produk','warning',0,'2026-12-14 02:38:46'),
+(2,'owner',NULL,'Stok Menipis: Senar PE Braided X8 100m (18lb)','Tersisa 3 pcs (batas minimum 5 pcs). Segera lakukan restock.','owner/produk','warning',0,'2026-12-14 02:38:46'),
+(3,'member',1,'Pesanan Sedang Dikirim','Pesanan terbaru Anda sedang diantar kurir. Klik Pesanan Diterima jika sudah sampai.','pesanan','info',0,'2026-12-14 02:38:46');
 /*!40000 ALTER TABLE `notifikasi` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -262,27 +262,27 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `pesanan` WRITE;
 /*!40000 ALTER TABLE `pesanan` DISABLE KEYS */;
 INSERT INTO `pesanan` VALUES
-(1,'AMS-20260805-001',1,'Salsa Nabila',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Pemancingan Raya No. 12','Pesanan online','transfer','bca',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','STRIKE10',555000,25000,0,535000,53,'2026-08-05 22:45:39','2026-08-05 22:45:39','2026-08-05 22:45:39','2026-08-05 22:45:39'),
-(2,'AMS-20260902-002',1,'Salsa Nabila',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','qris',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,185000,0,0,185000,18,'2026-09-02 22:45:39','2026-09-02 22:45:39','2026-09-02 22:45:39','2026-09-02 22:45:39'),
-(3,'AMS-20260926-003',1,'Salsa Nabila',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,401000,0,0,401000,40,'2026-09-26 22:45:39','2026-09-26 22:45:39','2026-09-26 22:45:39','2026-09-26 22:45:39'),
-(4,'AMS-20261022-004',1,'Salsa Nabila',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Pemancingan Raya No. 12','Pesanan online','transfer','bri',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,345000,0,0,350000,35,'2026-10-22 22:45:39','2026-10-22 22:45:39','2026-10-22 22:45:39','2026-10-22 22:45:39'),
-(5,'AMS-20261109-005',1,'Salsa Nabila',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','qris',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,224000,0,0,224000,22,'2026-11-09 22:45:39','2026-11-09 22:45:39','2026-11-09 22:45:39','2026-11-09 22:45:39'),
-(6,'AMS-20261125-006',1,'Salsa Nabila',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,215000,0,0,215000,21,'2026-11-25 22:45:39','2026-11-25 22:45:39','2026-11-25 22:45:39','2026-11-25 22:45:39'),
-(7,'AMS-20261205-007',1,'Salsa Nabila',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Pemancingan Raya No. 12','Pesanan online','transfer','mandiri',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','CHAMP15',375000,45000,0,335000,33,'2026-12-05 22:45:39','2026-12-05 22:45:39','2026-12-05 22:45:39','2026-12-05 22:45:39'),
-(8,'AMS-20261211-008',1,'Salsa Nabila',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Pemancingan Raya No. 12','Pesanan online','qris',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,358000,0,0,363000,36,'2026-12-11 22:45:39','2026-12-11 22:45:39','2026-12-11 22:45:39','2026-12-11 22:45:39'),
-(9,'AMS-20261213-009',1,'Salsa Nabila',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Pemancingan Raya No. 12','Pesanan online','transfer','bca',NULL,'paid','Dikirim','Kurir sedang mengantar pesanan perlengkapan pancing ke alamat Anda.',NULL,140000,0,0,145000,14,'2026-12-13 22:45:39','2026-12-13 22:45:39',NULL,'2026-12-13 22:45:39'),
-(10,'AMS-20260904-010',2,'Rizky Pratama',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Kolam Galatama Blok B4','Pesanan online','transfer','bri',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,301000,0,0,306000,30,'2026-09-04 22:45:39','2026-09-04 22:45:39','2026-09-04 22:45:39','2026-09-04 22:45:39'),
-(11,'AMS-20261006-011',2,'Rizky Pratama',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,186000,0,0,186000,18,'2026-10-06 22:45:39','2026-10-06 22:45:39','2026-10-06 22:45:39','2026-10-06 22:45:39'),
-(12,'AMS-20261101-012',2,'Rizky Pratama',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','qris',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','LOYAL12',290000,20000,0,270000,27,'2026-11-01 22:45:39','2026-11-01 22:45:39','2026-11-01 22:45:39','2026-11-01 22:45:39'),
-(13,'AMS-20261119-013',2,'Rizky Pratama',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Kolam Galatama Blok B4','Pesanan online','transfer','bca',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,140000,0,0,145000,14,'2026-11-19 22:45:39','2026-11-19 22:45:39','2026-11-19 22:45:39','2026-11-19 22:45:39'),
-(14,'AMS-20261203-014',2,'Rizky Pratama',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','qris',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,140000,0,0,140000,14,'2026-12-03 22:45:39','2026-12-03 22:45:39','2026-12-03 22:45:39','2026-12-03 22:45:39'),
-(15,'AMS-20261108-015',3,'Dika Mahendra',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','NONMEMBER2K',86000,2000,0,84000,8,'2026-11-08 22:45:39','2026-11-08 22:45:39','2026-11-08 22:45:39','2026-11-08 22:45:39'),
-(16,'AMS-20261121-016',3,'Dika Mahendra',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Dermaga Baru No. 8','Pesanan online','transfer','mandiri',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,123000,0,0,128000,12,'2026-11-21 22:45:39','2026-11-21 22:45:39','2026-11-21 22:45:39','2026-11-21 22:45:39'),
-(17,'AMS-20261128-017',3,'Dika Mahendra',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','POTEN10K',115000,10000,0,105000,10,'2026-11-28 22:45:39','2026-11-28 22:45:39','2026-11-28 22:45:39','2026-11-28 22:45:39'),
-(18,'AMS-20260919-018',4,'Fajar Nugroho',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,265000,0,0,265000,26,'2026-09-19 22:45:39','2026-09-19 22:45:39','2026-09-19 22:45:39','2026-09-19 22:45:39'),
-(19,'AMS-20261026-019',4,'Fajar Nugroho',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,105000,0,0,105000,10,'2026-10-26 22:45:39','2026-10-26 22:45:39','2026-10-26 22:45:39','2026-10-26 22:45:39'),
-(20,'AMS-20260820-020',5,'Bagas Saputra',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,68000,0,0,68000,6,'2026-08-20 22:45:39','2026-08-20 22:45:39','2026-08-20 22:45:39','2026-08-20 22:45:39'),
-(21,'AMS-20261210-021',NULL,'Pembeli Umum Kasir',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','NONMEMBER2K',65000,2000,0,63000,6,'2026-12-10 22:45:39','2026-12-10 22:45:39','2026-12-10 22:45:39','2026-12-10 22:45:39');
+(1,'AMS-20260806-001',1,'Salsa Nabila',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Pemancingan Raya No. 12','Pesanan online','transfer','bca',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','STRIKE10',555000,25000,0,535000,53,'2026-08-06 02:38:47','2026-08-06 02:38:47','2026-08-06 02:38:47','2026-08-06 02:38:47'),
+(2,'AMS-20260903-002',1,'Salsa Nabila',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','qris',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,185000,0,0,185000,18,'2026-09-03 02:38:47','2026-09-03 02:38:47','2026-09-03 02:38:47','2026-09-03 02:38:47'),
+(3,'AMS-20260927-003',1,'Salsa Nabila',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,401000,0,0,401000,40,'2026-09-27 02:38:47','2026-09-27 02:38:47','2026-09-27 02:38:47','2026-09-27 02:38:47'),
+(4,'AMS-20261023-004',1,'Salsa Nabila',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Pemancingan Raya No. 12','Pesanan online','transfer','bri',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,345000,0,0,350000,35,'2026-10-23 02:38:47','2026-10-23 02:38:47','2026-10-23 02:38:47','2026-10-23 02:38:47'),
+(5,'AMS-20261110-005',1,'Salsa Nabila',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','qris',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,224000,0,0,224000,22,'2026-11-10 02:38:47','2026-11-10 02:38:47','2026-11-10 02:38:47','2026-11-10 02:38:47'),
+(6,'AMS-20261126-006',1,'Salsa Nabila',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,215000,0,0,215000,21,'2026-11-26 02:38:47','2026-11-26 02:38:47','2026-11-26 02:38:47','2026-11-26 02:38:47'),
+(7,'AMS-20261206-007',1,'Salsa Nabila',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Pemancingan Raya No. 12','Pesanan online','transfer','mandiri',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','CHAMP15',375000,45000,0,335000,33,'2026-12-06 02:38:47','2026-12-06 02:38:47','2026-12-06 02:38:47','2026-12-06 02:38:47'),
+(8,'AMS-20261212-008',1,'Salsa Nabila',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Pemancingan Raya No. 12','Pesanan online','qris',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,358000,0,0,363000,36,'2026-12-12 02:38:47','2026-12-12 02:38:47','2026-12-12 02:38:47','2026-12-12 02:38:47'),
+(9,'AMS-20261214-009',1,'Salsa Nabila',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Pemancingan Raya No. 12','Pesanan online','transfer','bca',NULL,'paid','Dikirim','Kurir sedang mengantar pesanan perlengkapan pancing ke alamat Anda.',NULL,140000,0,0,145000,14,'2026-12-14 02:38:47','2026-12-14 02:38:47',NULL,'2026-12-14 02:38:47'),
+(10,'AMS-20260905-010',2,'Rizky Pratama',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Kolam Galatama Blok B4','Pesanan online','transfer','bri',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,301000,0,0,306000,30,'2026-09-05 02:38:47','2026-09-05 02:38:47','2026-09-05 02:38:47','2026-09-05 02:38:47'),
+(11,'AMS-20261007-011',2,'Rizky Pratama',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,186000,0,0,186000,18,'2026-10-07 02:38:47','2026-10-07 02:38:47','2026-10-07 02:38:47','2026-10-07 02:38:47'),
+(12,'AMS-20261102-012',2,'Rizky Pratama',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','qris',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','LOYAL12',290000,20000,0,270000,27,'2026-11-02 02:38:47','2026-11-02 02:38:47','2026-11-02 02:38:47','2026-11-02 02:38:47'),
+(13,'AMS-20261120-013',2,'Rizky Pratama',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Kolam Galatama Blok B4','Pesanan online','transfer','bca',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,140000,0,0,145000,14,'2026-11-20 02:38:47','2026-11-20 02:38:47','2026-11-20 02:38:47','2026-11-20 02:38:47'),
+(14,'AMS-20261204-014',2,'Rizky Pratama',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','qris',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,140000,0,0,140000,14,'2026-12-04 02:38:47','2026-12-04 02:38:47','2026-12-04 02:38:47','2026-12-04 02:38:47'),
+(15,'AMS-20261109-015',3,'Dika Mahendra',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','NONMEMBER2K',86000,2000,0,84000,8,'2026-11-09 02:38:47','2026-11-09 02:38:47','2026-11-09 02:38:47','2026-11-09 02:38:47'),
+(16,'AMS-20261122-016',3,'Dika Mahendra',NULL,'online','antar','Kurir Hemat Lokal (Estimasi 30–45 mnt)',5000,'Jl. Dermaga Baru No. 8','Pesanan online','transfer','mandiri',NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,123000,0,0,128000,12,'2026-11-22 02:38:47','2026-11-22 02:38:47','2026-11-22 02:38:47','2026-11-22 02:38:47'),
+(17,'AMS-20261129-017',3,'Dika Mahendra',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','POTEN10K',115000,10000,0,105000,10,'2026-11-29 02:38:47','2026-11-29 02:38:47','2026-11-29 02:38:47','2026-11-29 02:38:47'),
+(18,'AMS-20260920-018',4,'Fajar Nugroho',NULL,'online','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Pesanan online','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,265000,0,0,265000,26,'2026-09-20 02:38:47','2026-09-20 02:38:47','2026-09-20 02:38:47','2026-09-20 02:38:47'),
+(19,'AMS-20261027-019',4,'Fajar Nugroho',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,105000,0,0,105000,10,'2026-10-27 02:38:47','2026-10-27 02:38:47','2026-10-27 02:38:47','2026-10-27 02:38:47'),
+(20,'AMS-20260821-020',5,'Bagas Saputra',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.',NULL,68000,0,0,68000,6,'2026-08-21 02:38:47','2026-08-21 02:38:47','2026-08-21 02:38:47','2026-08-21 02:38:47'),
+(21,'AMS-20261211-021',NULL,'Pembeli Umum Kasir',NULL,'kasir','pickup',NULL,0,'Ambil langsung di Toko Pancing Amien Sound','Transaksi kasir langsung','cod',NULL,NULL,'paid','Selesai','Pesanan selesai diterima pelanggan.','NONMEMBER2K',65000,2000,0,63000,6,'2026-12-11 02:38:47','2026-12-11 02:38:47','2026-12-11 02:38:47','2026-12-11 02:38:47');
 /*!40000 ALTER TABLE `pesanan` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -398,14 +398,14 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `produk` WRITE;
 /*!40000 ALTER TABLE `produk` DISABLE KEYS */;
 INSERT INTO `produk` VALUES
-(1,'TP-001','Joran Carbon Spinning 180cm','Joran','180cm | Action Medium | Carbon Hollow','Galatama','180cm','Hitam Merah',265000,14,5,'Joran carbon ringan dan kuat, cocok untuk strike ikan mas dan patin di kolam galatama.','joran-carbon.svg','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(2,'TP-002','Reel Spinning Power Handle 3000','Reel','Size 3000 | 8+1 Ball Bearing | Gear 5.2:1','Galatama','3000','Gunmetal',290000,10,4,'Reel putaran halus dengan drag kuat dan spool aluminium anti karat.','reel-spinning.svg','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(3,'TP-003','Kail Carbon Chinu Ring No. 7 (Isi 12)','Kail','No. 7 | Baja Carbon | Isi 12 pcs','Target Ikan Mas','No. 7','Hitam',18000,4,6,'Mata kail tajam dan lentur untuk ikan mas dan bawal harian maupun lomba.','kail-carbon.svg','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(4,'TP-004','Senar PE Braided X8 100m (18lb)','Senar','100m | 18lb | 0.18mm | X8 Braided','Kolam','100m','Hijau Lumut',68000,3,5,'Senar PE halus, anti keriting, dan tahan gesekan untuk tarikan ikan besar.','senar-pe.svg','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(5,'TP-005','Essen Oplosan Amis Wangi 30ml','Umpan & Essen','30ml | Aroma Tuna Melon Sereh','Galatama','30ml','Amber',55000,18,5,'Racikan essen andalan untuk mengumpulkan ikan lebih cepat di segala cuaca air kolam.','essen-galatama.svg','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(6,'TP-006','Umpan Pelet Jitu Serbaguna 250gr','Umpan & Essen','250gr | Siap Seduh Air Hangat','Target Lele & Patin','250gr','Cokelat',25000,26,8,'Pelet beraroma amis gurih, praktis tinggal seduh untuk mancing harian dan lomba.','umpan-pelet.svg','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(7,'TP-007','Pelampung Anti Badai Sensitif','Aksesoris','18cm | Serat Fiber | Sensitif','Harian','18cm','Oranye Neon',15000,20,5,'Pelampung stabil saat berangin dengan warna mencolok mudah dipantau dari jauh.','pelampung-led.svg','Y','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(8,'TP-008','Kotak Pancing Tackle Box 2 Susun','Aksesoris','30x18x14cm | Plastik Tebal | Sekat Lepas','Pemula','Medium','Abu-abu',85000,11,4,'Wadah rapi untuk menyimpan kail, timah, senar, dan essen agar mudah dibawa.','kotak-pancing.svg','Y','2026-12-13 22:45:38','2026-12-13 22:45:38');
+(1,'TP-001','Joran Carbon Spinning 180cm','Joran','180cm | Action Medium | Carbon Hollow','Galatama','180cm','Hitam Merah',265000,14,5,'Joran carbon ringan dan kuat, cocok untuk strike ikan mas dan patin di kolam galatama.','joran-carbon.svg','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(2,'TP-002','Reel Spinning Power Handle 3000','Reel','Size 3000 | 8+1 Ball Bearing | Gear 5.2:1','Galatama','3000','Gunmetal',290000,10,4,'Reel putaran halus dengan drag kuat dan spool aluminium anti karat.','reel-spinning.svg','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(3,'TP-003','Kail Carbon Chinu Ring No. 7 (Isi 12)','Kail','No. 7 | Baja Carbon | Isi 12 pcs','Target Ikan Mas','No. 7','Hitam',18000,4,6,'Mata kail tajam dan lentur untuk ikan mas dan bawal harian maupun lomba.','kail-carbon.svg','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(4,'TP-004','Senar PE Braided X8 100m (18lb)','Senar','100m | 18lb | 0.18mm | X8 Braided','Kolam','100m','Hijau Lumut',68000,3,5,'Senar PE halus, anti keriting, dan tahan gesekan untuk tarikan ikan besar.','senar-pe.svg','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(5,'TP-005','Essen Oplosan Amis Wangi 30ml','Umpan & Essen','30ml | Aroma Tuna Melon Sereh','Galatama','30ml','Amber',55000,18,5,'Racikan essen andalan untuk mengumpulkan ikan lebih cepat di segala cuaca air kolam.','essen-galatama.svg','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(6,'TP-006','Umpan Pelet Jitu Serbaguna 250gr','Umpan & Essen','250gr | Siap Seduh Air Hangat','Target Lele & Patin','250gr','Cokelat',25000,26,8,'Pelet beraroma amis gurih, praktis tinggal seduh untuk mancing harian dan lomba.','umpan-pelet.svg','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(7,'TP-007','Pelampung Anti Badai Sensitif','Aksesoris','18cm | Serat Fiber | Sensitif','Harian','18cm','Oranye Neon',15000,20,5,'Pelampung stabil saat berangin dengan warna mencolok mudah dipantau dari jauh.','pelampung-led.svg','Y','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(8,'TP-008','Kotak Pancing Tackle Box 2 Susun','Aksesoris','30x18x14cm | Plastik Tebal | Sekat Lepas','Pemula','Medium','Abu-abu',85000,11,4,'Wadah rapi untuk menyimpan kail, timah, senar, dan essen agar mudah dibawa.','kotak-pancing.svg','Y','2026-12-14 02:38:46','2026-12-14 02:38:46');
 /*!40000 ALTER TABLE `produk` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -426,7 +426,6 @@ CREATE TABLE `profil_toko` (
   `maps_url` varchar(255) NOT NULL DEFAULT 'xyz',
   `jam_buka` varchar(120) NOT NULL DEFAULT 'xyz',
   `no_wa` varchar(30) NOT NULL DEFAULT 'xyz',
-  `no_wa_2` varchar(30) NOT NULL DEFAULT 'xyz',
   `rekening_json` longtext DEFAULT NULL,
   `qris_image` varchar(255) DEFAULT NULL,
   `foto_outlet` varchar(255) DEFAULT NULL,
@@ -446,7 +445,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `profil_toko` WRITE;
 /*!40000 ALTER TABLE `profil_toko` DISABLE KEYS */;
 INSERT INTO `profil_toko` VALUES
-(1,'Toko Pancing Amien Sound','xyz','xyz','xyz','xyz','xyz','xyz','[{\"kode\":\"bca\",\"bank\":\"Bank BCA\",\"nomor\":\"xyz\",\"atas_nama\":\"xyz\"},{\"kode\":\"bri\",\"bank\":\"Bank BRI\",\"nomor\":\"xyz\",\"atas_nama\":\"xyz\"},{\"kode\":\"mandiri\",\"bank\":\"Bank Mandiri\",\"nomor\":\"xyz\",\"atas_nama\":\"xyz\"}]','uploads/toko/qris-statis.svg','uploads/toko/doc-outlet.svg','uploads/toko/doc-owner.svg','uploads/toko/doc-suasana.svg','{\"recency\":{\"s5\":7,\"s4\":14,\"s3\":30,\"s2\":60},\"frequency\":{\"s5\":8,\"s4\":5,\"s3\":3,\"s2\":2},\"monetary\":{\"s5\":1500000,\"s4\":750000,\"s3\":300000,\"s2\":100000}}','2026-12-13 22:45:38');
+(1,'Toko Pancing Amien Sound','xyz','Jl. Lintas Sumatera, Bunut, Kec. Kota Kisaran Barat, Kabupaten Asahan, Sumatera Utara 21211','https://maps.app.goo.gl/ctZETzXSsHTGE6kBA?g_st=ac','Setiap Hari, 07.00 - 22.00 WIB','+62 812-6435-474','[{\"kode\":\"bca\",\"bank\":\"Bank BCA\",\"nomor\":\"1840562910\",\"atas_nama\":\"Toko Pancing Amien Sound\"},{\"kode\":\"bri\",\"bank\":\"Bank BRI\",\"nomor\":\"012401008452538\",\"atas_nama\":\"Toko Pancing Amien Sound\"},{\"kode\":\"mandiri\",\"bank\":\"Bank Mandiri\",\"nomor\":\"1060014829315\",\"atas_nama\":\"Toko Pancing Amien Sound\"}]','uploads/toko/qris-statis.svg','uploads/toko/doc-outlet.svg','uploads/toko/doc-owner.svg','uploads/toko/doc-suasana.svg','{\"recency\":{\"s5\":7,\"s4\":14,\"s3\":30,\"s2\":60},\"frequency\":{\"s5\":8,\"s4\":5,\"s3\":3,\"s2\":2},\"monetary\":{\"s5\":1500000,\"s4\":750000,\"s3\":300000,\"s2\":100000}}','2026-12-14 02:38:46');
 /*!40000 ALTER TABLE `profil_toko` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -479,12 +478,12 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `target_penjualan` WRITE;
 /*!40000 ALTER TABLE `target_penjualan` DISABLE KEYS */;
 INSERT INTO `target_penjualan` VALUES
-(1,2026,7,1500000,1,'2026-12-13 22:45:38'),
-(2,2026,8,1650000,1,'2026-12-13 22:45:38'),
-(3,2026,9,1800000,1,'2026-12-13 22:45:38'),
-(4,2026,10,1950000,1,'2026-12-13 22:45:38'),
-(5,2026,11,2100000,1,'2026-12-13 22:45:38'),
-(6,2026,12,2250000,1,'2026-12-13 22:45:38');
+(1,2026,7,1500000,1,'2026-12-14 02:38:46'),
+(2,2026,8,1650000,1,'2026-12-14 02:38:46'),
+(3,2026,9,1800000,1,'2026-12-14 02:38:46'),
+(4,2026,10,1950000,1,'2026-12-14 02:38:46'),
+(5,2026,11,2100000,1,'2026-12-14 02:38:46'),
+(6,2026,12,2250000,1,'2026-12-14 02:38:46');
 /*!40000 ALTER TABLE `target_penjualan` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -522,9 +521,9 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ulasan_pesanan` WRITE;
 /*!40000 ALTER TABLE `ulasan_pesanan` DISABLE KEYS */;
 INSERT INTO `ulasan_pesanan` VALUES
-(1,20,5,5,'Essen galatama dan joran mantap, pelayanan ramah dan pengiriman cepat!','Terima kasih banyak atas kepercayaannya, semoga makin sering strike!',2,'admin','2026-12-13 22:45:38','2026-08-20 22:45:39'),
-(2,19,4,5,'Reel putaran sangat halus, rekomendasi alat dari toko pas untuk kolam.',NULL,NULL,NULL,NULL,'2026-10-26 22:45:39'),
-(3,18,4,4,'Barang sesuai deskripsi dan packing aman. Voucher member juga sangat membantu.',NULL,NULL,NULL,NULL,'2026-09-19 22:45:39');
+(1,20,5,5,'Essen galatama dan joran mantap, pelayanan ramah dan pengiriman cepat!','Terima kasih banyak atas kepercayaannya, semoga makin sering strike!',2,'admin','2026-12-14 02:38:46','2026-08-21 02:38:47'),
+(2,19,4,5,'Reel putaran sangat halus, rekomendasi alat dari toko pas untuk kolam.',NULL,NULL,NULL,NULL,'2026-10-27 02:38:47'),
+(3,18,4,4,'Barang sesuai deskripsi dan packing aman. Voucher member juga sangat membantu.',NULL,NULL,NULL,NULL,'2026-09-20 02:38:47');
 /*!40000 ALTER TABLE `ulasan_pesanan` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -560,8 +559,8 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
 INSERT INTO `users` VALUES
-(1,'Pemilik Amien Sound','owner','owner@amiensound.local','081200000001','owner','Y','$2y$12$.WzUwBdPWi5hLthfpyl7AOc.14oZmlJkDDlDrdcyDErU8jpTi5wdW','2026-12-13 22:45:38','2026-12-13 22:45:38'),
-(2,'Admin Kasir','admin','admin@amiensound.local','081200000002','admin','Y','$2y$12$zs/d/4JVCGLi7IwZ8yrGSexPOPmBvljluNiHNavGQGvrZgI8twQHi','2026-12-13 22:45:38','2026-12-13 22:45:38');
+(1,'Pemilik Amien Sound','owner','owner@amiensound.local','081200000001','owner','Y','$2y$12$29cYXpSCWZadjcJNZlNKUuXgW7xycw0Pp6s/wwEsblH3iwwT9ZJeK','2026-12-14 02:38:46','2026-12-14 02:38:46'),
+(2,'Admin Kasir','admin','admin@amiensound.local','081200000002','admin','Y','$2y$12$3gKFx0o7ziQzTs/cRLIpuuk79ZhdoFtcFseNfNPcwxPjSZ4v0yrGm','2026-12-14 02:38:46','2026-12-14 02:38:46');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -576,4 +575,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-12-13 15:45:39
+-- Dump completed on 2026-12-13 19:38:47

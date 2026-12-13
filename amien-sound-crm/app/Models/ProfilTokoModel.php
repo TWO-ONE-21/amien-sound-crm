@@ -11,7 +11,7 @@ class ProfilTokoModel extends Model
     protected $returnType    = 'array';
     protected $allowedFields = [
         'nama_toko', 'nama_pemilik', 'alamat', 'maps_url', 'jam_buka',
-        'no_wa', 'no_wa_2', 'rekening_json', 'qris_image',
+        'no_wa', 'rekening_json', 'qris_image',
         'foto_outlet', 'foto_owner', 'foto_suasana', 'rfm_config_json', 'updated_at',
     ];
 
@@ -27,9 +27,9 @@ class ProfilTokoModel extends Model
     public static function defaultRekening(): array
     {
         return [
-            ['kode' => 'bca', 'bank' => 'Bank BCA', 'nomor' => 'xyz', 'atas_nama' => 'xyz'],
-            ['kode' => 'bri', 'bank' => 'Bank BRI', 'nomor' => 'xyz', 'atas_nama' => 'xyz'],
-            ['kode' => 'mandiri', 'bank' => 'Bank Mandiri', 'nomor' => 'xyz', 'atas_nama' => 'xyz'],
+            ['kode' => 'bca', 'bank' => 'Bank BCA', 'nomor' => '1840562910', 'atas_nama' => 'Toko Pancing Amien Sound'],
+            ['kode' => 'bri', 'bank' => 'Bank BRI', 'nomor' => '012401008452538', 'atas_nama' => 'Toko Pancing Amien Sound'],
+            ['kode' => 'mandiri', 'bank' => 'Bank Mandiri', 'nomor' => '1060014829315', 'atas_nama' => 'Toko Pancing Amien Sound'],
         ];
     }
 
@@ -41,11 +41,10 @@ class ProfilTokoModel extends Model
                 'id'              => 1,
                 'nama_toko'       => 'Toko Pancing Amien Sound',
                 'nama_pemilik'    => 'xyz',
-                'alamat'          => 'xyz',
-                'maps_url'        => 'xyz',
-                'jam_buka'        => 'xyz',
-                'no_wa'           => 'xyz',
-                'no_wa_2'         => 'xyz',
+                'alamat'          => 'Jl. Lintas Sumatera, Bunut, Kec. Kota Kisaran Barat, Kabupaten Asahan, Sumatera Utara 21211',
+                'maps_url'        => 'https://maps.app.goo.gl/ctZETzXSsHTGE6kBA?g_st=ac',
+                'jam_buka'        => 'Setiap Hari, 07.00 - 22.00 WIB',
+                'no_wa'           => '+62 812-6435-474',
                 'rekening_json'   => json_encode(self::defaultRekening(), JSON_UNESCAPED_UNICODE),
                 'qris_image'      => 'uploads/toko/qris-statis.svg',
                 'foto_outlet'     => 'uploads/toko/doc-outlet.svg',

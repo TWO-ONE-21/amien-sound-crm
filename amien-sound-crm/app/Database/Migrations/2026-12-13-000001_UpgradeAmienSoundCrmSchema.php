@@ -525,11 +525,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
                     'constraint' => 30,
                     'default'    => 'xyz',
                 ],
-                'no_wa_2' => [
-                    'type'       => 'VARCHAR',
-                    'constraint' => 30,
-                    'default'    => 'xyz',
-                ],
                 'rekening_json' => [
                     'type' => 'LONGTEXT',
                     'null' => true,

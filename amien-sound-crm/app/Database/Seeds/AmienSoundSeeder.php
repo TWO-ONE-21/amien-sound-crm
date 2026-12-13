@@ -26,15 +26,14 @@ class AmienSoundSeeder extends Seeder
 
         $now = date('Y-m-d H:i:s');
 
-        // 1. Profil Toko (placeholder murni 'xyz' tanpa instruksi edit)
+        // 1. Profil Toko (alamat, maps, WA, jam buka terisi; pemilik tetap 'xyz')
         $db->table('profil_toko')->insert([
             'nama_toko'       => 'Toko Pancing Amien Sound',
             'nama_pemilik'    => 'xyz',
-            'alamat'          => 'xyz',
-            'maps_url'        => 'xyz',
-            'jam_buka'        => 'xyz',
-            'no_wa'           => 'xyz',
-            'no_wa_2'         => 'xyz',
+            'alamat'          => 'Jl. Lintas Sumatera, Bunut, Kec. Kota Kisaran Barat, Kabupaten Asahan, Sumatera Utara 21211',
+            'maps_url'        => 'https://maps.app.goo.gl/ctZETzXSsHTGE6kBA?g_st=ac',
+            'jam_buka'        => 'Setiap Hari, 07.00 - 22.00 WIB',
+            'no_wa'           => '+62 812-6435-474',
             'rekening_json'   => json_encode(ProfilTokoModel::defaultRekening(), JSON_UNESCAPED_UNICODE),
             'qris_image'      => 'uploads/toko/qris-statis.svg',
             'foto_outlet'     => 'uploads/toko/doc-outlet.svg',
