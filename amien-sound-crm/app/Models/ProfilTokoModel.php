@@ -54,6 +54,10 @@ class ProfilTokoModel extends Model
             ];
         }
 
+        if (($row['qris_image'] ?? '') === 'uploads/toko/qris-statis.svg') {
+            $row['qris_image'] = 'uploads/toko/qris.svg';
+        }
+
         return $row;
     }
 
