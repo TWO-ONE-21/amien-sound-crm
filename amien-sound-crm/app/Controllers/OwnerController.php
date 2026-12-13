@@ -333,7 +333,7 @@ class OwnerController extends BaseController
             'updated_at'    => date('Y-m-d H:i:s'),
         ];
 
-        // Upload opsional gambar QRIS Statis & 3 foto dokumentasi UMKM
+        // Upload opsional gambar QRIS & 3 foto dokumentasi UMKM
         foreach (['qris_image', 'foto_outlet', 'foto_owner', 'foto_suasana'] as $field) {
             $file = $this->request->getFile($field);
             if ($file && $file->getError() !== UPLOAD_ERR_NO_FILE) {

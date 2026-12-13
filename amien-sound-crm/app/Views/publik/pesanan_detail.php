@@ -8,7 +8,7 @@
     $isPaid   = (($pesanan['status_bayar'] ?? 'unpaid') === 'paid');
     $isCancel = ($pesanan['status'] === 'Dibatalkan');
     $bankInfo = ($pesanan['pembayaran'] === 'transfer') ? bank_toko_info($pesanan['bank_tujuan'] ?? null) : null;
-    $qrisUrl  = base_url($profil['qris_image'] ?: 'uploads/toko/qris-statis.svg');
+    $qrisUrl  = base_url($profil['qris_image'] ?: 'uploads/toko/qris.svg');
     $bukti    = (string) ($pesanan['bukti_bayar'] ?? '');
     $buktiUrl = $bukti !== '' ? base_url($bukti) : '';
     $buktiExt = $bukti !== '' ? strtolower(pathinfo($bukti, PATHINFO_EXTENSION)) : '';
@@ -89,13 +89,13 @@
         </div>
     </div>
 
-    <!-- Box Pembayaran Transfer Bank atau QRIS Statis -->
+    <!-- Box Pembayaran Transfer Bank atau QRIS -->
     <?php if (in_array($pesanan['pembayaran'], ['transfer', 'qris'], true)): ?>
         <div class="mb-6 rounded-3xl border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-lg font-bold">
                     <i class="bi <?= $pesanan['pembayaran'] === 'qris' ? 'bi-qr-code-scan' : 'bi-bank' ?> me-2 text-momo-600"></i>
-                    <?= $pesanan['pembayaran'] === 'qris' ? 'Pembayaran QRIS Statis Toko' : 'Pembayaran ' . esc($bankInfo['bank'] ?? 'Transfer Bank') ?>
+                    <?= $pesanan['pembayaran'] === 'qris' ? 'Pembayaran QRIS Toko' : 'Pembayaran ' . esc($bankInfo['bank'] ?? 'Transfer Bank') ?>
                 </h2>
                 <span class="rounded-full px-3 py-1 text-xs font-bold <?= $isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800' ?>">
                     <?= esc($stByr['label']) ?>
@@ -103,7 +103,7 @@
             </div>
 
             <div class="grid gap-6 md:grid-cols-2">
-                <!-- Info Rekening / Gambar QRIS Statis -->
+                <!-- Info Rekening / Gambar QRIS -->
                 <div class="rounded-2xl border border-momo-100 bg-momo-50/70 p-4 dark:border-plum-800 dark:bg-plum-800/50">
                     <?php if ($pesanan['pembayaran'] === 'transfer'): ?>
                         <p class="text-xs text-plum-500">Bank Tujuan</p>
@@ -120,8 +120,8 @@
                         <p class="mt-1 text-xs text-plum-500">a.n. <strong><?= esc($bankInfo['atas_nama'] ?? 'xyz') ?></strong></p>
                     <?php else: ?>
                         <div class="text-center">
-                            <button type="button" @click="$store.lightbox.show('<?= esc($qrisUrl, 'js') ?>', 'QRIS Statis <?= esc($namaToko, 'js') ?>')">
-                                <img src="<?= esc($qrisUrl, 'attr') ?>" alt="QRIS Statis" class="mx-auto h-52 w-auto rounded-2xl border border-momo-200">
+                            <button type="button" @click="$store.lightbox.show('<?= esc($qrisUrl, 'js') ?>', 'QRIS <?= esc($namaToko, 'js') ?>')">
+                                <img src="<?= esc($qrisUrl, 'attr') ?>" alt="QRIS" class="mx-auto h-52 w-auto rounded-2xl border border-momo-200">
                                 <span class="mt-1.5 block text-xs font-bold text-momo-600"><i class="bi bi-zoom-in me-1"></i>Klik untuk perbesar QRIS</span>
                             </button>
                         </div>

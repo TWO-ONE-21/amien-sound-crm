@@ -81,7 +81,7 @@
             </dl>
         </section>
 
-        <!-- Bukti Pembayaran Transfer / QRIS Statis -->
+        <!-- Bukti Pembayaran Transfer / QRIS -->
         <?php if (in_array($pesanan['pembayaran'], ['transfer', 'qris'], true)): ?>
             <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
                 <div class="mb-3 flex items-center justify-between">

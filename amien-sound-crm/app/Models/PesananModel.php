@@ -195,8 +195,8 @@ class PesananModel extends Model
                 ? 'Bukti transfer ke ' . ($bankInfo['bank'] ?? 'Bank Tujuan') . ' sudah diunggah, menunggu verifikasi admin.'
                 : 'Menunggu transfer ke rekening ' . ($bankInfo['bank'] ?? 'Bank Tujuan') . ' dan unggah bukti bayar.',
             'qris' => $buktiBayar
-                ? 'Bukti pembayaran QRIS Statis sudah diunggah, menunggu verifikasi admin.'
-                : 'Menunggu pembayaran melalui QRIS Statis toko dan unggah bukti bayar.',
+                ? 'Bukti pembayaran QRIS sudah diunggah, menunggu verifikasi admin.'
+                : 'Menunggu pembayaran melalui QRIS toko dan unggah bukti bayar.',
             default => 'Pesanan online baru masuk, menunggu konfirmasi admin.',
         };
 

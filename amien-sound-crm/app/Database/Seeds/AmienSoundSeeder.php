@@ -35,7 +35,7 @@ class AmienSoundSeeder extends Seeder
             'jam_buka'        => 'Setiap Hari, 07.00 - 22.00 WIB',
             'no_wa'           => '+62 812-6435-474',
             'rekening_json'   => json_encode(ProfilTokoModel::defaultRekening(), JSON_UNESCAPED_UNICODE),
-            'qris_image'      => 'uploads/toko/qris-statis.svg',
+            'qris_image'      => 'uploads/toko/qris.svg',
             'foto_outlet'     => 'uploads/toko/doc-outlet.svg',
             'foto_owner'      => 'uploads/toko/doc-owner.svg',
             'foto_suasana'    => 'uploads/toko/doc-suasana.svg',

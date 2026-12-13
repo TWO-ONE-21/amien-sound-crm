@@ -185,7 +185,7 @@ class UpgradeAmienSoundCrmSchema extends Migration
             ]);
         }
 
-        // 5. Upgrade tabel pesanan (online + kasir POS, transfer + QRIS statis + bukti bayar + tracking)
+        // 5. Upgrade tabel pesanan (online + kasir POS, transfer + QRIS + bukti bayar + tracking)
         if ($this->db->tableExists('pesanan') && ! $this->db->fieldExists('kode_invoice', 'pesanan')) {
             $this->forge->modifyColumn('pesanan', [
                 'member_id' => [
@@ -488,7 +488,7 @@ class UpgradeAmienSoundCrmSchema extends Migration
             $this->forge->createTable('target_penjualan', true);
         }
 
-        // 11. Tabel baru: profil_toko (identitas, rekening, QRIS statis, dokumentasi, config RFM)
+        // 11. Tabel baru: profil_toko (identitas, rekening, QRIS, dokumentasi, config RFM)
         if (! $this->db->tableExists('profil_toko')) {
             $this->forge->addField([
                 'id' => [

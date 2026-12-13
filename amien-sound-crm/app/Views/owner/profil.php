@@ -3,10 +3,10 @@
 <?= $this->section('content') ?>
 <?php $input = 'mt-1 w-full rounded-2xl border border-momo-200 bg-white px-3.5 py-2 text-xs sm:text-sm focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800'; ?>
 <div class="space-y-6">
-    <!-- 1. Profil Toko, Rekening Bank, QRIS Statis & Foto Dokumentasi -->
+    <!-- 1. Profil Toko, Rekening Bank, QRIS & Foto Dokumentasi -->
     <section class="rounded-3xl border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900">
         <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-lg font-bold"><i class="bi bi-shop me-2 text-momo-600"></i>Profil Usaha, Rekening Bank, QRIS Statis &amp; Dokumentasi</h2>
+            <h2 class="text-lg font-bold"><i class="bi bi-shop me-2 text-momo-600"></i>Profil Usaha, Rekening Bank, QRIS &amp; Dokumentasi</h2>
             <a href="<?= site_url('owner/backup-db') ?>" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700">
                 <i class="bi bi-database-down"></i> Download Backup Database (.sql)
             </a>
@@ -57,11 +57,11 @@
                 </div>
             </div>
 
-            <!-- Upload QRIS Statis & Foto Dokumentasi UMKM -->
+            <!-- Upload QRIS & Foto Dokumentasi UMKM -->
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <?php
                     $uploads = [
-                        'qris_image'   => ['label' => 'Gambar QRIS Statis', 'cur' => $profil['qris_image'] ?? 'uploads/toko/qris-statis.svg'],
+                        'qris_image'   => ['label' => 'Gambar QRIS',        'cur' => $profil['qris_image'] ?? 'uploads/toko/qris.svg'],
                         'foto_outlet'  => ['label' => 'Foto Outlet UMKM',   'cur' => $profil['foto_outlet'] ?? 'uploads/toko/doc-outlet.svg'],
                         'foto_owner'   => ['label' => 'Foto Bersama Owner', 'cur' => $profil['foto_owner'] ?? 'uploads/toko/doc-owner.svg'],
                         'foto_suasana' => ['label' => 'Foto Suasana Toko',  'cur' => $profil['foto_suasana'] ?? 'uploads/toko/doc-suasana.svg'],

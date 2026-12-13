@@ -178,7 +178,7 @@ if (! function_exists('metode_bayar_label')) {
     {
         return match ($metode) {
             'transfer' => 'Transfer Bank',
-            'qris'     => 'QRIS Statis',
+            'qris'     => 'QRIS',
             default    => 'COD / Bayar di Toko',
         };
     }

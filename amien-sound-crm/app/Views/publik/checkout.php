@@ -8,7 +8,7 @@
     $poinTersedia = $member ? (int) ($member['poin'] ?? 0) : 0;
     $firstBank   = array_key_first($bankOptions) ?: 'bca';
     $firstKurir  = array_key_first($kurirOptions) ?: 'hemat';
-    $qrisUrl     = base_url($profil['qris_image'] ?: 'uploads/toko/qris-statis.svg');
+    $qrisUrl     = base_url($profil['qris_image'] ?: 'uploads/toko/qris.svg');
 ?>
 <section class="mx-auto max-w-6xl px-4 py-10"
          x-data="checkoutState({
@@ -177,7 +177,7 @@
                                 <label class="cursor-pointer rounded-2xl border p-2.5 text-center text-xs font-bold transition"
                                        :class="bayar === 'qris' ? 'border-momo-600 bg-momo-50 text-momo-700 dark:bg-plum-800 dark:text-momo-300' : 'border-momo-200 dark:border-plum-700'">
                                     <input type="radio" name="pembayaran" value="qris" x-model="bayar" class="sr-only">
-                                    <i class="bi bi-qr-code-scan mb-1 block text-base"></i>QRIS Statis
+                                    <i class="bi bi-qr-code-scan mb-1 block text-base"></i>QRIS
                                 </label>
                                 <label class="cursor-pointer rounded-2xl border p-2.5 text-center text-xs font-bold transition"
                                        :class="bayar === 'cod' ? 'border-momo-600 bg-momo-50 text-momo-700 dark:bg-plum-800 dark:text-momo-300' : 'border-momo-200 dark:border-plum-700'">
@@ -213,13 +213,13 @@
                             </label>
                         </div>
 
-                        <!-- Panel QRIS Statis Toko (Berbeda dari QRIS Dinamis) -->
+                        <!-- Panel QRIS Toko -->
                         <div x-cloak x-show="bayar === 'qris'" class="space-y-3 rounded-2xl border border-momo-200 bg-momo-50/70 p-4 text-xs dark:border-plum-700 dark:bg-plum-800/60">
-                            <p class="font-bold text-momo-700 dark:text-momo-300"><i class="bi bi-qr-code me-1"></i>Pembayaran QRIS Statis Toko</p>
+                            <p class="font-bold text-momo-700 dark:text-momo-300"><i class="bi bi-qr-code me-1"></i>Pembayaran QRIS Toko</p>
                             <p class="text-plum-600 dark:text-plum-300">Pindai kode QRIS di bawah, masukkan nominal sesuai total bayar, lalu unggah bukti pembayarannya.</p>
                             <div class="flex flex-col items-center gap-2 rounded-2xl bg-white p-3 dark:bg-plum-900">
-                                <button type="button" @click="$store.lightbox.show('<?= esc($qrisUrl, 'js') ?>', 'QRIS Statis <?= esc($namaToko, 'js') ?>')" class="group relative">
-                                    <img src="<?= esc($qrisUrl, 'attr') ?>" alt="QRIS Statis <?= esc($namaToko, 'attr') ?>" class="h-48 w-auto rounded-xl border border-momo-100">
+                                <button type="button" @click="$store.lightbox.show('<?= esc($qrisUrl, 'js') ?>', 'QRIS <?= esc($namaToko, 'js') ?>')" class="group relative">
+                                    <img src="<?= esc($qrisUrl, 'attr') ?>" alt="QRIS <?= esc($namaToko, 'attr') ?>" class="h-48 w-auto rounded-xl border border-momo-100">
                                     <span class="mt-1 block text-[11px] font-bold text-momo-600"><i class="bi bi-zoom-in me-1"></i>Klik untuk perbesar QRIS</span>
                                 </button>
                                 <button type="button" @click="salinTeks(totalAkhir(), 'Total nominal disalin')"

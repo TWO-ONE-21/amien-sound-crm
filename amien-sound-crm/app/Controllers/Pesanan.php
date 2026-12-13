@@ -130,7 +130,7 @@ class Pesanan extends BaseController
 
         $msg = match (true) {
             $pembayaran === 'transfer' && ! $buktiPath => 'Pesanan ' . $res['kode_invoice'] . ' berhasil dibuat! Silakan transfer sesuai nominal lalu unggah bukti bayar di bawah.',
-            $pembayaran === 'qris' && ! $buktiPath     => 'Pesanan ' . $res['kode_invoice'] . ' berhasil dibuat! Pindai QRIS Statis di bawah lalu unggah bukti pembayarannya.',
+            $pembayaran === 'qris' && ! $buktiPath     => 'Pesanan ' . $res['kode_invoice'] . ' berhasil dibuat! Pindai QRIS di bawah lalu unggah bukti pembayarannya.',
             $buktiPath !== null                        => 'Pesanan ' . $res['kode_invoice'] . ' & bukti pembayaran berhasil dikirim! Menunggu verifikasi admin.',
             default                                    => 'Pesanan ' . $res['kode_invoice'] . ' berhasil dibuat! Pantau statusnya di halaman ini.',
         };
@@ -157,7 +157,7 @@ class Pesanan extends BaseController
         }
 
         $labelMetode = $pesanan['pembayaran'] === 'qris'
-            ? 'QRIS Statis'
+            ? 'QRIS'
             : (bank_toko_info($pesanan['bank_tujuan'] ?? null)['bank'] ?? 'Transfer Bank');
 
         $model->update($id, [

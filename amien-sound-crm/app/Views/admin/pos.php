@@ -54,7 +54,7 @@
             <label class="block text-xs font-bold">Metode Pembayaran
                 <select name="pembayaran" class="<?= $input ?>">
                     <option value="cod">Tunai di Kasir</option>
-                    <option value="qris">QRIS Statis</option>
+                    <option value="qris">QRIS</option>
                     <option value="transfer">Transfer Bank</option>
                 </select>
             </label>

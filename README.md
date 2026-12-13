@@ -13,7 +13,7 @@ Aplikasi **Customer Relationship Management (CRM) & E-Commerce** untuk UMKM **To
 - **Keranjang Belanja AJAX Persisten** (tersimpan di `keranjang_aktif` dan otomatis dipulihkan saat member login kembali).
 - **Checkout & Pembayaran Lengkap**:
   - Metode pemenuhan: **Ambil di Toko (Pickup)** & **Antar Kurir Lokal**.
-  - Metode pembayaran: **Transfer Bank** (pilih rekening bank, tombol salin rekening & nominal, upload bukti bayar), **QRIS Statis Toko** (tampil gambar QRIS + upload bukti bayar), dan **COD / Bayar di Tempat**.
+  - Metode pembayaran: **Transfer Bank** (pilih rekening bank, tombol salin rekening & nominal, upload bukti bayar), **QRIS Toko** (tampil gambar QRIS + upload bukti bayar), dan **COD / Bayar di Tempat**.
 - **Alur Konfirmasi Pesanan**: Verifikasi pembayaran Lunas oleh Admin -> update status (`Menunggu` -> `Diproses` -> `Siap Diambil` / `Dikirim`) -> tombol **"Pesanan Diterima"** oleh Member -> otomatis tambah poin & update segmen RFM.
 - **Kasir Penjualan Langsung (POS)** dengan kontrol `+`/`-`, dukungan member & non-member, voucher, serta cetak struk/faktur (`AMS-YYYYMMDD-XXX`).
 - **CRUD Produk + Upload Foto Web**, **Low-Stock Alert (`stok <= min_stok`)**, dan **Klik Nama Pelanggan -> Lightbox Bukti Bayar** langsung dari daftar transaksi.
@@ -115,11 +115,11 @@ Semua akun member demo menggunakan password **`member123`** (bisa login dengan `
 
 ## 4. Melengkapi Data Profil UMKM & Gambar Toko
 
-Alamat outlet (`Jl. Lintas Sumatera, Bunut, Kota Kisaran Barat`), tautan Google Maps, jam buka (`Setiap Hari, 07.00 - 22.00 WIB`), nomor WhatsApp (`+62 812-6435-474`), serta contoh rekening bank sudah terpasang. Untuk melengkapi nama pemilik (masih `xyz`), mengubah rekening asli, mengganti **QRIS Statis**, atau mengunggah **Foto Outlet / Owner / Suasana Toko**, semuanya **dapat diubah langsung tanpa menyentuh kode** melalui:
+Alamat outlet (`Jl. Lintas Sumatera, Bunut, Kota Kisaran Barat`), tautan Google Maps, jam buka (`Setiap Hari, 07.00 - 22.00 WIB`), nomor WhatsApp (`+62 812-6435-474`), serta contoh rekening bank sudah terpasang. Untuk melengkapi nama pemilik (masih `xyz`), mengubah rekening asli, mengganti **QRIS**, atau mengunggah **Foto Outlet / Owner / Suasana Toko**, semuanya **dapat diubah langsung tanpa menyentuh kode** melalui:
 
 1. Login sebagai **Owner** (`/login` -> `owner` / `owner123`).
 2. Buka menu **Profil & Pengaturan Toko** (`/owner/profil`).
-3. Perbarui data identitas, rekening bank, unggah gambar **QRIS Statis**, dan unggah **Foto Outlet / Owner / Suasana Toko**, lalu klik **Simpan**.
+3. Perbarui data identitas, rekening bank, unggah gambar **QRIS**, dan unggah **Foto Outlet / Owner / Suasana Toko**, lalu klik **Simpan**.
 4. Produk pancing juga dapat ditambah, diedit, atau diganti fotonya langsung melalui menu **Kelola Produk** (`/owner/produk` atau `/admin/produk`).
 
 ---
@@ -174,7 +174,7 @@ commands:
 1. **Storefront & Kebutuhan Spesifik Toko Pancing**: Tunjukkan katalog alat pancing bertema Pink + Dark/Light Mode, filter **Kategori Pancing** dan **Label Rekomendasi Umpan/Alat** (`Galatama`, `Kolam`, `Target Ikan Mas`), serta halaman **Dokumentasi UMKM** (`/dokumentasi`).
 2. **CRM Operasional & Framework CI4**:
    - Tambahkan produk ke keranjang (AJAX tanpa reload), tunjukkan **Abandoned Cart** muncul real-time di panel Admin.
-   - Uji **segment guard** voucher (`CHAMP15` ditolak untuk member baru, `STRIKE10` diterima) lalu checkout via **Transfer Bank** / **QRIS Statis** + upload bukti bayar.
+   - Uji **segment guard** voucher (`CHAMP15` ditolak untuk member baru, `STRIKE10` diterima) lalu checkout via **Transfer Bank** / **QRIS** + upload bukti bayar.
    - Di panel Admin, klik nama pelanggan di tabel transaksi untuk langsung melihat **Lightbox Bukti Bayar**, verifikasi **Lunas**, ubah status -> tunjukkan **notifikasi real-time** masuk di akun Member.
    - Member klik **"Pesanan Diterima"** -> poin bertambah -> beri **Rating Bintang 5 & Ulasan** -> Admin membalas ulasan.
    - Tunjukkan **Kasir POS (`+`/`-`)** & **Cetak Struk** (`AMS-...`).
