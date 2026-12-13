@@ -157,4 +157,36 @@ class Beranda extends BaseController
         return redirect()->to(site_url('member/profil'))
             ->with('success', 'Profil dan data login member berhasil diperbarui.');
     }
+
+    public function qrisSvg()
+    {
+        $profil  = toko_profil();
+        $xmlEsc  = static fn (string $v): string => htmlspecialchars($v, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+        $toko    = $xmlEsc((string) ($profil['nama_toko'] ?? 'Toko Pancing Amien Sound'));
+        $pemilik = trim((string) ($profil['nama_pemilik'] ?? 'xyz')) ?: 'xyz';
+        $nmid    = trim((string) ($profil['nmid'] ?? 'xyz')) ?: 'xyz';
+        $subLine = $xmlEsc('NMID: ' . $nmid . ' · Pemilik: ' . $pemilik);
+
+        $svgPath = FCPATH . 'uploads/toko/qris.svg';
+        $svg     = is_file($svgPath) ? (string) file_get_contents($svgPath) : '';
+        if ($svg === '') {
+            return $this->response->setStatusCode(404);
+        }
+
+        $svg = preg_replace_callback(
+            '/<text x="181" y="106"[^>]*>.*?<\/text>/s',
+            static fn (): string => '<text x="181" y="103" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#2a1f2d">' . $toko . '</text>',
+            $svg
+        );
+        $svg = preg_replace_callback(
+            '/<text x="181" y="124"[^>]*>.*?<\/text>/s',
+            static fn (): string => '<text x="181" y="120" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#6a5170">' . $subLine . '</text>',
+            $svg
+        );
+
+        return $this->response
+            ->setHeader('Content-Type', 'image/svg+xml; charset=utf-8')
+            ->setHeader('Cache-Control', 'public, max-age=300')
+            ->setBody((string) $svg);
+    }
 }

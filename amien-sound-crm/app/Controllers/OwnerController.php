@@ -325,6 +325,7 @@ class OwnerController extends BaseController
         $payload = [
             'nama_toko'     => $namaToko,
             'nama_pemilik'  => $namaPemilik,
+            'nmid'          => trim((string) $this->request->getPost('nmid')) ?: 'xyz',
             'alamat'        => trim((string) $this->request->getPost('alamat')) ?: 'xyz',
             'maps_url'      => trim((string) $this->request->getPost('maps_url')) ?: 'xyz',
             'jam_buka'      => trim((string) $this->request->getPost('jam_buka')) ?: 'xyz',

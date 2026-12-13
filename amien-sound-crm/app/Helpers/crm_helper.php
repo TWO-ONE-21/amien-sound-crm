@@ -245,3 +245,16 @@ if (! function_exists('produk_img_url')) {
         return base_url('uploads/produk/' . rawurlencode($file));
     }
 }
+
+if (! function_exists('qris_toko_url')) {
+    function qris_toko_url(?array $profil = null): string
+    {
+        $profil ??= toko_profil();
+        $img = trim((string) ($profil['qris_image'] ?? ''));
+        if ($img === '' || $img === 'uploads/toko/qris.svg' || $img === 'uploads/toko/qris-statis.svg') {
+            $ver = strtotime((string) ($profil['updated_at'] ?? '')) ?: 1;
+            return site_url('qris-kode') . '?v=' . $ver;
+        }
+        return base_url($img);
+    }
+}

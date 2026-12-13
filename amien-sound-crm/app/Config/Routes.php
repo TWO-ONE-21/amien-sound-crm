@@ -9,6 +9,7 @@ $routes->get('detail-produk/(:num)', 'Beranda::detail/$1');
 $routes->get('dokumentasi', 'Beranda::dokumentasi');
 $routes->get('promo', 'Beranda::promo');
 $routes->get('ulasan', 'Beranda::ulasan');
+$routes->get('qris-kode', 'Beranda::qrisSvg');
 
 $routes->get('member/login', 'MemberAuth::login');
 $routes->post('member/login', 'MemberAuth::prosesLogin');

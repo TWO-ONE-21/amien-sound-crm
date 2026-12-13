@@ -10,7 +10,7 @@ class ProfilTokoModel extends Model
     protected $primaryKey    = 'id';
     protected $returnType    = 'array';
     protected $allowedFields = [
-        'nama_toko', 'nama_pemilik', 'alamat', 'maps_url', 'jam_buka',
+        'nama_toko', 'nama_pemilik', 'nmid', 'alamat', 'maps_url', 'jam_buka',
         'no_wa', 'rekening_json', 'qris_image',
         'foto_outlet', 'foto_owner', 'foto_suasana', 'rfm_config_json', 'updated_at',
     ];
@@ -41,6 +41,7 @@ class ProfilTokoModel extends Model
                 'id'              => 1,
                 'nama_toko'       => 'Toko Pancing Amien Sound',
                 'nama_pemilik'    => 'xyz',
+                'nmid'            => 'xyz',
                 'alamat'          => 'Jl. Lintas Sumatera, Bunut, Kec. Kota Kisaran Barat, Kabupaten Asahan, Sumatera Utara 21211',
                 'maps_url'        => 'https://maps.app.goo.gl/ctZETzXSsHTGE6kBA?g_st=ac',
                 'jam_buka'        => 'Setiap Hari, 07.00 - 22.00 WIB',

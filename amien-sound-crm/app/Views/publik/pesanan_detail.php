@@ -8,7 +8,7 @@
     $isPaid   = (($pesanan['status_bayar'] ?? 'unpaid') === 'paid');
     $isCancel = ($pesanan['status'] === 'Dibatalkan');
     $bankInfo = ($pesanan['pembayaran'] === 'transfer') ? bank_toko_info($pesanan['bank_tujuan'] ?? null) : null;
-    $qrisUrl  = base_url($profil['qris_image'] ?: 'uploads/toko/qris.svg');
+    $qrisUrl  = qris_toko_url($profil);
     $bukti    = (string) ($pesanan['bukti_bayar'] ?? '');
     $buktiUrl = $bukti !== '' ? base_url($bukti) : '';
     $buktiExt = $bukti !== '' ? strtolower(pathinfo($bukti, PATHINFO_EXTENSION)) : '';

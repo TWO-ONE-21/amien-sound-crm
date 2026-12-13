@@ -8,7 +8,7 @@
     $poinTersedia = $member ? (int) ($member['poin'] ?? 0) : 0;
     $firstBank   = array_key_first($bankOptions) ?: 'bca';
     $firstKurir  = array_key_first($kurirOptions) ?: 'hemat';
-    $qrisUrl     = base_url($profil['qris_image'] ?: 'uploads/toko/qris.svg');
+    $qrisUrl     = qris_toko_url($profil);
 ?>
 <section class="mx-auto max-w-6xl px-4 py-10"
          x-data="checkoutState({

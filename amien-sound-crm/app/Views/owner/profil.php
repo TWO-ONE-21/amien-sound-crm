@@ -22,13 +22,16 @@
                 <label class="block text-xs font-bold">Nama Pemilik *
                     <input type="text" name="nama_pemilik" value="<?= esc($profil['nama_pemilik'] ?? 'xyz', 'attr') ?>" required class="<?= $input ?>">
                 </label>
+                <label class="block text-xs font-bold">NMID QRIS
+                    <input type="text" name="nmid" value="<?= esc($profil['nmid'] ?? 'xyz', 'attr') ?>" class="<?= $input ?>">
+                </label>
                 <label class="block text-xs font-bold">Jam Operasional
                     <input type="text" name="jam_buka" value="<?= esc($profil['jam_buka'] ?? 'xyz', 'attr') ?>" class="<?= $input ?>">
                 </label>
                 <label class="block text-xs font-bold">No. WhatsApp
                     <input type="text" name="no_wa" value="<?= esc($profil['no_wa'] ?? 'xyz', 'attr') ?>" class="<?= $input ?>">
                 </label>
-                <label class="block text-xs font-bold sm:col-span-2 lg:col-span-2">Tautan Google Maps
+                <label class="block text-xs font-bold">Tautan Google Maps
                     <input type="text" name="maps_url" value="<?= esc($profil['maps_url'] ?? 'xyz', 'attr') ?>" class="<?= $input ?>">
                 </label>
                 <label class="block text-xs font-bold sm:col-span-2 lg:col-span-3">Alamat Lengkap Toko
@@ -61,16 +64,16 @@
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <?php
                     $uploads = [
-                        'qris_image'   => ['label' => 'Gambar QRIS',        'cur' => $profil['qris_image'] ?? 'uploads/toko/qris.svg'],
-                        'foto_outlet'  => ['label' => 'Foto Outlet UMKM',   'cur' => $profil['foto_outlet'] ?? 'uploads/toko/doc-outlet.svg'],
-                        'foto_owner'   => ['label' => 'Foto Bersama Owner', 'cur' => $profil['foto_owner'] ?? 'uploads/toko/doc-owner.svg'],
-                        'foto_suasana' => ['label' => 'Foto Suasana Toko',  'cur' => $profil['foto_suasana'] ?? 'uploads/toko/doc-suasana.svg'],
+                        'qris_image'   => ['label' => 'Gambar QRIS',        'cur' => $profil['qris_image'] ?? 'uploads/toko/qris.svg', 'url' => qris_toko_url($profil)],
+                        'foto_outlet'  => ['label' => 'Foto Outlet UMKM',   'cur' => $profil['foto_outlet'] ?? 'uploads/toko/doc-outlet.svg', 'url' => base_url($profil['foto_outlet'] ?? 'uploads/toko/doc-outlet.svg')],
+                        'foto_owner'   => ['label' => 'Foto Bersama Owner', 'cur' => $profil['foto_owner'] ?? 'uploads/toko/doc-owner.svg', 'url' => base_url($profil['foto_owner'] ?? 'uploads/toko/doc-owner.svg')],
+                        'foto_suasana' => ['label' => 'Foto Suasana Toko',  'cur' => $profil['foto_suasana'] ?? 'uploads/toko/doc-suasana.svg', 'url' => base_url($profil['foto_suasana'] ?? 'uploads/toko/doc-suasana.svg')],
                     ];
                     foreach ($uploads as $field => $meta):
                 ?>
                     <div class="rounded-2xl border border-momo-100 p-3 dark:border-plum-800">
                         <p class="mb-2 text-xs font-bold"><?= esc($meta['label']) ?></p>
-                        <img src="<?= esc(base_url($meta['cur']), 'attr') ?>" alt="" class="mb-2 h-28 w-full rounded-xl object-cover">
+                        <img src="<?= esc($meta['url'], 'attr') ?>" alt="" class="mb-2 h-28 w-full rounded-xl object-cover">
                         <input type="file" name="<?= esc($field, 'attr') ?>" accept="image/*" class="block w-full text-[11px]">
                     </div>
                 <?php endforeach ?>

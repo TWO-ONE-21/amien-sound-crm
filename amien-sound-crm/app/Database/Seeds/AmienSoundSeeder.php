@@ -26,10 +26,11 @@ class AmienSoundSeeder extends Seeder
 
         $now = date('Y-m-d H:i:s');
 
-        // 1. Profil Toko (alamat, maps, WA, jam buka terisi; pemilik tetap 'xyz')
+        // 1. Profil Toko (alamat, maps, WA, jam buka terisi; pemilik & nmid 'xyz')
         $db->table('profil_toko')->insert([
             'nama_toko'       => 'Toko Pancing Amien Sound',
             'nama_pemilik'    => 'xyz',
+            'nmid'            => 'xyz',
             'alamat'          => 'Jl. Lintas Sumatera, Bunut, Kec. Kota Kisaran Barat, Kabupaten Asahan, Sumatera Utara 21211',
             'maps_url'        => 'https://maps.app.goo.gl/ctZETzXSsHTGE6kBA?g_st=ac',
             'jam_buka'        => 'Setiap Hari, 07.00 - 22.00 WIB',
