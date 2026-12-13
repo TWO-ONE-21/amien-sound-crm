@@ -1,0 +1,156 @@
+# Toko Pancing Amien Sound — Aplikasi Web CRM (CodeIgniter 4 + MySQL)
+
+Aplikasi **Customer Relationship Management (CRM) & E-Commerce** untuk UMKM **Toko Pancing Amien Sound**, dibangun dengan **CodeIgniter 4**, **MySQL/MariaDB**, **Tailwind CSS + Alpine.js + Bootstrap Icons** (tema **Pink `momo`/`plum`** dengan **Dark/Light Mode**), serta **Chart.js**.
+
+> Folder aplikasi web berada di: `amien-sound-crm/`
+
+---
+
+## 1. Fitur Utama (3 Pilar CRM + Standar Framework CI4)
+
+### A. CRM Operasional
+- **Storefront E-Commerce dengan Sidebar Lengkap & Topbar Modern** (navigasi lengkap untuk Guest/Member: *Katalog Alat Pancing, Keranjang & Checkout, Pesanan Saya, Promo, Profil & Loyalitas, Ulasan, Dokumentasi UMKM*, filter **Kategori Pancing** `Joran, Reel, Kail, Senar, Umpan & Essen, Aksesoris`, filter **Label Rekomendasi Umpan/Alat** `Galatama, Harian, Kolam, Sungai & Waduk, Laut, Pemula, Target Ikan Mas, Target Lele & Patin`, pencarian, detail produk).
+- **Keranjang Belanja AJAX Persisten** (tersimpan di `keranjang_aktif` dan otomatis dipulihkan saat member login kembali).
+- **Checkout & Pembayaran Lengkap**:
+  - Metode pemenuhan: **Ambil di Toko (Pickup)** & **Antar Kurir Lokal**.
+  - Metode pembayaran: **Transfer Bank** (pilih rekening bank, tombol salin rekening & nominal, upload bukti bayar), **QRIS Statis Toko** (tampil gambar QRIS + upload bukti bayar), dan **COD / Bayar di Tempat**.
+- **Alur Konfirmasi Pesanan**: Verifikasi pembayaran Lunas oleh Admin -> update status (`Menunggu` -> `Diproses` -> `Siap Diambil` / `Dikirim`) -> tombol **"Pesanan Diterima"** oleh Member -> otomatis tambah poin & update segmen RFM.
+- **Kasir Penjualan Langsung (POS)** dengan kontrol `+`/`-`, dukungan member & non-member, voucher, serta cetak struk/faktur (`AMS-YYYYMMDD-XXX`).
+- **CRUD Produk + Upload Foto Web**, **Low-Stock Alert (`stok <= min_stok`)**, dan **Klik Nama Pelanggan -> Lightbox Bukti Bayar** langsung dari daftar transaksi.
+
+### B. CRM Analitikal (RFM + Gamifikasi PBL)
+- **Segmentasi RFM Otomatis** (`Champions`, `Loyal Customers`, `Potential Loyalist`, `At Risk`, `Lost Customers`) yang menghitung ulang Recency, Frequency, dan Monetary secara dinamis dari transaksi selesai.
+- **Gamifikasi PBL (Points, Badges, Leaderboard)**:
+  - **Points**: otomatis bertambah saat pesanan selesai.
+  - **Badges / Tier Loyalitas**: `Bronze` -> `Silver` -> `Gold` -> `Platinum`.
+  - **Leaderboard Pemancing Loyal** di panel Owner & halaman Analitik RFM.
+- **Dashboard Owner Eksekutif**:
+  - 10 KPI utama (Omzet Bulan Ini, Pencapaian Target Bulanan, Total Transaksi Selesai, Rata-rata Order/AOV, Pelanggan Aktif, Repeat Customer Rate, Rating Toko, Menunggu Verifikasi Bukti, Stok Menipis, Keranjang Aktif).
+  - 3 Grafik **Chart.js**: Tren Omzet 6 Bulan, Distribusi Segmen RFM, dan Penjualan per Kategori Pancing.
+  - Pengaturan Target Penjualan Bulanan, Konfigurasi Ambang RFM, Laporan Penjualan + Cetak PDF/Print, serta **Backup Database `.sql`** sekali klik.
+
+### C. CRM Kolaboratif
+- **Voucher / Kupon Tersegmentasi RFM** (`All`, `Champions`, `Loyal`, `Potential`, `At Risk`, `Lost`, serta `Non-Member`) dengan validasi AJAX real-time saat checkout.
+- **Monitoring Keranjang Aktif (Abandoned Cart)** secara live lengkap dengan tombol follow-up WhatsApp.
+- **Rating Bintang 1–5 & Ulasan Pelanggan** (tampil di halaman publik `/ulasan`) + **Balasan Admin/Owner** dengan notifikasi otomatis ke pelanggan.
+- **Notifikasi Real-Time & Live Polling** (lonceng notifikasi + auto-refresh status pesanan & daftar transaksi).
+- **Halaman Dokumentasi UMKM** (`/dokumentasi`) yang menampilkan profil toko, lokasi, jam operasional, dan galeri dokumentasi yang dapat diedit langsung oleh Owner.
+
+---
+
+## 2. Akun Demo Siap Pakai
+
+### Login Staff (Owner & Admin) — `/login`
+| Role | Username | Email | Password |
+| :--- | :--- | :--- | :--- |
+| **Owner** | `owner` | `owner@amiensound.local` | `owner123` |
+| **Admin / Kasir** | `admin` | `admin@amiensound.local` | `admin123` |
+
+### Login Member — `/member/login`
+Semua akun member demo menggunakan password **`member123`** (bisa login dengan `username` atau `email`):
+
+| Nama | Username | Email | Segmen RFM Awal | Poin / Tier |
+| :--- | :--- | :--- | :--- | :--- |
+| Salsa Nabila | `salsa` | `salsa@member.local` | Champions | 225 pts (Gold) |
+| Rizky Pratama | `rizky` | `rizky@member.local` | Loyal Customers | 110 pts (Silver) |
+| Dika Mahendra | `dika` | `dika@member.local` | Potential Loyalist | 45 pts (Bronze) |
+| Fajar Nugroho | `fajar` | `fajar@member.local` | At Risk | 20 pts (Bronze) |
+| Bagas Saputra | `bagas` | `bagas@member.local` | Lost Customers | 8 pts (Bronze) |
+
+### Voucher Demo Siap Uji
+| Kode Voucher | Target Segmen | Min. Belanja |
+| :--- | :--- | :--- |
+| `STRIKE10` | Semua Pelanggan | Rp 75.000 |
+| `NONMEMBER2K` | Khusus Non-Member (POS) | Rp 20.000 |
+| `CHAMP15` | Khusus Champions | Rp 100.000 |
+| `LOYAL12` | Khusus Loyal Customers | Rp 80.000 |
+| `POTEN10K` | Khusus Potential Loyalist | Rp 60.000 |
+| `WINBACK15K` | Khusus At Risk | Rp 50.000 |
+
+---
+
+## 3. Cara Instalasi Lokal (Laragon / XAMPP)
+
+### Prasyarat
+- PHP **>= 8.2** dengan ekstensi `intl`, `mbstring`, `mysqli`, `json`, `fileinfo` aktif.
+- **Composer** (jika melakukan *clone* langsung dari GitHub tanpa folder `vendor/`).
+- MySQL / MariaDB.
+
+### Langkah-Langkah
+1. Letakkan (atau *clone*) repositori ini, lalu masuk ke folder web `amien-sound-crm` (`C:\laragon\www\amien-sound-crm` atau `C:\xampp\htdocs\amien-sound-crm`):
+   ```bash
+   cd amien-sound-crm
+   composer install
+   cp .env.example .env   # di Windows CMD: copy .env.example .env
+   ```
+   *(Lewati `composer install` jika folder `vendor/` sudah tersedia.)*
+2. Buat database MySQL baru bernama **`db_amien_sound_crm`**.
+3. Pilih **salah satu** cara mengisi database:
+   - **Cara 1 (Impor SQL langsung lewat phpMyAdmin/HeidiSQL):**
+     Impor file `amien-sound-crm/database/amien_sound_crm.sql` ke database `db_amien_sound_crm`.
+   - **Cara 2 (CLI Spark Migration + Seeder):**
+     ```bash
+     cd amien-sound-crm
+     php spark migrate:refresh
+     php spark db:seed AmienSoundSeeder
+     ```
+4. Sesuaikan file `amien-sound-crm/.env`:
+   ```ini
+   CI_ENVIRONMENT = development
+   app.baseURL = 'http://localhost:8080/'
+
+   database.default.hostname = localhost
+   database.default.database = db_amien_sound_crm
+   database.default.username = root
+   database.default.password =
+   database.default.DBDriver = MySQLi
+   database.default.port = 3306
+   ```
+   *(Jika memakai Laragon Virtual Host misalnya `http://amien-sound-crm.test/`, ubah `app.baseURL = 'http://amien-sound-crm.test/'`.)*
+5. Jalankan aplikasi:
+   - Via built-in server: `cd amien-sound-crm && php spark serve` -> buka `http://localhost:8080/`
+   - Atau via Laragon/XAMPP Apache (root `.htaccess` sudah meneruskan otomatis ke folder `public/`).
+
+---
+
+## 4. Melengkapi Data Profil UMKM & Gambar Toko
+
+Data identitas UMKM yang sebelumnya bernilai `xyz` (Nama Pemilik, Alamat Toko, Link Google Maps, Jam Operasional, WhatsApp, Nomor Rekening Bank, Foto QRIS Statis, dan Foto Dokumentasi Toko) **dapat diubah langsung tanpa menyentuh kode** melalui:
+
+1. Login sebagai **Owner** (`/login` -> `owner` / `owner123`).
+2. Buka menu **Profil & Pengaturan Toko** (`/owner/profil`).
+3. Perbarui data identitas, rekening bank, unggah gambar **QRIS Statis**, dan unggah **Foto Outlet / Owner / Suasana Toko**, lalu klik **Simpan**.
+4. Produk pancing juga dapat ditambah, diedit, atau diganti fotonya langsung melalui menu **Kelola Produk** (`/owner/produk` atau `/admin/produk`).
+
+---
+
+## 5. Panduan Deploy ke Hosting Gratis (DOM Cloud / Alwaysdata / cPanel)
+
+1. Upload seluruh isi folder `amien-sound-crm/` ke server hosting (atau clone lalu jalankan `composer install --no-dev` dan salin `.env.example` ke `.env`).
+2. Atur **Document Root / Web Root** mengarah ke folder `public/` (jika hosting tidak mengizinkan ubah Document Root, file `.htaccess` di root proyek sudah otomatis me-rewrite request ke `public/`).
+3. Buat database MySQL di panel hosting dan impor `amien-sound-crm/database/amien_sound_crm.sql`.
+4. Ubah `amien-sound-crm/.env`:
+   ```ini
+   CI_ENVIRONMENT = production
+   app.baseURL = 'https://domain-anda.com/'
+
+   database.default.hostname = <host_db_hosting>
+   database.default.database = <nama_db_hosting>
+   database.default.username = <user_db_hosting>
+   database.default.password = <pass_db_hosting>
+   ```
+5. Pastikan izin folder writable & upload (`chmod -R 775 writable public/uploads`).
+
+---
+
+## 6. Panduan Alur Presentasi (Mata Kuliah CRM & Pemrograman Framework)
+
+1. **Storefront & Kebutuhan Spesifik Toko Pancing**: Tunjukkan katalog alat pancing bertema Pink + Dark/Light Mode, filter **Kategori Pancing** dan **Label Rekomendasi Umpan/Alat** (`Galatama`, `Kolam`, `Target Ikan Mas`), serta halaman **Dokumentasi UMKM** (`/dokumentasi`).
+2. **CRM Operasional & Framework CI4**:
+   - Tambahkan produk ke keranjang (AJAX tanpa reload), tunjukkan **Abandoned Cart** muncul real-time di panel Admin.
+   - Uji **segment guard** voucher (`CHAMP15` ditolak untuk member baru, `STRIKE10` diterima) lalu checkout via **Transfer Bank** / **QRIS Statis** + upload bukti bayar.
+   - Di panel Admin, klik nama pelanggan di tabel transaksi untuk langsung melihat **Lightbox Bukti Bayar**, verifikasi **Lunas**, ubah status -> tunjukkan **notifikasi real-time** masuk di akun Member.
+   - Member klik **"Pesanan Diterima"** -> poin bertambah -> beri **Rating Bintang 5 & Ulasan** -> Admin membalas ulasan.
+   - Tunjukkan **Kasir POS (`+`/`-`)** & **Cetak Struk** (`AMS-...`).
+3. **CRM Analitikal (RFM + Gamifikasi PBL) & Panel Owner**:
+   - Login sebagai **Owner** -> tunjukkan **10 KPI**, **3 Grafik Chart.js** (Omzet, Distribusi RFM, Penjualan per Kategori Pancing), **Low-Stock Alert**, **Leaderboard Pemancing**, halaman **Analitik RFM** (termasuk kenaikan segmen otomatis pasca transaksi), **Laporan Penjualan + Cetak**, **Edit Profil Toko**, dan **Backup Database `.sql`**.

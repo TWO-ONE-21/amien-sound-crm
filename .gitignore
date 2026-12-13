@@ -1,0 +1,10 @@
+# Track hanya README.md, .gitignore, dan folder aplikasi web amien-sound-crm/
+/*
+!/.gitignore
+!/README.md
+!/amien-sound-crm/
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

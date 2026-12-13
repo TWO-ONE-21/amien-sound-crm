@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <rect width="600" height="450" fill="#ffe6ee"/>
+  <circle cx="490" cy="80" r="95" fill="#cc3a70" opacity="0.12"/>
+  <circle cx="100" cy="390" r="110" fill="#cc3a70" opacity="0.10"/>
+  <rect x="210" y="70" width="180" height="36" rx="18" fill="#cc3a70"/>
+  <text x="300" y="93" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#ffffff">JORAN</text>
+  <g transform="translate(235,145)" fill="none" stroke="#cc3a70" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 70 C38 24, 86 24, 114 70 C86 102, 38 102, 10 70 Z" fill="#ffffff"/>
+    <path d="M114 70 L136 52 L136 88 Z" fill="#cc3a70" opacity="0.28"/>
+    <circle cx="40" cy="66" r="4" fill="#cc3a70"/>
+  </g>
+  <text x="300" y="315" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="#2a1f2d">Joran Carbon Spinning</text>
+  <text x="300" y="348" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6a5170">Toko Pancing Amien Sound</text>
+</svg>
