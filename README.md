@@ -126,9 +126,44 @@ Alamat outlet (`Jl. Lintas Sumatera, Bunut, Kota Kisaran Barat`), tautan Google 
 
 ## 5. Panduan Deploy ke Hosting Gratis (DOM Cloud / Alwaysdata / cPanel)
 
+### A. Deploy Otomatis di DOM Cloud
+Gunakan konfigurasi YAML berikut saat pertama kali deploy (aman untuk re-deploy/GitHub Action karena memakai `php spark app:seed-awal` yang **otomatis melewati seeding jika database sudah berisi data**, sehingga produk dan pesanan baru tidak akan tertimpa):
+
+```yaml
+source: 'https://github.com/TWO-ONE-21/amien-sound-crm'
+nginx:
+  root: public_html/amien-sound-crm/public
+  fastcgi: 'on'
+  locations:
+    - match: /
+      try_files: '$uri $uri/ /index.php$is_args$args'
+    - match: '~ \.[^\/]+(?<!\.php)$'
+      try_files: '$uri =404'
+commands:
+  - cd amien-sound-crm
+  - rm -f public/.htaccess
+  - 'printf "CI_ENVIRONMENT = production\napp.baseURL = \"https://%s/\"\ndatabase.default.hostname = localhost\ndatabase.default.database = \"%s\"\ndatabase.default.username = \"%s\"\ndatabase.default.password = \"%s\"\ndatabase.default.DBDriver = MySQLi\ndatabase.default.port = 3306\n" "${DOMAIN}" "${DATABASE}" "${USERNAME}" "${MYPASSWD}" > .env'
+  - composer install --no-dev --optimize-autoloader
+  - chmod -R 775 writable public/uploads
+  - php spark migrate --all
+  - php spark app:seed-awal
+```
+
+Untuk update selanjutnya lewat GitHub Action / `"Tambahkan tugas deploy"` di DOM Cloud (tanpa menghapus file upload), cukup jalankan:
+```yaml
+commands:
+  - git pull
+  - cd amien-sound-crm
+  - composer install --no-dev --optimize-autoloader
+  - chmod -R 775 writable public/uploads
+  - php spark migrate --all
+  - php spark app:seed-awal
+```
+
+### B. Hosting Manual / cPanel / Alwaysdata
 1. Upload seluruh isi folder `amien-sound-crm/` ke server hosting (atau clone lalu jalankan `composer install --no-dev` dan salin `.env.example` ke `.env`).
 2. Atur **Document Root / Web Root** mengarah ke folder `public/` (jika hosting tidak mengizinkan ubah Document Root, file `.htaccess` di root proyek sudah otomatis me-rewrite request ke `public/`).
-3. Buat database MySQL di panel hosting dan impor `amien-sound-crm/database/amien_sound_crm.sql`.
+3. Buat database MySQL di panel hosting dan impor `amien-sound-crm/database/amien_sound_crm.sql` (atau jalankan `php spark migrate --all && php spark app:seed-awal`).
 4. Ubah `amien-sound-crm/.env`:
    ```ini
    CI_ENVIRONMENT = production
