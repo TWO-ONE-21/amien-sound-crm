@@ -144,10 +144,12 @@ commands:
 ```
 *(Catatan penting: pastikan pada bagian `nginx` tidak ada backslash sebelum tanda `$`, misalnya `\$uri` adalah salah, harus `$uri`.)*
 
-Untuk update selanjutnya lewat GitHub Action / `"Tambahkan tugas deploy"` di DOM Cloud (tanpa menghapus file upload maupun data live), cukup jalankan:
+Untuk update selanjutnya lewat GitHub Action / `"Tambahkan tugas deploy"` di DOM Cloud (tanpa menghapus file upload maupun data live, serta aman terhadap perbedaan permission file), cukup jalankan:
 ```yaml
 commands:
-  - git pull
+  - git config core.filemode false
+  - git fetch origin main
+  - git reset --hard origin/main
   - . amien-sound-crm/deploy-domcloud.sh
 ```
 
