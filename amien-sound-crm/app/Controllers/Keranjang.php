@@ -25,7 +25,7 @@ class Keranjang extends BaseController
         $rfm       = $memberId ? (new RfmAnalyticsModel())->getRfmUntukMember($memberId) : null;
         $segKey    = $rfm['segment_key'] ?? 'non_member';
         $isBaru    = ! $memberId || ((int) ($rfm['frequency'] ?? 0) === 0);
-        $eligible  = (new KuponModel())->getEligibleUntukSegmen($segKey, $isBaru);
+        $eligible  = (new KuponModel())->getEligibleUntukSegmen($segKey, $isBaru, null, $memberId);
 
         return view('publik/checkout', [
             'title'         => 'Keranjang & Checkout',

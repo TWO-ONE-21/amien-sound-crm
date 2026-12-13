@@ -41,10 +41,56 @@ class KuponModel extends Model
             ->findAll();
     }
 
-    public function getEligibleUntukSegmen(string $segment, bool $isPembeliBaru = false, ?string $today = null): array
+    /**
+     * @return array<string, int> [kode_kupon => total_terpakai]
+     */
+    public function getUsedCountMap(): array
+    {
+        $rows = $this->db->table('pesanan')
+            ->select('kode_kupon, COUNT(id) AS jml')
+            ->where('kode_kupon IS NOT NULL', null, false)
+            ->where("kode_kupon != ''", null, false)
+            ->where('status !=', 'Dibatalkan')
+            ->groupBy('kode_kupon')
+            ->get()
+            ->getResultArray();
+
+        $map = [];
+        foreach ($rows as $r) {
+            $map[(string) $r['kode_kupon']] = (int) $r['jml'];
+        }
+        return $map;
+    }
+
+    /**
+     * @return array<int, list<string>> [member_id => list<kode_kupon>]
+     */
+    public function getUsedKuponMapPerMember(): array
+    {
+        $rows = $this->db->table('pesanan')
+            ->select('member_id, kode_kupon')
+            ->where('member_id IS NOT NULL', null, false)
+            ->where('kode_kupon IS NOT NULL', null, false)
+            ->where("kode_kupon != ''", null, false)
+            ->where('status !=', 'Dibatalkan')
+            ->get()
+            ->getResultArray();
+
+        $map = [];
+        foreach ($rows as $r) {
+            $mid  = (int) $r['member_id'];
+            $kode = (string) $r['kode_kupon'];
+            if ($mid > 0 && $kode !== '' && ! in_array($kode, $map[$mid] ?? [], true)) {
+                $map[$mid][] = $kode;
+            }
+        }
+        return $map;
+    }
+
+    public function getEligibleUntukSegmen(string $segment, bool $isPembeliBaru = false, ?string $today = null, ?int $memberId = null): array
     {
         $today = $today ?? date('Y-m-d');
-        return $this->where('aktif', 'Y')
+        $rows  = $this->where('aktif', 'Y')
             ->groupStart()
                 ->where('mulai_tanggal IS NULL', null, false)
                 ->orWhere('mulai_tanggal <=', $today)
@@ -62,6 +108,23 @@ class KuponModel extends Model
             ->groupEnd()
             ->orderBy('nilai', 'DESC')
             ->findAll();
+
+        $usedCounts = $this->getUsedCountMap();
+        $usedByMember = ($memberId && $memberId > 0)
+            ? ($this->getUsedKuponMapPerMember()[$memberId] ?? [])
+            : [];
+
+        return array_values(array_filter($rows, static function (array $row) use ($usedCounts, $usedByMember): bool {
+            $kode  = (string) $row['kode'];
+            $kuota = (int) ($row['kuota'] ?? 0);
+            if ($kuota > 0 && ($usedCounts[$kode] ?? 0) >= $kuota) {
+                return false;
+            }
+            if (in_array($kode, $usedByMember, true)) {
+                return false;
+            }
+            return true;
+        }));
     }
 
     public function validasiKupon(string $kode, int $subtotal, string $segment, bool $isPembeliBaru = false, ?int $memberId = null): array

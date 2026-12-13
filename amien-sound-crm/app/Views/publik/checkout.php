@@ -85,7 +85,7 @@
                         <a href="<?= site_url('promo') ?>" class="text-xs font-bold text-momo-600 hover:underline dark:text-momo-300">Lihat Semua</a>
                     </div>
                     <div class="mt-3 flex gap-2">
-                        <input type="text" x-model="inputKupon" @keydown.enter.prevent="cekKupon()" placeholder="Masukkan kode (misal: STRIKE10 / NONMEMBER2K)"
+                        <input type="text" x-model="inputKupon" @keydown.enter.prevent="cekKupon()" placeholder="Pilih voucher di bawah atau ketik kode"
                                class="flex-1 rounded-2xl border border-momo-200 bg-white px-3.5 py-2 text-sm uppercase focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800">
                         <button type="button" @click="cekKupon()" :disabled="loadingKupon"
                                 class="rounded-full bg-momo-600 px-5 py-2 text-xs font-bold text-white hover:bg-momo-700 disabled:opacity-60">
@@ -101,10 +101,14 @@
 
                     <?php if (! empty($eligiblePromo)): ?>
                         <div class="mt-3 flex flex-wrap gap-2">
-                            <?php foreach ($eligiblePromo as $ep): ?>
-                                <button type="button" @click="inputKupon = '<?= esc($ep['kode'], 'js') ?>'; cekKupon();"
-                                        class="rounded-full border border-momo-200 bg-momo-50 px-3 py-1 text-[11px] font-bold text-momo-700 hover:bg-momo-600 hover:text-white dark:border-plum-700 dark:bg-plum-800 dark:text-momo-300">
-                                    <?= esc($ep['kode']) ?> (<?= $ep['jenis'] === 'persen' ? (int) $ep['nilai'] . '%' : rupiah($ep['nilai']) ?>)
+                            <?php foreach ($eligiblePromo as $ep):
+                                $bisaPakai = $subtotal >= (int) $ep['min_belanja'];
+                            ?>
+                                <button type="button"
+                                        <?= $bisaPakai ? '' : 'disabled' ?>
+                                        @click="inputKupon = '<?= esc($ep['kode'], 'js') ?>'; cekKupon();"
+                                        class="rounded-full border px-3 py-1 text-[11px] font-bold transition <?= $bisaPakai ? 'border-momo-200 bg-momo-50 text-momo-700 hover:bg-momo-600 hover:text-white dark:border-plum-700 dark:bg-plum-800 dark:text-momo-300' : 'cursor-not-allowed border-plum-200 bg-plum-100 text-plum-400 dark:border-plum-800 dark:bg-plum-800/40' ?>">
+                                    <?= esc($ep['kode']) ?> (<?= $ep['jenis'] === 'persen' ? (int) $ep['nilai'] . '%' : rupiah($ep['nilai']) ?>)<?= $bisaPakai ? '' : ' · Min. ' . rupiah($ep['min_belanja']) ?>
                                 </button>
                             <?php endforeach ?>
                         </div>

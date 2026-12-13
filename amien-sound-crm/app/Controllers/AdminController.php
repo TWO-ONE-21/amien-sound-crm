@@ -193,12 +193,50 @@ class AdminController extends BaseController
 
     public function kasir(): string
     {
+        $kuponModel   = new KuponModel();
+        $usedCounts   = $kuponModel->getUsedCountMap();
+        $usedByMember = $kuponModel->getUsedKuponMapPerMember();
+
+        $members = array_map(static function (array $m) use ($usedByMember): array {
+            $mid = (int) $m['id'];
+            return [
+                'id'            => $mid,
+                'nama'          => $m['nama'],
+                'username'      => $m['username'] ?: $m['email'],
+                'segment_key'   => $m['segment_key'],
+                'segment_label' => $m['segment_label'],
+                'is_baru'       => ((int) ($m['frequency'] ?? 0) === 0),
+                'used_kupons'   => $usedByMember[$mid] ?? [],
+            ];
+        }, (new RfmAnalyticsModel())->getDaftarMemberRfm());
+
+        usort($members, static fn ($a, $b) => strcmp($a['nama'], $b['nama']));
+
+        $promos = array_map(static function (array $pr) use ($usedCounts): array {
+            $kode  = (string) $pr['kode'];
+            $kuota = (int) ($pr['kuota'] ?? 0);
+            $used  = (int) ($usedCounts[$kode] ?? 0);
+            return [
+                'kode'           => $kode,
+                'judul'          => $pr['judul'] ?: $kode,
+                'jenis'          => $pr['jenis'],
+                'nilai'          => (int) $pr['nilai'],
+                'maks_diskon'    => (int) ($pr['maks_diskon'] ?? 0),
+                'min_belanja'    => (int) ($pr['min_belanja'] ?? 0),
+                'kuota'          => $kuota,
+                'used_count'     => $used,
+                'kuota_habis'    => ($kuota > 0 && $used >= $kuota),
+                'target_segment' => $pr['target_segment'],
+                'segment_label'  => KuponModel::SEGMENT_LABELS[$pr['target_segment']] ?? $pr['target_segment'],
+            ];
+        }, $kuponModel->getAktif());
+
         return view('admin/pos', [
             'title'     => 'Kasir Langsung (POS)',
             'pageTitle' => 'Kasir Penjualan Langsung (POS)',
             'produk'    => (new ProdukModel())->where('aktif', 'Y')->where('stok >', 0)->orderBy('nmproduk', 'ASC')->findAll(),
-            'members'   => (new MemberModel())->orderBy('nama', 'ASC')->findAll(),
-            'promos'    => (new KuponModel())->getAktif(),
+            'members'   => $members,
+            'promos'    => $promos,
         ]);
     }
 
@@ -218,7 +256,7 @@ class AdminController extends BaseController
             }
             $pr = $produkModel->find($pid);
             if (! $pr || (int) $pr['stok'] < $qty) {
-                return redirect()->back()->with('error', 'Stok ' . ($pr['nmproduk'] ?? 'produk') . ' tidak mencukupi.');
+                return redirect()->to(site_url('admin/kasir'))->withInput()->with('error', 'Stok ' . ($pr['nmproduk'] ?? 'produk') . ' tidak mencukupi.');
             }
             $selected[] = [
                 'produk'  => $pr,
@@ -241,7 +279,7 @@ class AdminController extends BaseController
         );
 
         if (! $res['ok']) {
-            return redirect()->to(site_url('admin/kasir'))->with('error', $res['error'] ?? 'Transaksi kasir gagal.');
+            return redirect()->to(site_url('admin/kasir'))->withInput()->with('error', $res['error'] ?? 'Transaksi kasir gagal.');
         }
 
         return redirect()->to(site_url('admin/transaksi/' . $res['id']))

@@ -99,7 +99,7 @@ class Beranda extends BaseController
             'namaToko'      => $profil['nama_toko'],
             'profil'        => $profil,
             'rfm'           => $rfm,
-            'eligiblePromo' => $kuponModel->getEligibleUntukSegmen($segKey, $isBaru),
+            'eligiblePromo' => $kuponModel->getEligibleUntukSegmen($segKey, $isBaru, null, $memberId),
             'semuaPromo'    => $kuponModel->getAktif(),
             'segmentLabels' => KuponModel::SEGMENT_LABELS,
         ]);
