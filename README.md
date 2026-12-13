@@ -140,24 +140,15 @@ nginx:
     - match: '~ \.[^\/]+(?<!\.php)$'
       try_files: '$uri =404'
 commands:
-  - cd amien-sound-crm
-  - rm -f public/.htaccess
-  - 'printf "CI_ENVIRONMENT = production\napp.baseURL = \"https://%s/\"\ndatabase.default.hostname = localhost\ndatabase.default.database = \"%s\"\ndatabase.default.username = \"%s\"\ndatabase.default.password = \"%s\"\ndatabase.default.DBDriver = MySQLi\ndatabase.default.port = 3306\n" "${DOMAIN}" "${DATABASE}" "${USERNAME}" "${MYPASSWD}" > .env'
-  - composer install --no-dev --optimize-autoloader
-  - chmod -R 775 writable public/uploads
-  - php spark migrate --all
-  - php spark app:seed-awal
+  - . amien-sound-crm/deploy-domcloud.sh
 ```
+*(Catatan penting: pastikan pada bagian `nginx` tidak ada backslash sebelum tanda `$`, misalnya `\$uri` adalah salah, harus `$uri`.)*
 
-Untuk update selanjutnya lewat GitHub Action / `"Tambahkan tugas deploy"` di DOM Cloud (tanpa menghapus file upload), cukup jalankan:
+Untuk update selanjutnya lewat GitHub Action / `"Tambahkan tugas deploy"` di DOM Cloud (tanpa menghapus file upload maupun data live), cukup jalankan:
 ```yaml
 commands:
   - git pull
-  - cd amien-sound-crm
-  - composer install --no-dev --optimize-autoloader
-  - chmod -R 775 writable public/uploads
-  - php spark migrate --all
-  - php spark app:seed-awal
+  - . amien-sound-crm/deploy-domcloud.sh
 ```
 
 ### B. Hosting Manual / cPanel / Alwaysdata
