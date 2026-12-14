@@ -27,7 +27,6 @@ class AmienSoundSeeder extends Seeder
 
         $now = date('Y-m-d H:i:s');
 
-        // 1. Profil Toko (alamat, maps, WA, jam buka terisi; pemilik & nmid 'xyz')
         $db->table('profil_toko')->insert([
             'nama_toko'       => 'Toko Pancing Amien Sound',
             'nama_pemilik'    => 'xyz',
@@ -48,7 +47,6 @@ class AmienSoundSeeder extends Seeder
             'updated_at'             => $now,
         ]);
 
-        // 2. Staff Users (Owner, Admin & CS / Sales)
         $db->table('users')->insertBatch([
             [
                 'nama'       => 'Pemilik Amien Sound',
@@ -96,7 +94,6 @@ class AmienSoundSeeder extends Seeder
             ],
         ]);
 
-        // 3. Members (5 segmen RFM + kategori Baru/Loyal/VIP + Pipeline + Tanggal Lahir)
         $memberPwd = password_hash('member123', PASSWORD_DEFAULT);
         $db->table('members')->insertBatch([
             [
@@ -176,7 +173,6 @@ class AmienSoundSeeder extends Seeder
             ],
         ]);
 
-        // 4. Produk Pancing (bisa diubah/ditambah sendiri oleh Salsa lewat web)
         $db->table('produk')->insertBatch([
             [
                 'kdproduk'          => 'TP-001',
@@ -316,7 +312,6 @@ class AmienSoundSeeder extends Seeder
             ],
         ]);
 
-        // 5. Kupon & Voucher Promo (termasuk Non-Member / Pembeli Baru & tiap segmen RFM)
         $start = date('Y-m-d', strtotime('-7 days'));
         $end   = date('Y-m-d', strtotime('+180 days'));
         $db->table('kupon')->insertBatch([
@@ -418,7 +413,6 @@ class AmienSoundSeeder extends Seeder
             ],
         ]);
 
-        // 6. Target Penjualan 6 bulan terakhir
         $targets = [];
         for ($i = 5; $i >= 0; $i--) {
             $ts        = strtotime("-{$i} months");
@@ -432,7 +426,6 @@ class AmienSoundSeeder extends Seeder
         }
         $db->table('target_penjualan')->insertBatch($targets);
 
-        // 7. Riwayat Pesanan Realistis (6 bulan terakhir, mencakup 5 segmen RFM + 1 pesanan aktif siap konfirmasi)
         $produkMap = [];
         foreach ($db->table('produk')->get()->getResultArray() as $pr) {
             $produkMap[(int) $pr['id']] = $pr;
@@ -443,7 +436,6 @@ class AmienSoundSeeder extends Seeder
         }
 
         $riwayat = [
-            // Salsa (ID 1) -> Champions (8x belanja selesai, terbaru 2 hari lalu, total > 2jt)
             [1, 130, 'online', 'antar', 'transfer', 'bca', 'Selesai', 'STRIKE10', 25000, [[1, 1], [2, 1]]],
             [1, 102, 'online', 'pickup', 'qris', null, 'Selesai', null, 0, [[5, 2], [6, 3]]],
             [1, 78,  'kasir',  'pickup', 'cod', null, 'Selesai', null, 0, [[1, 1], [4, 2]]],
@@ -452,29 +444,23 @@ class AmienSoundSeeder extends Seeder
             [1, 18,  'kasir',  'pickup', 'cod', null, 'Selesai', null, 0, [[5, 3], [6, 2]]],
             [1, 8,   'online', 'antar', 'transfer', 'mandiri', 'Selesai', 'CHAMP15', 45000, [[1, 1], [5, 2]]],
             [1, 2,   'online', 'antar', 'qris', null, 'Selesai', null, 0, [[2, 1], [4, 1]]],
-            // Pesanan aktif Salsa siap uji tombol "Pesanan Diterima"
             [1, 0,   'online', 'antar', 'transfer', 'bca', 'Dikirim', null, 0, [[5, 2], [7, 2]]],
 
-            // Rizky (ID 2) -> Loyal (5x belanja selesai, terbaru 10 hari lalu)
             [2, 100, 'online', 'antar', 'transfer', 'bri', 'Selesai', null, 0, [[1, 1], [3, 2]]],
             [2, 68,  'kasir',  'pickup', 'cod', null, 'Selesai', null, 0, [[4, 2], [6, 2]]],
             [2, 42,  'online', 'pickup', 'qris', null, 'Selesai', 'LOYAL12', 20000, [[2, 1]]],
             [2, 24,  'online', 'antar', 'transfer', 'bca', 'Selesai', null, 0, [[5, 2], [7, 2]]],
             [2, 10,  'online', 'pickup', 'qris', null, 'Selesai', null, 0, [[8, 1], [5, 1]]],
 
-            // Dika (ID 3) -> Potential Loyalist (3x belanja selesai, terbaru 15 hari lalu)
             [3, 35,  'online', 'pickup', 'cod', null, 'Selesai', 'NONMEMBER2K', 2000, [[6, 2], [3, 2]]],
             [3, 22,  'online', 'antar', 'transfer', 'mandiri', 'Selesai', null, 0, [[4, 1], [5, 1]]],
             [3, 15,  'kasir',  'pickup', 'cod', null, 'Selesai', 'POTEN10K', 10000, [[8, 1], [7, 2]]],
 
-            // Fajar (ID 4) -> At Risk (2x belanja selesai, terakhir 48 hari lalu)
             [4, 85,  'online', 'pickup', 'cod', null, 'Selesai', null, 0, [[1, 1]]],
             [4, 48,  'kasir',  'pickup', 'cod', null, 'Selesai', null, 0, [[5, 1], [6, 2]]],
 
-            // Bagas (ID 5) -> Lost / Hibernating (1x belanja selesai 115 hari lalu)
             [5, 115, 'kasir',  'pickup', 'cod', null, 'Selesai', null, 0, [[6, 2], [3, 1]]],
 
-            // Transaksi Kasir Non-Member (Walk-in)
             [null, 3, 'kasir', 'pickup', 'cod', null, 'Selesai', 'NONMEMBER2K', 2000, [[6, 2], [7, 1]]],
         ];
 
@@ -544,7 +530,6 @@ class AmienSoundSeeder extends Seeder
             }
         }
 
-        // 8. Contoh Ulasan & Rating + Balasan Admin
         if (count($selesaiIds) >= 3) {
             $u1 = $selesaiIds[count($selesaiIds) - 1];
             $u2 = $selesaiIds[count($selesaiIds) - 2];
@@ -587,7 +572,6 @@ class AmienSoundSeeder extends Seeder
             ]);
         }
 
-        // 9. Contoh 1 Keranjang Belum Checkout (untuk demo monitoring keranjang)
         $db->table('keranjang_aktif')->insert([
             'member_id'   => 3,
             'cart_json'   => json_encode([
@@ -599,7 +583,6 @@ class AmienSoundSeeder extends Seeder
             'updated_at'  => date('Y-m-d H:i:s', strtotime('-2 hours')),
         ]);
 
-        // 10. Contoh Notifikasi Awal (termasuk alert stok menipis)
         $db->table('notifikasi')->insertBatch([
             [
                 'recipient_role' => 'admin',
@@ -643,7 +626,6 @@ class AmienSoundSeeder extends Seeder
             ],
         ]);
 
-        // 11. Interaksi Pelanggan E-CRM
         $db->table('customer_interactions')->insertBatch([
             [
                 'member_id'            => 1,
@@ -671,7 +653,6 @@ class AmienSoundSeeder extends Seeder
             ],
         ]);
 
-        // 12. Tiket Komplain & Balasan (contoh multi-saluran terhubung ke profil Member)
         $db->table('complaints')->insertBatch([
             [
                 'nomor_tiket'      => 'TKT-AS-0001',
@@ -742,7 +723,6 @@ class AmienSoundSeeder extends Seeder
             ],
         ]);
 
-        // 13. Pesan Omnichannel (Form Kontak, Live Chat, WA, IG)
         $db->table('omnichannel_messages')->insertBatch([
             [
                 'member_id'              => 1,
@@ -782,7 +762,6 @@ class AmienSoundSeeder extends Seeder
             ],
         ]);
 
-        // 14. Log Aktivitas Awal
         $db->table('activity_logs')->insert([
             'actor_type'  => 'system',
             'actor_id'    => null,

@@ -1,7 +1,6 @@
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
-<!-- Ringkasan Metode RFM + Filter 5 Segmen -->
 <section class="mb-6 rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -26,7 +25,6 @@
     </div>
 </section>
 
-<!-- Tabel Hasil Skoring RFM -->
 <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
     <div class="overflow-x-auto">
         <table class="w-full text-left text-xs sm:text-sm">

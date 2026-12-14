@@ -97,13 +97,10 @@
 </head>
 <body x-data="{ sidebarOpen: false }" class="min-h-screen bg-momo-50 text-plum-800 antialiased transition-colors dark:bg-plum-950 dark:text-plum-100">
     <div class="flex min-h-screen">
-        <!-- Mobile Backdrop -->
         <div x-cloak x-show="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-plum-950/60 backdrop-blur-sm lg:hidden"></div>
 
-        <!-- Sidebar Storefront & Portal Member -->
         <?= $this->include('layout/publik_sidebar') ?>
 
-        <!-- Konten Utama -->
         <div class="flex min-w-0 flex-1 flex-col">
             <?= $this->include('layout/publik_navbar') ?>
 
@@ -127,7 +124,6 @@
         </div>
     </div>
 
-    <!-- Lightbox Modal Global -->
     <div x-cloak x-show="$store.lightbox.open" x-transition.opacity
          @keydown.escape.window="$store.lightbox.close()"
          @click.self="$store.lightbox.close()"
@@ -142,7 +138,6 @@
         </div>
     </div>
 
-    <!-- Toast Notifications -->
     <div class="pointer-events-none fixed bottom-20 right-5 z-50 flex flex-col gap-2">
         <template x-for="t in $store.toast.items" :key="t.id">
             <div x-transition class="pointer-events-auto flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-lg"
@@ -153,7 +148,6 @@
         </template>
     </div>
 
-    <!-- Floating Live Chat Widget -->
     <div x-data="{
             open: false,
             loading: false,

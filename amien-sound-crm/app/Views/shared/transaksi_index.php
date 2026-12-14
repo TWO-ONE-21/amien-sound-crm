@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
-    <!-- Filter Bar -->
     <form method="get" action="<?= site_url($baseRoute . '/transaksi') ?>" class="mb-5 flex flex-wrap items-center gap-2.5">
         <input type="text" name="q" value="<?= esc($search ?? '', 'attr') ?>" placeholder="Cari kode AMS / nama pelanggan..."
                class="w-full rounded-full border border-momo-200 bg-momo-50/50 px-4 py-2 text-xs focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800 sm:w-56">

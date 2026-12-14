@@ -14,13 +14,11 @@
     </div>
 
     <div class="flex items-center gap-2">
-        <!-- Toggle Tema -->
         <button type="button" @click="$store.tema.toggle()" class="flex h-9 w-9 items-center justify-center rounded-2xl text-plum-600 hover:bg-momo-100 dark:text-plum-200 dark:hover:bg-plum-800" aria-label="Ganti Tema">
             <i class="bi bi-moon-stars text-lg dark:hidden"></i>
             <i class="bi bi-sun hidden text-lg text-amber-300 dark:inline"></i>
         </button>
 
-        <!-- Lonceng Notifikasi Staff -->
         <div x-data="{ open: false }" class="relative" @keydown.escape="open = false" data-notif-widget data-notif-scope="staff">
             <button type="button" @click="open = !open" class="relative flex h-9 w-9 items-center justify-center rounded-2xl text-plum-600 hover:bg-momo-100 dark:text-plum-200 dark:hover:bg-plum-800" aria-label="Notifikasi">
                 <i class="bi bi-bell text-lg"></i>
@@ -38,7 +36,6 @@
             </div>
         </div>
 
-        <!-- Dropdown Akun -->
         <div x-data="{ open: false }" class="relative" @keydown.escape="open = false">
             <button type="button" @click="open = !open" class="flex items-center gap-2 rounded-full border border-momo-200 bg-momo-50/70 px-2.5 py-1 text-xs font-bold hover:border-momo-400 dark:border-plum-700 dark:bg-plum-800">
                 <span class="flex h-7 w-7 items-center justify-center rounded-full bg-momo-600 text-xs text-white">

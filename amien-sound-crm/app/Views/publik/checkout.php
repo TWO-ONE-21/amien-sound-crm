@@ -51,7 +51,6 @@
         </div>
     <?php else: ?>
         <div class="grid gap-8 lg:grid-cols-12">
-            <!-- Kolom Kiri: Daftar Item & Voucher -->
             <div class="space-y-4 lg:col-span-7">
                 <?php foreach ($items as $i): ?>
                     <div class="<?= $kotak ?> flex flex-wrap items-center gap-4">
@@ -78,7 +77,6 @@
                     </div>
                 <?php endforeach ?>
 
-                <!-- Box Voucher / Promo (AJAX Instan) -->
                 <div class="<?= $kotak ?>">
                     <div class="flex items-center justify-between gap-2">
                         <h2 class="text-base font-bold"><i class="bi bi-ticket-perforated-fill me-1.5 text-momo-600"></i>Kode Voucher &amp; Promo</h2>
@@ -116,7 +114,6 @@
                 </div>
             </div>
 
-            <!-- Kolom Kanan: Form Pemenuhan, Pembayaran & Ringkasan -->
             <div class="lg:col-span-5">
                 <form action="<?= site_url('pesanan/buat') ?>" method="post" enctype="multipart/form-data" class="<?= $kotak ?> space-y-5">
                     <?= csrf_field() ?>
@@ -134,7 +131,6 @@
                             </div>
                         </div>
                     <?php else: ?>
-                        <!-- Metode Pemenuhan -->
                         <div>
                             <p class="mb-2 text-xs font-bold uppercase tracking-wider text-plum-500">1. Metode Pengambilan / Pengiriman</p>
                             <div class="grid grid-cols-2 gap-2.5">
@@ -169,7 +165,6 @@
                             <input type="text" name="catatan" maxlength="255" value="<?= esc(old('catatan'), 'attr') ?>" placeholder="Misal: racikan umpan target ikan mas / kirim sore" class="<?= $input ?>">
                         </label>
 
-                        <!-- Metode Pembayaran -->
                         <div>
                             <p class="mb-2 text-xs font-bold uppercase tracking-wider text-plum-500">2. Metode Pembayaran</p>
                             <div class="grid grid-cols-3 gap-2">
@@ -191,7 +186,6 @@
                             </div>
                         </div>
 
-                        <!-- Panel Transfer Bank (Pilih Bank + Salin Rekening + Salin Nominal) -->
                         <div x-cloak x-show="bayar === 'transfer'" class="space-y-3 rounded-2xl border border-momo-200 bg-momo-50/70 p-4 text-xs dark:border-plum-700 dark:bg-plum-800/60">
                             <label class="block font-bold">Pilih Bank Tujuan
                                 <select name="bank_tujuan" x-model="bankKey" class="<?= $input ?>">
@@ -217,7 +211,6 @@
                             </label>
                         </div>
 
-                        <!-- Panel QRIS Toko -->
                         <div x-cloak x-show="bayar === 'qris'" class="space-y-3 rounded-2xl border border-momo-200 bg-momo-50/70 p-4 text-xs dark:border-plum-700 dark:bg-plum-800/60">
                             <p class="font-bold text-momo-700 dark:text-momo-300"><i class="bi bi-qr-code me-1"></i>Pembayaran QRIS Toko</p>
                             <p class="text-plum-600 dark:text-plum-300">Pindai kode QRIS di bawah, masukkan nominal sesuai total bayar, lalu unggah bukti pembayarannya.</p>
@@ -237,7 +230,6 @@
                             </label>
                         </div>
 
-                        <!-- Tukar Poin Member -->
                         <?php if ($poinTersedia > 0): ?>
                             <label class="flex cursor-pointer items-center gap-3 rounded-2xl border border-momo-200 bg-momo-50/50 p-3 text-xs font-bold dark:border-plum-700 dark:bg-plum-800/50">
                                 <input type="checkbox" name="pakai_poin" value="1" x-model="pakaiPoin" class="h-4 w-4 accent-momo-600">
@@ -246,7 +238,6 @@
                         <?php endif ?>
                     <?php endif ?>
 
-                    <!-- Ringkasan Biaya -->
                     <dl class="space-y-2 border-t border-momo-100 pt-4 text-sm dark:border-plum-800">
                         <div class="flex justify-between"><dt class="text-plum-500">Subtotal</dt><dd class="font-semibold" x-text="fmtRp(subtotal)"></dd></div>
                         <div class="flex justify-between text-emerald-600 dark:text-emerald-400" x-show="diskon > 0">

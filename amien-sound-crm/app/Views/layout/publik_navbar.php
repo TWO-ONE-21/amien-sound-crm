@@ -10,7 +10,6 @@
 ?>
 <header class="sticky top-0 z-30 border-b border-momo-200/80 bg-white/90 backdrop-blur-md dark:border-plum-800 dark:bg-plum-900/90">
     <nav class="flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
-        <!-- Tombol Sidebar Mobile + Judul Halaman -->
         <div class="flex min-w-0 items-center gap-3">
             <button type="button" @click="sidebarOpen = true" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-momo-200 text-plum-700 hover:bg-momo-50 dark:border-plum-700 dark:text-plum-200 lg:hidden" aria-label="Buka Sidebar Navigasi">
                 <i class="bi bi-list text-xl"></i>
@@ -20,7 +19,6 @@
             </div>
         </div>
 
-        <!-- Pencarian Cepat Desktop -->
         <form method="get" action="<?= site_url('/') ?>#katalog" class="hidden w-full max-w-xs items-center md:flex">
             <div class="relative w-full">
                 <i class="bi bi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-plum-400"></i>
@@ -30,13 +28,11 @@
         </form>
 
         <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <!-- Toggle Dark / Light Mode -->
             <button type="button" @click="$store.tema.toggle()" class="flex h-9 w-9 items-center justify-center rounded-2xl text-plum-700 hover:bg-momo-100 dark:text-plum-200 dark:hover:bg-plum-800" aria-label="Ganti tema gelap atau terang">
                 <i class="bi bi-moon-stars text-lg dark:hidden"></i>
                 <i class="bi bi-sun hidden text-lg text-amber-300 dark:inline"></i>
             </button>
 
-            <!-- Lonceng Notifikasi Member -->
             <?php if (session('member_id')): ?>
                 <div x-data="{ open: false }" class="relative" @keydown.escape="open = false" data-notif-widget data-notif-scope="member">
                     <button type="button" @click="open = !open" class="relative flex h-9 w-9 items-center justify-center rounded-2xl text-plum-700 hover:bg-momo-100 dark:text-plum-200 dark:hover:bg-plum-800" aria-label="Notifikasi">
@@ -56,7 +52,6 @@
                 </div>
             <?php endif ?>
 
-            <!-- Keranjang Popover -->
             <div x-data="{ open: false }" class="relative" @keydown.escape="open = false">
                 <button type="button" @click="open = !open" class="relative flex h-9 items-center gap-1.5 rounded-2xl border border-momo-200 bg-momo-50/70 px-2.5 text-plum-700 hover:bg-momo-100 dark:border-plum-700 dark:bg-plum-800 dark:text-plum-200 dark:hover:bg-plum-700" aria-label="Keranjang Belanja">
                     <i class="bi bi-bag text-base"></i>
@@ -89,7 +84,6 @@
                 </div>
             </div>
 
-            <!-- Profil Member / Masuk & Daftar -->
             <?php if (session('member_id')): ?>
                 <div x-data="{ open: false }" class="relative" @keydown.escape="open = false">
                     <button type="button" @click="open = !open" class="flex items-center gap-2 rounded-full border border-momo-200 bg-white px-2 py-1 pr-3 text-xs font-bold shadow-sm hover:border-momo-400 dark:border-plum-700 dark:bg-plum-800">

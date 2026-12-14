@@ -8,9 +8,6 @@ use CodeIgniter\HTTP\IncomingRequest;
 
 class ProdukCrudService
 {
-    /**
-     * @return array{ok: bool, message: string, id?: int}
-     */
     public function simpan(IncomingRequest $request, ?int $id = null): array
     {
         $model   = new ProdukModel();
@@ -99,9 +96,6 @@ class ProdukCrudService
         return ['ok' => true, 'message' => 'Produk "' . $nmproduk . '" berhasil diperbarui.', 'id' => $id];
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function hapus(int $id): array
     {
         $model = new ProdukModel();

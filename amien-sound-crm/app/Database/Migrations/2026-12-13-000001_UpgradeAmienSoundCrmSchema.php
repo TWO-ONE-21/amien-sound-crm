@@ -10,7 +10,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
     {
         $this->db->resetDataCache();
 
-        // 1. Upgrade tabel users (tambah role owner/admin, email, no_hp, timestamps)
         if ($this->db->tableExists('users') && ! $this->db->fieldExists('role', 'users')) {
             $this->forge->addColumn('users', [
                 'email' => [
@@ -42,7 +41,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
             ]);
         }
 
-        // 2. Upgrade tabel members (tambah username & alamat)
         if ($this->db->tableExists('members') && ! $this->db->fieldExists('username', 'members')) {
             $this->forge->addColumn('members', [
                 'username' => [
@@ -60,7 +58,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
             $this->db->query('ALTER TABLE `members` ADD UNIQUE KEY `uq_members_username` (`username`)');
         }
 
-        // 3. Upgrade tabel produk (khusus Toko Pancing Amien Sound)
         if ($this->db->tableExists('produk') && ! $this->db->fieldExists('rekomendasi_label', 'produk')) {
             $this->forge->modifyColumn('produk', [
                 'kdproduk' => [
@@ -120,7 +117,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
             ]);
         }
 
-        // 4. Upgrade tabel kupon (promo tersegmentasi RFM & non-member)
         if ($this->db->tableExists('kupon') && ! $this->db->fieldExists('target_segment', 'kupon')) {
             $this->forge->modifyColumn('kupon', [
                 'kode' => [
@@ -185,7 +181,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
             ]);
         }
 
-        // 5. Upgrade tabel pesanan (online + kasir POS, transfer + QRIS + bukti bayar + tracking)
         if ($this->db->tableExists('pesanan') && ! $this->db->fieldExists('kode_invoice', 'pesanan')) {
             $this->forge->modifyColumn('pesanan', [
                 'member_id' => [
@@ -292,7 +287,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
             $this->db->query('ALTER TABLE `pesanan` ADD UNIQUE KEY `uq_pesanan_invoice` (`kode_invoice`)');
         }
 
-        // 6. Upgrade tabel pesanan_item
         if ($this->db->tableExists('pesanan_item') && ! $this->db->fieldExists('subtotal_item', 'pesanan_item')) {
             $this->forge->addColumn('pesanan_item', [
                 'subtotal_item' => [
@@ -310,7 +304,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
             ]);
         }
 
-        // 7. Tabel baru: keranjang_aktif (monitoring abandoned cart)
         if (! $this->db->tableExists('keranjang_aktif')) {
             $this->forge->addField([
                 'id' => [
@@ -345,7 +338,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
             $this->forge->createTable('keranjang_aktif', true);
         }
 
-        // 8. Tabel baru: ulasan_pesanan (rating + ulasan + balasan staff)
         if (! $this->db->tableExists('ulasan_pesanan')) {
             $this->forge->addField([
                 'id' => [
@@ -399,7 +391,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
             $this->forge->createTable('ulasan_pesanan', true);
         }
 
-        // 9. Tabel baru: notifikasi (real-time navbar owner, admin, member)
         if (! $this->db->tableExists('notifikasi')) {
             $this->forge->addField([
                 'id' => [
@@ -450,7 +441,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
             $this->forge->createTable('notifikasi', true);
         }
 
-        // 10. Tabel baru: target_penjualan (target bulanan owner)
         if (! $this->db->tableExists('target_penjualan')) {
             $this->forge->addField([
                 'id' => [
@@ -488,7 +478,6 @@ class UpgradeAmienSoundCrmSchema extends Migration
             $this->forge->createTable('target_penjualan', true);
         }
 
-        // 11. Tabel baru: profil_toko (identitas, rekening, QRIS, dokumentasi, config RFM)
         if (! $this->db->tableExists('profil_toko')) {
             $this->forge->addField([
                 'id' => [

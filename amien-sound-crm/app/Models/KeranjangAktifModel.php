@@ -71,11 +71,6 @@ class KeranjangAktifModel extends Model
         }
     }
 
-    /**
-     * Kembalikan format session keranjang [produk_id => qty] dari DB untuk dipulihkan saat login.
-     *
-     * @return array<int, int>
-     */
     public function ambilSessionMap(int $memberId): array
     {
         $row = $this->where('member_id', $memberId)->first();

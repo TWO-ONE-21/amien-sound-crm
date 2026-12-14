@@ -3,7 +3,6 @@
 <?= $this->section('content') ?>
 <?php $input = 'mt-1 w-full rounded-2xl border border-momo-200 bg-white px-3.5 py-2 text-xs sm:text-sm focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800'; ?>
 <div class="space-y-6">
-    <!-- 1. Profil Toko, Rekening Bank, QRIS & Foto Dokumentasi -->
     <section class="rounded-3xl border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900">
         <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2 class="text-lg font-bold"><i class="bi bi-shop me-2 text-momo-600"></i>Profil Usaha, Rekening Bank, QRIS &amp; Dokumentasi</h2>
@@ -45,7 +44,6 @@
                 </label>
             </div>
 
-            <!-- Daftar Rekening Transfer Bank -->
             <div class="rounded-2xl border border-momo-100 bg-momo-50/50 p-4 dark:border-plum-800 dark:bg-plum-800/40">
                 <h3 class="mb-3 text-sm font-bold"><i class="bi bi-bank me-1.5 text-momo-600"></i>Daftar Rekening Bank Transfer</h3>
                 <div class="space-y-3">
@@ -66,7 +64,6 @@
                 </div>
             </div>
 
-            <!-- Upload QRIS & Foto Dokumentasi UMKM -->
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <?php
                     $uploads = [
@@ -92,7 +89,6 @@
     </section>
 
     <div class="grid gap-6 lg:grid-cols-2">
-        <!-- 2. Target Penjualan Bulanan -->
         <section id="target" class="rounded-3xl border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900">
             <h2 class="mb-4 text-base font-bold"><i class="bi bi-bullseye me-1.5 text-momo-600"></i>Target Pendapatan Bulanan</h2>
             <form action="<?= site_url('owner/target/simpan') ?>" method="post" class="mb-5 grid gap-3 sm:grid-cols-3">
@@ -122,7 +118,6 @@
             </div>
         </section>
 
-        <!-- 3. Pengaturan Ambang Batas Skoring RFM -->
         <section id="rfm-config" class="rounded-3xl border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900">
             <h2 class="mb-4 text-base font-bold"><i class="bi bi-sliders me-1.5 text-momo-600"></i>Konfigurasi Ambang Batas Skor RFM</h2>
             <form action="<?= site_url('owner/rfm-config/simpan') ?>" method="post" class="space-y-4">

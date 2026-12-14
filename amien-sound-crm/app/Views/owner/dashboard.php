@@ -10,7 +10,6 @@
     $recent      = $dashboard['recent_orders'];
     $loyalLbl    = $kpis['retention_rate'] >= 65 ? 'Retensi Tinggi' : ($kpis['retention_rate'] >= 40 ? 'Retensi Sedang' : 'Perlu Retensi');
 ?>
-<!-- Filter Periode & Aksi Cepat -->
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-momo-200 bg-white p-4 shadow-sm dark:border-plum-800 dark:bg-plum-900">
     <div class="flex items-center gap-2">
         <span class="rounded-full bg-momo-100 px-3.5 py-1 text-xs font-bold text-momo-700 dark:bg-plum-800 dark:text-momo-300">
@@ -31,7 +30,6 @@
     </form>
 </div>
 
-<!-- 10 Kartu KPI CRM -->
 <section class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
     <article class="rounded-3xl bg-gradient-to-br from-momo-600 to-momo-700 p-4 text-white shadow-md">
         <p class="text-[11px] font-bold text-momo-100">1. Total Pendapatan</p>
@@ -96,7 +94,6 @@
 
 <?= view('shared/executive_indicators_card', ['execIndicators' => $execIndicators ?? [], 'baseRoute' => 'owner']) ?>
 
-<!-- 2 Grafik Utama: Tren Pendapatan vs Target + Distribusi RFM -->
 <section class="mb-6 grid gap-6 lg:grid-cols-12">
     <div class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-7">
         <div class="mb-3 flex items-center justify-between">
@@ -115,7 +112,6 @@
     </div>
 </section>
 
-<!-- Grafik Kategori Alat Pancing + Leaderboard Member Setia -->
 <section class="mb-6 grid gap-6 lg:grid-cols-12">
     <div class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-7">
         <div class="mb-3 flex items-center justify-between">
@@ -152,7 +148,6 @@
     </div>
 </section>
 
-<!-- Transaksi Terbaru + Stok Menipis -->
 <section class="grid gap-6 lg:grid-cols-12">
     <div class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-8">
         <div class="mb-4 flex items-center justify-between">

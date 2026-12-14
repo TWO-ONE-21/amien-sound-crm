@@ -41,7 +41,6 @@ class AutomationService
             'errors'           => 0,
         ];
 
-        // 1. Ucapan Ulang Tahun Otomatis
         if (! empty($cfg['birthday_enabled'])) {
             $md = date('m-d');
             $birthdayMembers = $db->table('members')
@@ -95,7 +94,6 @@ class AutomationService
             }
         }
 
-        // 2. Promo Reaktivasi Pelanggan Tidak Aktif (>= inactive_days, default 30 hari)
         if (! empty($cfg['winback_enabled'])) {
             $days        = max(7, (int) ($cfg['inactive_days'] ?? 30));
             $cutoff      = date('Y-m-d H:i:s', strtotime('-' . $days . ' days'));
@@ -157,7 +155,6 @@ class AutomationService
             }
         }
 
-        // 3. Pengingat Pembayaran Pesanan Transfer / QRIS Belum Lunas
         if (! empty($cfg['payment_reminder_enabled'])) {
             $unpaidOrders = $db->table('pesanan p')
                 ->select('p.*, m.nama AS member_nama, m.email AS member_email')
@@ -212,7 +209,6 @@ class AutomationService
             }
         }
 
-        // Update timestamp eksekusi harian
         $cfg['last_daily_run'] = $today;
         if (! empty($profil['id'])) {
             $profilModel->update((int) $profil['id'], [

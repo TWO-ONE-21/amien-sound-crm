@@ -3,7 +3,6 @@
 <?= $this->section('content') ?>
 <?php $input = 'mt-1 w-full rounded-2xl border border-momo-200 bg-white px-3.5 py-2 text-xs sm:text-sm focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800'; ?>
 
-<!-- Header Eksekusi Cepat -->
 <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
     <div>
         <h2 class="text-lg font-bold text-plum-900 dark:text-white"><i class="bi bi-robot me-2 text-momo-600"></i>Mesin Otomatisasi &amp; Notifikasi Email Hybrid</h2>
@@ -21,7 +20,6 @@
 </div>
 
 <div class="grid gap-6 lg:grid-cols-12">
-    <!-- Pengaturan Aturan & SMTP -->
     <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-6">
         <h3 class="mb-4 text-base font-bold"><i class="bi bi-sliders me-1.5 text-momo-600"></i>Aturan Otomatisasi &amp; Konfigurasi SMTP</h3>
         <form action="<?= site_url('owner/otomatisasi/simpan') ?>" method="post" class="space-y-4 text-xs">
@@ -103,7 +101,6 @@
         </form>
     </section>
 
-    <!-- Kirim Email Personal / Broadcast Manual -->
     <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-6">
         <h3 class="mb-4 text-base font-bold"><i class="bi bi-send-check-fill me-1.5 text-momo-600"></i>Kirim Email &amp; Notifikasi Personal</h3>
         <form action="<?= site_url('owner/otomatisasi/kirim-manual') ?>" method="post" class="space-y-3 text-xs">
@@ -145,7 +142,6 @@
     </section>
 </div>
 
-<!-- Riwayat & Outbox Email -->
 <section class="mt-6 rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
     <h3 class="mb-4 text-base font-bold"><i class="bi bi-mailbox2 me-1.5 text-momo-600"></i>Outbox &amp; Riwayat Pengiriman Email (Terbaru)</h3>
     <?php if (empty($logs)): ?>

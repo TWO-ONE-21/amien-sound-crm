@@ -27,7 +27,6 @@
     </section>
 <?php endif ?>
 
-<!-- Hero -->
 <section class="relative overflow-hidden bg-gradient-to-br from-momo-100 via-momo-50 to-plum-100 dark:from-plum-900 dark:via-plum-950 dark:to-momo-900/30">
     <div class="mx-auto max-w-7xl px-4 py-14 md:py-20">
         <div class="grid items-center gap-10 lg:grid-cols-12">
@@ -66,7 +65,6 @@
                 </div>
             </div>
 
-            <!-- Kartu Promo & Highlight CRM -->
             <div class="lg:col-span-5">
                 <div class="rounded-[2rem] border border-momo-200 bg-white/90 p-5 shadow-xl shadow-momo-200/40 backdrop-blur dark:border-plum-700 dark:bg-plum-900/90 dark:shadow-none">
                     <div class="mb-3 flex items-center justify-between">
@@ -110,7 +108,6 @@
     </div>
 </section>
 
-<!-- Katalog Produk & Filter Khusus Toko Pancing -->
 <section id="katalog" class="mx-auto max-w-7xl scroll-mt-20 px-4 py-12">
     <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
@@ -118,7 +115,6 @@
             <h2 class="mt-1 text-3xl font-bold text-plum-900 dark:text-white">Produk <?= esc($namaToko) ?></h2>
         </div>
 
-        <!-- Form Pencarian & Filter Rekomendasi -->
         <form method="get" action="<?= site_url('/') ?>#katalog" class="flex flex-wrap items-center gap-2">
             <input type="hidden" name="kategori" value="<?= esc($kategoriAktif, 'attr') ?>">
             <div class="relative flex-1 sm:w-56 sm:flex-none">
@@ -140,7 +136,6 @@
         </form>
     </div>
 
-    <!-- Filter Kategori Pill -->
     <div class="mb-8 flex flex-wrap gap-2">
         <?php
             $buatUrlKat = static function (string $kat) use ($rekomAktif, $keyword): string {
@@ -231,7 +226,6 @@
     <?php endif ?>
 </section>
 
-<!-- Tentang UMKM (sesuai catatan Sejarah & Visi Misi Toko Pancing Amien Sound) -->
 <section id="tentang" class="scroll-mt-20 bg-momo-100/60 py-14 dark:bg-plum-900/60">
     <div class="mx-auto max-w-6xl px-4">
         <div class="mx-auto max-w-3xl text-center">

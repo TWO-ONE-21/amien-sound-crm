@@ -24,9 +24,6 @@ class UlasanPesananModel extends Model
             ->getRowArray() ?: null;
     }
 
-    /**
-     * @return array{avg_rating: float, total_ulasan: int, breakdown: array<int, int>}
-     */
     public function getRingkasanToko(): array
     {
         $row = $this->db->table($this->table)
@@ -54,9 +51,6 @@ class UlasanPesananModel extends Model
         ];
     }
 
-    /**
-     * @return array<int, array{avg_rating: float, review_count: int}>
-     */
     public function getRatingPerProduk(): array
     {
         $rows = $this->db->table('ulasan_pesanan u')
@@ -137,9 +131,6 @@ class UlasanPesananModel extends Model
         return $reviews;
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function simpanBalasanDanNotif(int $ulasanId, int $staffId, string $staffRole, string $teks): array
     {
         $clean = trim($teks);

@@ -3,7 +3,6 @@
 <?= $this->section('content') ?>
 <?php $input = 'mt-1 w-full rounded-2xl border border-momo-200 bg-white px-3 py-2 text-xs sm:text-sm focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800'; ?>
 <div x-data="{ editItem: null, showAdd: false }" class="space-y-6">
-    <!-- Toolbar -->
     <div class="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-momo-200 bg-white p-4 shadow-sm dark:border-plum-800 dark:bg-plum-900">
         <form method="get" action="<?= site_url($baseRoute . '/produk') ?>" class="flex flex-wrap items-center gap-2">
             <input type="text" name="q" value="<?= esc($keyword ?? '', 'attr') ?>" placeholder="Cari nama / kode produk..."
@@ -23,7 +22,6 @@
         </button>
     </div>
 
-    <!-- Form Tambah Produk -->
     <div x-cloak x-show="showAdd" x-transition class="rounded-3xl border-2 border-momo-300 bg-white p-6 shadow-md dark:border-momo-700 dark:bg-plum-900">
         <h3 class="mb-4 text-lg font-bold"><i class="bi bi-plus-circle me-1.5 text-momo-600"></i>Tambah Produk Pancing Baru</h3>
         <form action="<?= site_url($baseRoute . '/produk/simpan') ?>" method="post" enctype="multipart/form-data" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -73,7 +71,6 @@
         </form>
     </div>
 
-    <!-- Form Edit Produk -->
     <template x-if="editItem">
         <div class="rounded-3xl border-2 border-amber-300 bg-white p-6 shadow-md dark:border-amber-700 dark:bg-plum-900">
             <h3 class="mb-4 text-lg font-bold"><i class="bi bi-pencil-square me-1.5 text-amber-500"></i>Edit Produk: <span x-text="editItem.nmproduk"></span></h3>
@@ -131,7 +128,6 @@
         </div>
     </template>
 
-    <!-- Tabel Katalog Produk -->
     <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">

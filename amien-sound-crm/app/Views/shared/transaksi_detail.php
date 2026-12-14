@@ -28,7 +28,6 @@
 </div>
 
 <div class="grid gap-6 lg:grid-cols-12">
-    <!-- Kiri: Info Pesanan, Item & Bukti Bayar -->
     <div class="space-y-6 lg:col-span-7">
         <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
             <div class="mb-4 flex flex-wrap items-start justify-between gap-2 border-b border-momo-100 pb-3 dark:border-plum-800">
@@ -55,7 +54,6 @@
                 </div>
             </div>
 
-            <!-- Rincian Item -->
             <div class="mt-5 divide-y divide-momo-100 text-sm dark:divide-plum-800">
                 <?php foreach ($pesanan['items'] as $it): ?>
                     <div class="flex items-center justify-between py-2.5">
@@ -81,7 +79,6 @@
             </dl>
         </section>
 
-        <!-- Bukti Pembayaran Transfer / QRIS -->
         <?php if (in_array($pesanan['pembayaran'], ['transfer', 'qris'], true)): ?>
             <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
                 <div class="mb-3 flex items-center justify-between">
@@ -112,7 +109,6 @@
         <?php endif ?>
     </div>
 
-    <!-- Kanan: Panel Aksi Admin & Ulasan -->
     <div class="space-y-6 lg:col-span-5">
         <?php if (! empty($canManage)): ?>
             <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
@@ -154,7 +150,6 @@
             </section>
         <?php endif ?>
 
-        <!-- Ulasan & Balasan -->
         <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
             <h3 class="mb-3 text-base font-bold"><i class="bi bi-star-fill me-1.5 text-amber-500"></i>Rating &amp; Ulasan</h3>
             <?php if (! $ulasan): ?>

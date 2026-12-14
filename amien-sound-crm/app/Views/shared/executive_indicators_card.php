@@ -16,7 +16,6 @@
         <a href="<?= site_url($base . '/pelanggan') ?>" class="rounded-full bg-momo-50 px-3.5 py-1.5 text-xs font-bold text-momo-700 hover:bg-momo-100 dark:bg-plum-800 dark:text-momo-300">Kelola Pelanggan &rarr;</a>
     </div>
 
-    <!-- Ringkasan Angka 4 Indikator -->
     <div class="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/30">
             <p class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">1. Member Baru Bulan Ini</p>
@@ -40,7 +39,6 @@
         </div>
     </div>
 
-    <!-- Detail 3 Tabel Ringkas -->
     <div class="grid gap-4 lg:grid-cols-3">
         <div class="rounded-2xl border border-momo-100 p-4 dark:border-plum-800">
             <h3 class="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-momo-700 dark:text-momo-300"><i class="bi bi-trophy-fill me-1"></i>Top 5 Pelanggan Aktif</h3>

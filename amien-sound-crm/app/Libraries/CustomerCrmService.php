@@ -84,9 +84,6 @@ class CustomerCrmService
         ];
     }
 
-    /**
-     * @return array{ok: bool, message: string, member_id?: int}
-     */
     public function saveCustomer(RequestInterface $request, ?int $id = null): array
     {
         $model    = new MemberModel();
@@ -206,9 +203,6 @@ class CustomerCrmService
         return ['ok' => true, 'message' => 'Pelanggan ' . $nama . ' berhasil ditambahkan (password awal: ' . ($password !== '' ? 'sesuai input' : 'member123') . ').', 'member_id' => $mid];
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function deleteCustomer(int $id): array
     {
         $model  = new MemberModel();

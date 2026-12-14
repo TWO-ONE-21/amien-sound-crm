@@ -3,7 +3,6 @@
 <?= $this->section('content') ?>
 <?php $base = $baseRoute ?? 'owner'; ?>
 <div class="space-y-6">
-    <!-- Filter Log -->
     <form method="get" class="grid grid-cols-1 items-end gap-3 rounded-3xl border border-momo-200 bg-white p-4 text-xs shadow-sm dark:border-plum-800 dark:bg-plum-900 md:grid-cols-12">
         <div class="md:col-span-3">
             <label class="mb-1 block font-bold">Modul</label>
@@ -35,7 +34,6 @@
         </div>
     </form>
 
-    <!-- Tabel Log Aktivitas -->
     <div class="overflow-hidden rounded-3xl border border-momo-200 bg-white shadow-sm dark:border-plum-800 dark:bg-plum-900">
         <div class="border-b border-momo-100 px-6 py-4 dark:border-plum-800">
             <h2 class="font-display text-base font-bold text-plum-900 dark:text-white">Jejak Audit Aktivitas &amp; Keamanan</h2>

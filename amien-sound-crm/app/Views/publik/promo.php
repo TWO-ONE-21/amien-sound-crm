@@ -28,7 +28,6 @@
         <?php endif ?>
     </div>
 
-    <!-- Promo Khusus Yang Bisa Diklaim Sekarang -->
     <div class="mb-10">
         <h2 class="mb-4 text-xl font-bold text-plum-900 dark:text-white">
             <i class="bi bi-gift-fill me-2 text-momo-600"></i><?= $rfm ? 'Voucher Khusus Untuk Anda' : 'Voucher Untuk Pembeli Baru &amp; Umum' ?>
@@ -67,7 +66,6 @@
         <?php endif ?>
     </div>
 
-    <!-- Semua Program Promo CRM -->
     <div class="rounded-[2rem] border border-momo-200 bg-white p-6 dark:border-plum-800 dark:bg-plum-900">
         <h2 class="mb-4 text-lg font-bold"><i class="bi bi-megaphone me-2 text-momo-600"></i>Seluruh Program Promo Aktif</h2>
         <div class="overflow-x-auto">

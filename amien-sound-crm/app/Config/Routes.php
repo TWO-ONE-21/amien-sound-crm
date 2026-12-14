@@ -3,7 +3,6 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-// ===== Halaman Publik Pelanggan (tanpa login) =====
 $routes->get('/', 'Beranda::index');
 $routes->get('detail-produk/(:num)', 'Beranda::detail/$1');
 $routes->get('dokumentasi', 'Beranda::dokumentasi');
@@ -21,7 +20,6 @@ $routes->get('member/daftar', 'MemberAuth::daftar');
 $routes->post('member/daftar', 'MemberAuth::prosesDaftar');
 $routes->post('member/logout', 'MemberAuth::logout');
 
-// ===== Keranjang & Checkout =====
 $routes->get('checkout', 'Keranjang::checkout');
 $routes->post('checkout/cek-promo', 'Keranjang::kupon');
 $routes->post('keranjang/tambah/(:num)', 'Keranjang::tambah/$1');
@@ -30,7 +28,6 @@ $routes->post('keranjang/hapus/(:num)', 'Keranjang::hapus/$1');
 $routes->post('keranjang/kosongkan', 'Keranjang::kosongkan');
 $routes->post('keranjang/kupon', 'Keranjang::kupon');
 
-// ===== Portal Member (wajib login member) =====
 $routes->group('', ['filter' => 'member_auth'], static function ($routes) {
     $routes->get('member/profil', 'Beranda::profil');
     $routes->post('member/profil/simpan', 'Beranda::simpanProfil');
@@ -52,26 +49,22 @@ $routes->group('', ['filter' => 'member_auth'], static function ($routes) {
     $routes->post('komplain/balas/(:num)', 'Beranda::balasKomplain/$1');
 });
 
-// ===== Autentikasi Staff (Owner & Admin) =====
 $routes->get('login', 'Auth::login');
 $routes->post('proses-login', 'Auth::prosesLogin');
 $routes->get('logout', 'Auth::logout');
 
-// ===== Notifikasi Real-Time (Owner, Admin & Member) =====
 $routes->group('notif', ['filter' => 'any_auth'], static function ($routes) {
     $routes->get('poll', 'NotifikasiController::poll');
     $routes->post('baca/(:num)', 'NotifikasiController::baca/$1');
     $routes->post('baca-semua', 'NotifikasiController::bacaSemua');
 });
 
-// ===== Akun Login Staff (Owner & Admin) =====
 $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('dashboard', static fn () => redirect()->to(staff_home_url((string) session('role'))));
     $routes->get('akun', 'Auth::akun');
     $routes->post('akun/simpan', 'Auth::simpanAkun');
 });
 
-// ===== Panel Owner (khusus role:owner) =====
 $routes->group('owner', ['filter' => ['auth', 'role:owner']], static function ($routes) {
     $routes->get('dashboard', 'OwnerController::dashboard');
     $routes->get('rfm', 'OwnerController::rfm');
@@ -136,7 +129,6 @@ $routes->group('owner', ['filter' => ['auth', 'role:owner']], static function ($
     $routes->post('rfm-config/simpan', 'OwnerController::simpanRfmConfig');
     $routes->get('backup-db', 'OwnerController::backupDb');
 
-    // Kelola Staff & Audit Keamanan
     $routes->get('staff', 'OwnerController::staff');
     $routes->post('staff/simpan', 'OwnerController::simpanStaff');
     $routes->post('staff/update/(:num)', 'OwnerController::updateStaff/$1');
@@ -144,7 +136,6 @@ $routes->group('owner', ['filter' => ['auth', 'role:owner']], static function ($
     $routes->get('log-aktivitas', 'OwnerController::logAktivitas');
 });
 
-// ===== Panel Admin (khusus role:admin) =====
 $routes->group('admin', ['filter' => ['auth', 'role:admin']], static function ($routes) {
     $routes->get('dashboard', 'AdminController::dashboard');
     $routes->get('dashboard/data', 'AdminController::dashboardData');
@@ -203,7 +194,6 @@ $routes->group('admin', ['filter' => ['auth', 'role:admin']], static function ($
     $routes->get('log-aktivitas', 'AdminController::logAktivitas');
 });
 
-// ===== Panel Customer Service & Sales (khusus role:cs) =====
 $routes->group('cs', ['filter' => ['auth', 'role:cs']], static function ($routes) {
     $routes->get('dashboard', 'CsController::dashboard');
 

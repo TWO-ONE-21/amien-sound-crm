@@ -8,7 +8,6 @@ $sum   = $summary ?? ['total' => 0, 'baru' => 0, 'loyal' => 0, 'vip' => 0];
 $flt   = $filters ?? ['q' => '', 'kategori' => '', 'pipeline' => ''];
 ?>
 <div x-data="{ showAdd: false, editCust: null }" class="space-y-6">
-    <!-- Ringkasan Kategori Pelanggan -->
     <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <div class="rounded-3xl border border-momo-200 bg-white p-4 shadow-sm dark:border-plum-800 dark:bg-plum-900">
             <p class="text-[11px] font-extrabold uppercase tracking-wider text-plum-400">Total Pelanggan</p>
@@ -36,7 +35,6 @@ $flt   = $filters ?? ['q' => '', 'kategori' => '', 'pipeline' => ''];
             </button>
         </div>
 
-        <!-- Form Tambah Pelanggan -->
         <div x-cloak x-show="showAdd" x-transition class="rounded-3xl border-2 border-momo-300 bg-white p-5 shadow-md dark:border-momo-700 dark:bg-plum-900">
             <h3 class="mb-4 text-base font-bold">Daftarkan Pelanggan Baru (Password Awal: member123)</h3>
             <form action="<?= site_url($base . '/pelanggan/tambah') ?>" method="post" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -70,7 +68,6 @@ $flt   = $filters ?? ['q' => '', 'kategori' => '', 'pipeline' => ''];
             </form>
         </div>
 
-        <!-- Form Edit Cepat -->
         <template x-if="editCust">
             <div class="rounded-3xl border-2 border-amber-300 bg-white p-5 shadow-md dark:border-amber-700 dark:bg-plum-900">
                 <h3 class="mb-4 text-base font-bold">Edit Pelanggan: <span x-text="editCust.nama"></span></h3>
@@ -106,7 +103,6 @@ $flt   = $filters ?? ['q' => '', 'kategori' => '', 'pipeline' => ''];
         </template>
     <?php endif ?>
 
-    <!-- Pencarian & Filter -->
     <form method="get" class="grid grid-cols-1 items-end gap-3 rounded-3xl border border-momo-200 bg-white p-4 text-xs shadow-sm dark:border-plum-800 dark:bg-plum-900 md:grid-cols-12">
         <div class="md:col-span-5">
             <label class="mb-1 block font-bold">Cari Nama, No. HP, Email, atau Alamat</label>
@@ -137,7 +133,6 @@ $flt   = $filters ?? ['q' => '', 'kategori' => '', 'pipeline' => ''];
         </div>
     </form>
 
-    <!-- Tabel Pelanggan -->
     <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">

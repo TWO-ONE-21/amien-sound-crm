@@ -59,9 +59,6 @@ class ComplaintService
         return null;
     }
 
-    /**
-     * @return array{ok: bool, message: string, complaint_id?: int, nomor_tiket?: string}
-     */
     public function createTicket(array $payload, ?int $staffId = null): array
     {
         $judul     = trim((string) ($payload['judul'] ?? ''));

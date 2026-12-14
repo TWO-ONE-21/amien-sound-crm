@@ -197,7 +197,6 @@ class Beranda extends BaseController
             ->setBody((string) $svg);
     }
 
-    // ===== Portal Self-Service Komplain Member =====
     public function komplain(): string
     {
         $memberId = (int) session('member_id');

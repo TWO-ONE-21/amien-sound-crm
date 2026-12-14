@@ -8,8 +8,8 @@ use CodeIgniter\Model;
 
 class PesananModel extends Model
 {
-    public const NILAI_POIN = 100;    // 1 poin = Rp 100
-    public const PER_POIN   = 10000;  // dapat 1 poin tiap Rp 10.000
+    public const NILAI_POIN = 100;
+    public const PER_POIN   = 10000;
 
     public const ALUR = [
         'Menunggu Konfirmasi' => ['Diproses', 'Dibatalkan'],
@@ -134,16 +134,10 @@ class PesananModel extends Model
             ->countAllResults();
     }
 
-    /**
-     * Buat pesanan online secara atomik (validasi kupon, potong stok, tukar poin, simpan item, kirim notifikasi).
-     *
-     * @return array{ok: bool, id?: int, kode_invoice?: string, error?: string}
-     */
     public function buatOnline(int $memberId, array $items, array $form, ?string $kodeKupon, bool $pakaiPoin): array
     {
         $this->db->transBegin();
 
-        // Kunci baris member untuk mencegah race condition penggunaan poin
         $this->db->query('UPDATE ' . $this->db->prefixTable('members') . ' SET poin = poin WHERE id = ?', [$memberId]);
         $member = $this->db->table('members')->where('id', $memberId)->get()->getRowArray();
         if (! $member) {
@@ -248,10 +242,8 @@ class PesananModel extends Model
         }
         $this->db->transCommit();
 
-        // Bersihkan keranjang aktif member di DB
         (new KeranjangAktifModel())->kosongkanMember($memberId);
 
-        // Kirim notifikasi pesanan baru & cek stok menipis
         $notif = new NotifikasiModel();
         $judul = $buktiBayar ? 'Pesanan + Bukti Bayar Baru' : 'Pesanan Online Baru ' . $kodeInvoice;
         $pesan = $member['nama'] . ' membuat pesanan ' . $kodeInvoice . ' (' . rupiah($total) . ' • ' . metode_bayar_label($pembayaran) . ').';
@@ -272,9 +264,6 @@ class PesananModel extends Model
         return ['ok' => true, 'id' => $pesananId, 'kode_invoice' => $kodeInvoice];
     }
 
-    /**
-     * Ubah status pesanan dengan konsistensi stok, poin member, status bayar, dan notifikasi.
-     */
     public function ubahStatus(array $pesanan, string $statusBaru, ?string $catatanTracking = null, bool $olehPelanggan = false): bool
     {
         if (! in_array($statusBaru, self::ALUR[$pesanan['status']] ?? [], true)) {
@@ -371,9 +360,6 @@ class PesananModel extends Model
         return true;
     }
 
-    /**
-     * Verifikasi pembayaran Transfer/QRIS menjadi Lunas oleh Admin.
-     */
     public function verifikasiLunas(int $pesananId): bool
     {
         $pesanan = $this->find($pesananId);
@@ -407,12 +393,6 @@ class PesananModel extends Model
         return true;
     }
 
-    /**
-     * Transaksi Kasir Langsung (POS / Walk-in) — mendukung Member maupun Non-Member.
-     *
-     * @param list<array{produk: array<string, mixed>, qty: int, catatan: string}> $selected
-     * @return array{ok: bool, id?: int, kode_invoice?: string, error?: string}
-     */
     public function buatKasirPos(array $selected, ?int $memberId, string $namaPembeli, ?string $kodeKupon, string $pembayaran): array
     {
         if (empty($selected)) {
@@ -529,7 +509,6 @@ class PesananModel extends Model
         }
         $this->db->transCommit();
 
-        // Trigger alert stok menipis & notif member
         $notif       = new NotifikasiModel();
         $produkModel = new ProdukModel();
         foreach ($terpotong as $pid) {

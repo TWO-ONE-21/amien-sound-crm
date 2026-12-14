@@ -6,7 +6,6 @@
     $base  = $baseRoute ?? 'cs';
 ?>
 
-<!-- Ringkasan Status Inbox -->
 <div class="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
     <div class="rounded-3xl border border-rose-200 bg-rose-50/70 p-4 dark:border-rose-900/50 dark:bg-rose-950/30">
         <p class="text-[11px] font-bold text-rose-700 dark:text-rose-300">Pesan Baru</p>
@@ -27,7 +26,6 @@
 </div>
 
 <div class="grid gap-6 lg:grid-cols-12">
-    <!-- Catat Pesan Masuk WA / IG / Email -->
     <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-4">
         <h2 class="mb-1 text-base font-bold"><i class="bi bi-plus-circle-fill me-1.5 text-momo-600"></i>Catat Pesan Lintas Kanal</h2>
         <p class="mb-4 text-[11px] text-plum-500">Arsipkan chat WhatsApp, DM Instagram, atau Email pelanggan agar tersentralisasi &amp; terhubung ke profil member.</p>
@@ -77,7 +75,6 @@
         </form>
     </section>
 
-    <!-- Daftar Pesan Omnichannel -->
     <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-8">
         <form method="get" action="<?= site_url($base . '/inbox') ?>" class="mb-4 flex flex-wrap gap-2">
             <input type="text" name="q" value="<?= esc($filters['q'] ?? '', 'attr') ?>" placeholder="Cari pengirim / email / isi pesan..."

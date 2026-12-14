@@ -12,7 +12,6 @@
         <h1 class="mt-1 text-3xl font-bold text-plum-900 dark:text-white">Rating &amp; Ulasan <?= esc($namaToko) ?></h1>
     </div>
 
-    <!-- Ringkasan Rating -->
     <div class="mb-8 grid gap-6 rounded-[2rem] border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900 md:grid-cols-12">
         <div class="flex flex-col items-center justify-center border-b border-momo-100 pb-4 text-center dark:border-plum-800 md:col-span-4 md:border-b-0 md:border-r md:pb-0">
             <p class="text-5xl font-extrabold text-momo-600 dark:text-momo-400"><?= number_format($avg, 1, ',', '.') ?></p>
@@ -35,7 +34,6 @@
         </div>
     </div>
 
-    <!-- Filter Bintang -->
     <div class="mb-6 flex flex-wrap gap-2">
         <a href="<?= site_url('ulasan') ?>" class="rounded-full px-4 py-1.5 text-xs font-bold <?= $bintang === null ? 'bg-momo-600 text-white' : 'border border-momo-200 bg-white dark:border-plum-700 dark:bg-plum-900' ?>">Semua</a>
         <?php for ($s = 5; $s >= 1; $s--): ?>

@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div x-data="{ editModal: false, editItem: { id: 0, nama: '', email: '', role: 'cs' } }" class="space-y-6">
-    <!-- Ringkasan Akses Staff -->
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
             <p class="text-xs font-extrabold uppercase tracking-wider text-plum-400">Total Akun Staff</p>
@@ -19,7 +18,6 @@
     </div>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <!-- Form Tambah Staff -->
         <div class="h-fit rounded-3xl border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-4">
             <h2 class="flex items-center gap-2 font-display text-base font-bold text-plum-900 dark:text-white">
                 <i class="bi bi-person-plus-fill text-momo-600"></i>
@@ -65,7 +63,6 @@
             </form>
         </div>
 
-        <!-- Tabel Daftar Staff -->
         <div class="overflow-hidden rounded-3xl border border-momo-200 bg-white shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-8">
             <div class="border-b border-momo-100 px-6 py-4 dark:border-plum-800">
                 <h2 class="font-display text-base font-bold text-plum-900 dark:text-white">Daftar Staff Toko Pancing Amien Sound</h2>
@@ -134,7 +131,6 @@
         </div>
     </div>
 
-    <!-- Modal Edit Staff -->
     <div x-show="editModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-plum-950/70 p-4 backdrop-blur-sm">
         <div @click.outside="editModal = false" class="w-full max-w-md rounded-3xl border border-momo-200 bg-white p-6 shadow-2xl dark:border-plum-700 dark:bg-plum-900">
             <div class="mb-4 flex items-center justify-between">

@@ -78,13 +78,10 @@
 </head>
 <body x-data="{ sidebarOpen: false }" class="min-h-screen bg-momo-50 text-plum-800 antialiased transition-colors dark:bg-plum-950 dark:text-plum-100">
     <div class="flex min-h-screen">
-        <!-- Mobile Backdrop -->
         <div x-cloak x-show="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-plum-950/60 backdrop-blur-sm lg:hidden"></div>
 
-        <!-- Sidebar -->
         <?= $this->include('layout/sidebar') ?>
 
-        <!-- Area Konten -->
         <div class="flex min-w-0 flex-1 flex-col">
             <?= $this->include('layout/navbar') ?>
 
@@ -110,7 +107,6 @@
         </div>
     </div>
 
-    <!-- Lightbox Modal -->
     <div x-cloak x-show="$store.lightbox.open" x-transition.opacity
          @keydown.escape.window="$store.lightbox.close()"
          @click.self="$store.lightbox.close()"

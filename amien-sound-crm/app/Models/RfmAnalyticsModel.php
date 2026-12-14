@@ -202,9 +202,6 @@ class RfmAnalyticsModel
         ];
     }
 
-    /**
-     * Daftar seluruh member beserta skor RFM, segmen, badge tier, poin, dan jumlah bukti bayar terunggah.
-     */
     public function getDaftarMemberRfm(?string $filterSegmen = null): array
     {
         $config  = (new ProfilTokoModel())->getRfmConfig();
@@ -282,11 +279,6 @@ class RfmAnalyticsModel
         return $result;
     }
 
-    /**
-     * Data lengkap Dashboard Analitik Owner:
-     * 10 KPI CRM, 3 Grafik Chart.js (Tren vs Target, Distribusi RFM, Kategori Alat Pancing),
-     * Leaderboard Pemancing Setia, dan ringkasan transaksi.
-     */
     public function getOwnerDashboardData(?string $periode = null): array
     {
         $members  = $this->getDaftarMemberRfm();
@@ -302,7 +294,6 @@ class RfmAnalyticsModel
             $periodOptions[$ym]  = $bulanMap[(int) date('n', $ts)] . ' ' . date('Y', $ts);
         }
 
-        // Agregasi pesanan (terfilter periode bila dipilih)
         $revBuilder = $this->db->table('pesanan')->where('status', 'Selesai');
         $invBuilder = $this->db->table('pesanan');
         if ($periode && preg_match('/^\d{4}-\d{2}$/', $periode)) {
@@ -343,7 +334,6 @@ class RfmAnalyticsModel
         $avgRfmScore   = $activeMembers > 0 ? round($sumRfmScore / $activeMembers, 1) : 0.0;
         $activePromos  = (int) count((new KuponModel())->getAktif());
 
-        // Line Chart: Tren Pendapatan Aktual vs Target 6 Bulan
         $targetMap = (new TargetPenjualanModel())->getTargetMap();
         $monthlyRows = $this->db->table('pesanan')
             ->select("DATE_FORMAT(created_at, '%Y-%m') AS ym, COALESCE(SUM(total), 0) AS rev")
@@ -365,7 +355,6 @@ class RfmAnalyticsModel
             $lineTarget[] = $targetMap[$ym] ?? 0;
         }
 
-        // Donut Chart: Distribusi Segmen RFM
         $donutLabels = [];
         $donutValues = [];
         $donutColors = [];
@@ -375,7 +364,6 @@ class RfmAnalyticsModel
             $donutColors[] = $meta['color'];
         }
 
-        // Bar Chart: Penjualan per Kategori Alat Pancing (khas Toko Pancing Amien Sound)
         $catBuilder = $this->db->table('pesanan_item pi')
             ->select("COALESCE(pr.kategori, 'Lainnya') AS kategori, COALESCE(SUM(pi.qty * pi.harga), 0) AS omzet, COALESCE(SUM(pi.qty), 0) AS qty")
             ->join('pesanan p', 'p.id = pi.pesanan_id', 'inner')
@@ -393,7 +381,6 @@ class RfmAnalyticsModel
             $catValues[] = (int) $cr['omzet'];
         }
 
-        // Leaderboard Pemancing Setia (Top 5 berdasarkan Poin & Total Belanja)
         $leaderboard = $members;
         usort($leaderboard, static fn ($a, $b) => [$b['poin'], $b['monetary']] <=> [$a['poin'], $a['monetary']]);
         $leaderboard = array_slice($leaderboard, 0, 5);
@@ -478,13 +465,6 @@ class RfmAnalyticsModel
         ];
     }
 
-    /**
-     * 4 Indikator Utama Analisis Pelanggan & Penjualan E-CRM:
-     * 1. Jumlah pelanggan baru bulan ini
-     * 2. Pelanggan paling aktif
-     * 3. Produk paling laku
-     * 4. Pelanggan lama tidak belanja (>= 30 hari)
-     */
     public function getExecutiveIndicators(): array
     {
         $monthStart = date('Y-m-01 00:00:00');

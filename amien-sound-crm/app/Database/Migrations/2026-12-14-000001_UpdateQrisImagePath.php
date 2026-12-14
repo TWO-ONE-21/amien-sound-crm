@@ -17,6 +17,5 @@ class UpdateQrisImagePath extends Migration
 
     public function down()
     {
-        // Tidak perlu mengembalikan ke nama file lama.
     }
 }

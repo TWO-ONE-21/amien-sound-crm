@@ -7,9 +7,6 @@ use CodeIgniter\HTTP\IncomingRequest;
 
 class KuponCrudService
 {
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function simpan(IncomingRequest $request, ?int $id = null): array
     {
         $model = new KuponModel();
@@ -72,9 +69,6 @@ class KuponCrudService
         return ['ok' => true, 'message' => 'Voucher ' . $kode . ' berhasil diperbarui.'];
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function toggle(int $id): array
     {
         $model = new KuponModel();
@@ -88,9 +82,6 @@ class KuponCrudService
         return ['ok' => true, 'message' => 'Voucher ' . $row['kode'] . ' sekarang ' . ($next === 'Y' ? 'Aktif' : 'Nonaktif') . '.'];
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function hapus(int $id): array
     {
         $model = new KuponModel();

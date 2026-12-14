@@ -9,11 +9,6 @@ use Config\Services;
 
 class EmailDispatcher
 {
-    /**
-     * Mengirim email via SMTP jika terkonfigurasi, dan selalu mencatat preview HTML ke email_logs (Outbox).
-     *
-     * @return array{ok: bool, status: string, delivery_mode: string, error: ?string}
-     */
     public function dispatch(
         string $toEmail,
         string $toName,

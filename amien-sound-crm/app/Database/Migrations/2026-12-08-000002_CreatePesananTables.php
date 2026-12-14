@@ -16,7 +16,7 @@ class CreatePesananTables extends Migration
         $this->forge->addField([
             'id'          => $id,
             'kode'        => ['type' => 'VARCHAR', 'constraint' => 20],
-            'jenis'       => ['type' => 'VARCHAR', 'constraint' => 10], // persen / nominal
+            'jenis'       => ['type' => 'VARCHAR', 'constraint' => 10],
             'nilai'       => $angka,
             'min_belanja' => $angka,
             'aktif'       => ['type' => 'CHAR', 'constraint' => 1, 'default' => 'Y'],
@@ -30,7 +30,7 @@ class CreatePesananTables extends Migration
             'member_id'    => ['type' => 'INT', 'unsigned' => true],
             'alamat'       => ['type' => 'TEXT'],
             'catatan'      => ['type' => 'VARCHAR', 'constraint' => 255, 'null' => true],
-            'pembayaran'   => ['type' => 'VARCHAR', 'constraint' => 10], // cod / transfer
+            'pembayaran'   => ['type' => 'VARCHAR', 'constraint' => 10],
             'status'       => ['type' => 'VARCHAR', 'constraint' => 30],
             'kode_kupon'   => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => true],
             'subtotal'     => $angka,
@@ -56,7 +56,6 @@ class CreatePesananTables extends Migration
         $this->forge->addKey('pesanan_id');
         $this->forge->createTable('pesanan_item');
 
-        // Contoh kupon, boleh diubah lewat phpMyAdmin
         $this->db->table('kupon')->insertBatch([
             ['kode' => 'HEMAT10', 'jenis' => 'persen', 'nilai' => 10, 'min_belanja' => 50000, 'aktif' => 'Y'],
             ['kode' => 'POTONG20', 'jenis' => 'nominal', 'nilai' => 20000, 'min_belanja' => 150000, 'aktif' => 'Y'],

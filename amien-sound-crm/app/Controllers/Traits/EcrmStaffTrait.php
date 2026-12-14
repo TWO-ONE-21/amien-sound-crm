@@ -17,7 +17,6 @@ trait EcrmStaffTrait
 {
     abstract protected function staffPrefix(): string;
 
-    // ===== Pelanggan CRUD, Kategori & Cari =====
     public function pelanggan(): string
     {
         $prefix  = $this->staffPrefix();
@@ -83,7 +82,6 @@ trait EcrmStaffTrait
             ->with($res['ok'] ? 'pesan' : 'error', $res['message']);
     }
 
-    // ===== Manajemen Interaksi / Komunikasi =====
     public function interaksi(): string
     {
         $prefix  = $this->staffPrefix();
@@ -130,7 +128,6 @@ trait EcrmStaffTrait
             ->with($res['ok'] ? 'pesan' : 'error', $res['message']);
     }
 
-    // ===== Sales Pipeline =====
     public function pipeline(): string
     {
         $prefix = $this->staffPrefix();
@@ -172,7 +169,6 @@ trait EcrmStaffTrait
         return redirect()->to($targetUrl)->with($res['ok'] ? 'pesan' : 'error', $res['message']);
     }
 
-    // ===== Layanan & Tiket Komplain =====
     public function komplain(): string
     {
         $prefix  = $this->staffPrefix();

@@ -1,7 +1,6 @@
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
-<!-- 8 Kartu KPI Operasional Admin -->
 <section class="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-live-dashboard-url="<?= site_url('admin/dashboard/data') ?>">
     <a href="<?= site_url('admin/transaksi?status=Menunggu+Konfirmasi') ?>" class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm transition hover:border-momo-400 dark:border-plum-800 dark:bg-plum-900">
         <div class="flex items-center justify-between">
@@ -76,7 +75,6 @@
     </a>
 </section>
 
-<!-- Quick Action Bar -->
 <div class="mb-6 flex flex-wrap gap-2.5">
     <a href="<?= site_url('admin/kasir') ?>" class="inline-flex items-center gap-2 rounded-full bg-momo-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-momo-700">
         <i class="bi bi-calculator-fill"></i> Buka Kasir POS
@@ -92,7 +90,6 @@
 <?= view('shared/executive_indicators_card', ['execIndicators' => $execIndicators ?? [], 'baseRoute' => 'admin']) ?>
 
 <div class="grid gap-6 lg:grid-cols-12">
-    <!-- Pesanan Terbaru -->
     <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-8">
         <div class="mb-4 flex items-center justify-between">
             <h2 class="text-base font-bold">Transaksi Terbaru</h2>
@@ -139,7 +136,6 @@
         </div>
     </section>
 
-    <!-- Stok Menipis & Ulasan Terbaru -->
     <div class="space-y-6 lg:col-span-4">
         <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
             <div class="mb-3 flex items-center justify-between">

@@ -3,7 +3,6 @@
 <?= $this->section('content') ?>
 <?php $input = 'mt-1 w-full rounded-2xl border border-momo-200 bg-white px-3 py-2 text-xs sm:text-sm focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800'; ?>
 <div x-data="{ editPromo: null }" class="space-y-6">
-    <!-- Form Tambah Voucher -->
     <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
         <h2 class="mb-4 text-base font-bold"><i class="bi bi-ticket-perforated-fill me-1.5 text-momo-600"></i>Buat Voucher / Promo Baru</h2>
         <form action="<?= site_url($baseRoute . '/promo/simpan') ?>" method="post" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -36,7 +35,6 @@
         </form>
     </section>
 
-    <!-- Form Edit Voucher -->
     <template x-if="editPromo">
         <section class="rounded-3xl border-2 border-amber-300 bg-white p-5 shadow-md dark:border-amber-700 dark:bg-plum-900">
             <h3 class="mb-4 text-base font-bold">Edit Voucher: <span x-text="editPromo.kode"></span></h3>
@@ -72,7 +70,6 @@
         </section>
     </template>
 
-    <!-- Daftar Voucher & Efektivitas -->
     <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">

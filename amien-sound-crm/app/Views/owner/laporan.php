@@ -1,7 +1,6 @@
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
-<!-- Filter Laporan -->
 <section class="mb-6 rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
     <form method="get" action="<?= site_url('owner/laporan') ?>" class="flex flex-wrap items-end gap-3">
         <label class="text-xs font-bold">Dari Tanggal
@@ -25,7 +24,6 @@
     </form>
 </section>
 
-<!-- Ringkasan Keuangan Periode -->
 <section class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     <div class="rounded-3xl bg-gradient-to-br from-momo-600 to-momo-700 p-5 text-white">
         <p class="text-xs text-momo-100">Total Omzet Selesai</p>
@@ -49,7 +47,6 @@
     </div>
 </section>
 
-<!-- Tabel Transaksi Periode -->
 <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
     <h2 class="mb-4 text-base font-bold">Rincian Transaksi Selesai (<?= esc(indo_date($startDate)) ?> – <?= esc(indo_date($endDate)) ?>)</h2>
     <div class="overflow-x-auto">

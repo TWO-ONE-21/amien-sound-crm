@@ -63,7 +63,6 @@ class MemberAuth extends BaseController
             ['subject_type' => 'member', 'subject_id' => (int) $member['id']]
         );
 
-        // Sinkronisasi atau pemulihan keranjang persisten lintas login
         $cartModel = new KeranjangAktifModel();
         if (! empty($sessCart)) {
             session()->set('keranjang', $sessCart);

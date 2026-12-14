@@ -9,11 +9,6 @@ use CodeIgniter\HTTP\IncomingRequest;
 
 class AkunService
 {
-    /**
-     * Simpan atau perbarui akun Member (untuk daftar mandiri, edit profil member, dan admin kelola member).
-     *
-     * @return array{ok: bool, errors: array<string, string>|list<string>, member?: array<string, mixed>}
-     */
     public function simpanMember(
         IncomingRequest $request,
         ?int $memberId = null,
@@ -129,11 +124,6 @@ class AkunService
         return ['ok' => true, 'errors' => [], 'member' => $payload];
     }
 
-    /**
-     * Perbarui akun login Staff (Owner / Admin) dari menu /akun.
-     *
-     * @return array{ok: bool, errors: array<string, string>|list<string>}
-     */
     public function simpanStaff(IncomingRequest $request, int $userId): array
     {
         $data = [

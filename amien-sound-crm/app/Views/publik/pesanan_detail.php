@@ -38,7 +38,6 @@
         </div>
     </div>
 
-    <!-- Stepper Pelacakan Pesanan (Alur Ala Kopi Kenangan) -->
     <div class="mb-6 rounded-3xl border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -89,7 +88,6 @@
         </div>
     </div>
 
-    <!-- Box Pembayaran Transfer Bank atau QRIS -->
     <?php if (in_array($pesanan['pembayaran'], ['transfer', 'qris'], true)): ?>
         <div class="mb-6 rounded-3xl border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -103,7 +101,6 @@
             </div>
 
             <div class="grid gap-6 md:grid-cols-2">
-                <!-- Info Rekening / Gambar QRIS -->
                 <div class="rounded-2xl border border-momo-100 bg-momo-50/70 p-4 dark:border-plum-800 dark:bg-plum-800/50">
                     <?php if ($pesanan['pembayaran'] === 'transfer'): ?>
                         <p class="text-xs text-plum-500">Bank Tujuan</p>
@@ -139,7 +136,6 @@
                     </div>
                 </div>
 
-                <!-- Preview & Upload Bukti Pembayaran -->
                 <div class="space-y-4">
                     <?php if ($buktiUrl !== ''): ?>
                         <div>
@@ -176,7 +172,6 @@
         </div>
     <?php endif ?>
 
-    <!-- Rincian Item & Biaya -->
     <div class="mb-6 grid gap-6 md:grid-cols-12">
         <div class="rounded-3xl border border-momo-200 bg-white p-6 dark:border-plum-800 dark:bg-plum-900 md:col-span-7">
             <h2 class="mb-4 text-base font-bold">Rincian Produk</h2>
@@ -215,7 +210,6 @@
         </div>
     </div>
 
-    <!-- Box Rating & Ulasan -->
     <?php if ($pesanan['status'] === 'Selesai'): ?>
         <div id="ulasan" class="scroll-mt-20 rounded-3xl border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900">
             <h2 class="mb-3 text-lg font-bold"><i class="bi bi-star-fill me-2 text-amber-500"></i>Rating &amp; Ulasan Pelanggan</h2>

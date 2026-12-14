@@ -284,7 +284,6 @@ class OwnerController extends BaseController
             return redirect()->to(site_url('owner/profil'))->with('error', 'Nama toko dan nama pemilik wajib diisi.');
         }
 
-        // Susun rekening_json dari form dinamis
         $bankKode = (array) ($this->request->getPost('bank_kode') ?? []);
         $bankNama = (array) ($this->request->getPost('bank_nama') ?? []);
         $bankNo   = (array) ($this->request->getPost('bank_nomor') ?? []);
@@ -324,7 +323,6 @@ class OwnerController extends BaseController
             'updated_at'        => date('Y-m-d H:i:s'),
         ];
 
-        // Upload opsional gambar QRIS & 3 foto dokumentasi UMKM
         foreach (['qris_image', 'foto_outlet', 'foto_owner', 'foto_suasana'] as $field) {
             $file = $this->request->getFile($field);
             if ($file && $file->getError() !== UPLOAD_ERR_NO_FILE) {
@@ -444,8 +442,6 @@ class OwnerController extends BaseController
             ->setHeader('Content-Disposition', 'attachment; filename="backup_amien_sound_crm_' . date('Ymd_His') . '.sql"')
             ->setBody($sql);
     }
-
-    // ==================== MANAJEMEN STAFF & KEAMANAN ====================
 
     public function staff(): string
     {

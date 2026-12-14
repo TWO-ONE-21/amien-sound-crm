@@ -41,9 +41,6 @@ class KuponModel extends Model
             ->findAll();
     }
 
-    /**
-     * @return array<string, int> [kode_kupon => total_terpakai]
-     */
     public function getUsedCountMap(): array
     {
         $rows = $this->db->table('pesanan')
@@ -62,9 +59,6 @@ class KuponModel extends Model
         return $map;
     }
 
-    /**
-     * @return array<int, list<string>> [member_id => list<kode_kupon>]
-     */
     public function getUsedKuponMapPerMember(): array
     {
         $rows = $this->db->table('pesanan')

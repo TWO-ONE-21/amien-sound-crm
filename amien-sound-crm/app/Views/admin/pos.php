@@ -136,7 +136,6 @@
             </table>
         </div>
 
-        <!-- Payload item terpilih agar pencarian tidak menghilangkan item yang sudah diklik -->
         <template x-for="sel in items.filter(i => i.qty > 0)" :key="'post-' + sel.id">
             <div>
                 <input type="hidden" name="produk_id[]" :value="sel.id">

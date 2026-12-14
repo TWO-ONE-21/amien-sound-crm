@@ -90,7 +90,6 @@ class ActivityLogger
                 'created_at'   => date('Y-m-d H:i:s'),
             ]);
         } catch (Throwable $e) {
-            // Jangan gagalkan alur utama.
         }
     }
 }

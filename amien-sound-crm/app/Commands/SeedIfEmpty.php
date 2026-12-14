@@ -8,10 +8,6 @@ use CodeIgniter\CLI\CLI;
 use CodeIgniter\Database\Seeder;
 use Config\Database;
 
-/**
- * Menjalankan AmienSoundSeeder hanya saat database masih kosong.
- * Aman dijalankan berulang kali di skrip deploy/CI tanpa menimpa data live.
- */
 class SeedIfEmpty extends BaseCommand
 {
     protected $group       = 'Database';

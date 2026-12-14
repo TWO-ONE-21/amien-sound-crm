@@ -16,9 +16,6 @@ class TargetPenjualanModel extends Model
         return $this->orderBy('tahun', 'DESC')->orderBy('bulan', 'DESC')->findAll();
     }
 
-    /**
-     * @return array<string, int>
-     */
     public function getTargetMap(): array
     {
         $map = [];

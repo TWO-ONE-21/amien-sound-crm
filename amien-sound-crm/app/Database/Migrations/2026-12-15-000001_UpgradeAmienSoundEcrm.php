@@ -10,7 +10,6 @@ class UpgradeAmienSoundEcrm extends Migration
     {
         $this->db->resetDataCache();
 
-        // 1. Perluas users (tambah role cs & last_login_at)
         $this->forge->modifyColumn('users', [
             'role' => [
                 'type'       => 'ENUM',
@@ -26,7 +25,6 @@ class UpgradeAmienSoundEcrm extends Migration
             ],
         ]);
 
-        // 2. Perluas members (tanggal lahir, kategori Baru/Loyal/VIP, Sales Pipeline)
         $this->forge->addColumn('members', [
             'tanggal_lahir' => [
                 'type'  => 'DATE',
@@ -53,7 +51,6 @@ class UpgradeAmienSoundEcrm extends Migration
             ],
         ]);
 
-        // 3. Perluas profil_toko (kontak email/IG & konfigurasi otomatisasi)
         $this->forge->addColumn('profil_toko', [
             'contact_email' => [
                 'type'       => 'VARCHAR',
@@ -74,7 +71,6 @@ class UpgradeAmienSoundEcrm extends Migration
             ],
         ]);
 
-        // 4. Tabel customer_interactions
         $this->forge->addField([
             'id'                   => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
             'member_id'            => ['type' => 'INT', 'unsigned' => true],
@@ -94,7 +90,6 @@ class UpgradeAmienSoundEcrm extends Migration
         $this->forge->addForeignKey('staff_id', 'users', 'id', 'SET NULL', 'CASCADE');
         $this->forge->createTable('customer_interactions', true);
 
-        // 5. Tabel complaints
         $this->forge->addField([
             'id'               => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
             'nomor_tiket'      => ['type' => 'VARCHAR', 'constraint' => 40, 'unique' => true],
@@ -123,7 +118,6 @@ class UpgradeAmienSoundEcrm extends Migration
         $this->forge->addForeignKey('assigned_to', 'users', 'id', 'SET NULL', 'CASCADE');
         $this->forge->createTable('complaints', true);
 
-        // 6. Tabel complaint_replies
         $this->forge->addField([
             'id'           => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
             'complaint_id' => ['type' => 'INT', 'unsigned' => true],
@@ -138,7 +132,6 @@ class UpgradeAmienSoundEcrm extends Migration
         $this->forge->addForeignKey('complaint_id', 'complaints', 'id', 'CASCADE', 'CASCADE');
         $this->forge->createTable('complaint_replies', true);
 
-        // 7. Tabel omnichannel_messages
         $this->forge->addField([
             'id'                     => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
             'member_id'              => ['type' => 'INT', 'unsigned' => true, 'null' => true],
@@ -166,7 +159,6 @@ class UpgradeAmienSoundEcrm extends Migration
         $this->forge->addForeignKey('converted_complaint_id', 'complaints', 'id', 'SET NULL', 'CASCADE');
         $this->forge->createTable('omnichannel_messages', true);
 
-        // 8. Tabel email_logs
         $this->forge->addField([
             'id'              => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
             'member_id'       => ['type' => 'INT', 'unsigned' => true, 'null' => true],
@@ -189,7 +181,6 @@ class UpgradeAmienSoundEcrm extends Migration
         $this->forge->addForeignKey('triggered_by', 'users', 'id', 'SET NULL', 'CASCADE');
         $this->forge->createTable('email_logs', true);
 
-        // 9. Tabel activity_logs
         $this->forge->addField([
             'id'           => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
             'actor_type'   => ['type' => 'VARCHAR', 'constraint' => 20, 'default' => 'system'],

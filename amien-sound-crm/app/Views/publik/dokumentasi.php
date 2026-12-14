@@ -28,7 +28,6 @@
         </div>
     </div>
 
-    <!-- Identitas & Lokasi Outlet -->
     <div class="grid gap-6 rounded-[2rem] border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900 md:grid-cols-12">
         <div class="md:col-span-7">
             <button type="button" @click="$store.lightbox.show('<?= esc($fotoOutlet, 'js') ?>', 'Outlet <?= esc($p['nama_toko'], 'js') ?>')"
@@ -62,7 +61,6 @@
         </div>
     </div>
 
-    <!-- Sejarah, Visi & Misi (dari catatan Salsa) -->
     <div class="mt-8 grid gap-6 md:grid-cols-2">
         <div class="rounded-[2rem] border border-momo-200 bg-white p-6 dark:border-plum-800 dark:bg-plum-900">
             <h2 class="text-lg font-bold text-momo-700 dark:text-momo-300"><i class="bi bi-clock-history me-2"></i>Sejarah Singkat UMKM</h2>
@@ -89,7 +87,6 @@
         </div>
     </div>
 
-    <!-- Galeri Dokumentasi Lapangan -->
     <div class="mt-8 rounded-[2rem] border border-momo-200 bg-white p-6 dark:border-plum-800 dark:bg-plum-900">
         <h2 class="mb-5 text-xl font-bold"><i class="bi bi-camera me-2 text-momo-600"></i>Dokumentasi Survei Lapangan &amp; Suasana Toko</h2>
         <div class="grid gap-6 md:grid-cols-2">
@@ -112,7 +109,6 @@
         </div>
     </div>
 
-    <!-- Galeri Produk UMKM -->
     <div class="mt-8 rounded-[2rem] border border-momo-200 bg-white p-6 dark:border-plum-800 dark:bg-plum-900">
         <h2 class="mb-5 text-xl font-bold"><i class="bi bi-grid-3x3-gap me-2 text-momo-600"></i>Galeri Produk UMKM</h2>
         <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-4">

@@ -78,7 +78,6 @@
         </div>
     </div>
 
-    <!-- Ulasan Pembeli untuk Produk Ini -->
     <div class="mt-10 rounded-[2rem] border border-momo-200 bg-white p-6 dark:border-plum-800 dark:bg-plum-900">
         <div class="mb-4 flex items-center justify-between">
             <h2 class="text-xl font-bold"><i class="bi bi-chat-square-quote me-2 text-momo-600"></i>Ulasan Pembeli</h2>
@@ -112,7 +111,6 @@
         <?php endif ?>
     </div>
 
-    <!-- Produk Serupa -->
     <?php if (! empty($terkait)): ?>
         <div class="mt-10">
             <h2 class="mb-4 text-xl font-bold">Produk Sejenis</h2>

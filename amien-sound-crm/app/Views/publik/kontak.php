@@ -12,7 +12,6 @@
 </div>
 
 <div class="grid gap-6 lg:grid-cols-12">
-    <!-- Form Kontak Website -->
     <section class="rounded-3xl border border-momo-200 bg-white p-6 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-7">
         <h2 class="mb-1 text-lg font-bold"><i class="bi bi-envelope-paper-fill me-2 text-momo-600"></i>Kirim Pesan / Pertanyaan</h2>
         <p class="mb-4 text-xs text-plum-500">Tanyakan stok joran, konsultasi senar &amp; umpan, atau lacak pesanan Anda.</p>
@@ -45,7 +44,6 @@
         </form>
     </section>
 
-    <!-- Saluran Resmi & Riwayat Live Chat -->
     <div class="space-y-6 lg:col-span-5">
         <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
             <h2 class="mb-3 text-base font-bold"><i class="bi bi-broadcast me-1.5 text-momo-600"></i>Saluran Resmi Toko</h2>

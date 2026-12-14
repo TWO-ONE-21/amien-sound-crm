@@ -8,7 +8,6 @@
 <section class="mx-auto max-w-6xl px-4 py-10">
     <h1 class="mb-6 text-3xl font-bold text-plum-900 dark:text-white">Profil &amp; Loyalitas Member</h1>
 
-    <!-- Kartu Status RFM + Poin + Tier -->
     <div class="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-3xl bg-gradient-to-br from-momo-600 to-momo-700 p-5 text-white shadow-md">
             <p class="text-xs font-semibold text-momo-100">Segmen RFM Otomatis</p>
@@ -35,7 +34,6 @@
     </div>
 
     <div class="grid gap-8 lg:grid-cols-12">
-        <!-- Form Edit Profil -->
         <form action="<?= site_url('member/profil/simpan') ?>" method="post" class="space-y-4 rounded-[2rem] border border-momo-200 bg-white p-6 dark:border-plum-800 dark:bg-plum-900 lg:col-span-5">
             <?= csrf_field() ?>
             <h2 class="text-lg font-bold">Pengaturan Data Akun</h2>
@@ -63,7 +61,6 @@
             <button type="submit" class="w-full rounded-full bg-momo-600 py-2.5 text-sm font-bold text-white hover:bg-momo-700">Simpan Perubahan</button>
         </form>
 
-        <!-- Riwayat Belanja Terakhir -->
         <div class="rounded-[2rem] border border-momo-200 bg-white p-6 dark:border-plum-800 dark:bg-plum-900 lg:col-span-7">
             <div class="mb-4 flex items-center justify-between">
                 <h2 class="text-lg font-bold">Riwayat Pesanan Terakhir</h2>

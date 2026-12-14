@@ -7,10 +7,6 @@ use App\Models\KuponModel;
 use App\Models\ProdukModel;
 use App\Models\RfmAnalyticsModel;
 
-/**
- * Keranjang belanja berbasis session [id_produk => qty]
- * yang otomatis disinkronkan ke tabel keranjang_aktif untuk member yang login.
- */
 class Keranjang
 {
     public function items(): array
@@ -96,11 +92,6 @@ class Keranjang
         ];
     }
 
-    /**
-     * Validasi kupon terhadap segmen RFM & status pembeli baru.
-     *
-     * @return array{0: int, 1: ?string, 2: ?array}
-     */
     public function cekKupon(?string $kode, int $subtotal, ?int $memberId): array
     {
         $clean = strtoupper(trim((string) $kode));

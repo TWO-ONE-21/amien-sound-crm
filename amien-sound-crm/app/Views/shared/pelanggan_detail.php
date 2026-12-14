@@ -49,7 +49,6 @@
     </section>
 </div>
 
-<!-- Edit Pelanggan & Catat Interaksi -->
 <div class="mb-6 grid gap-6 lg:grid-cols-12">
     <form action="<?= site_url($base . '/pelanggan/update/' . (int) $member['id']) ?>" method="post"
           class="space-y-3 rounded-3xl border border-momo-200 bg-white p-5 text-xs shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-6">
@@ -136,7 +135,6 @@
     </div>
 </div>
 
-<!-- Galeri Langsung Bukti Transfer / QRIS Pelanggan -->
 <section id="bukti" class="mb-6 rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
     <h2 class="mb-3 text-base font-bold"><i class="bi bi-images me-1.5 text-momo-600"></i>Bukti Pembayaran Pelanggan (<?= count($buktiOrders) ?>)</h2>
     <?php if (empty($buktiOrders)): ?>
@@ -167,7 +165,6 @@
     <?php endif ?>
 </section>
 
-<!-- Riwayat Pesanan Member -->
 <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
     <h2 class="mb-4 text-base font-bold">Riwayat Pesanan &amp; Bukti Transfer</h2>
     <div class="overflow-x-auto">

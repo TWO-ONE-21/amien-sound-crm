@@ -310,9 +310,6 @@ class Pesanan extends BaseController
         ]);
     }
 
-    /**
-     * @return array{ok: bool, path: ?string, error: ?string}
-     */
     private function simpanFileBukti(bool $wajib): array
     {
         $file = $this->request->getFile('bukti_bayar');

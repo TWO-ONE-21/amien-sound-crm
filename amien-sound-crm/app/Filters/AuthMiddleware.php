@@ -20,7 +20,6 @@ class AuthMiddleware implements FilterInterface
             return redirect()->to(site_url('login'))->with('error', 'Anda harus login terlebih dahulu.');
         }
 
-        // Validasi real-time status aktif staff (jika Owner menonaktifkan akun, langsung keluar)
         $staffId = (int) $session->get('id');
         $user    = $staffId > 0 ? (new UserModel())->find($staffId) : null;
 

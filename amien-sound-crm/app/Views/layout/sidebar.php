@@ -61,7 +61,6 @@
 ?>
 <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
        class="fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col border-r border-momo-200 bg-white transition-transform duration-200 dark:border-plum-800 dark:bg-plum-900 lg:sticky lg:top-0 lg:h-screen">
-    <!-- Brand -->
     <div class="flex h-16 shrink-0 items-center justify-between border-b border-momo-100 px-5 dark:border-plum-800">
         <a href="<?= staff_home_url($role) ?>" class="flex items-center gap-2.5">
             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-momo-500 to-momo-700 text-white shadow-sm">
@@ -77,7 +76,6 @@
         </button>
     </div>
 
-    <!-- Staff Badge -->
     <div class="mx-4 mt-4 flex items-center gap-3 rounded-2xl bg-momo-50 p-3 dark:bg-plum-800/70">
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-momo-600 text-sm font-bold text-white">
             <?= esc(mb_strtoupper(mb_substr((string) session('nama'), 0, 1))) ?>
@@ -90,7 +88,6 @@
         </div>
     </div>
 
-    <!-- Navigation -->
     <nav class="mt-4 flex-1 space-y-1 overflow-y-auto px-3 pb-4">
         <?php foreach ($sections as $secTitle => $menus): ?>
             <p class="px-3 pb-1 pt-2 first:pt-0 text-[11px] font-extrabold uppercase tracking-wider text-plum-400">
@@ -108,7 +105,6 @@
         <?php endforeach ?>
     </nav>
 
-    <!-- Bottom Links -->
     <div class="border-t border-momo-100 p-3 text-xs font-bold dark:border-plum-800">
         <a href="<?= site_url('/') ?>" target="_blank" class="flex items-center gap-2.5 rounded-2xl px-3 py-2 text-plum-600 hover:bg-momo-50 dark:text-plum-300 dark:hover:bg-plum-800">
             <i class="bi bi-box-arrow-up-right text-momo-600"></i> Lihat Katalog Publik

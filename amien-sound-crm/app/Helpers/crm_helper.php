@@ -40,9 +40,6 @@ if (! function_exists('toko_profil')) {
 }
 
 if (! function_exists('bank_toko_list')) {
-    /**
-     * @return array<string, array{kode: string, bank: string, nomor: string, atas_nama: string}>
-     */
     function bank_toko_list(): array
     {
         $profil = toko_profil();
@@ -79,9 +76,6 @@ if (! function_exists('bank_toko_info')) {
 }
 
 if (! function_exists('kategori_pancing_list')) {
-    /**
-     * @return array<string, string>
-     */
     function kategori_pancing_list(): array
     {
         return [
@@ -96,9 +90,6 @@ if (! function_exists('kategori_pancing_list')) {
 }
 
 if (! function_exists('label_rekomendasi_list')) {
-    /**
-     * @return list<string>
-     */
     function label_rekomendasi_list(): array
     {
         return [
@@ -115,9 +106,6 @@ if (! function_exists('label_rekomendasi_list')) {
 }
 
 if (! function_exists('kurir_lokal_list')) {
-    /**
-     * @return array<string, array{label: string, ongkir: int}>
-     */
     function kurir_lokal_list(): array
     {
         return [
@@ -129,9 +117,6 @@ if (! function_exists('kurir_lokal_list')) {
 }
 
 if (! function_exists('status_pesanan_badge')) {
-    /**
-     * @return array{label: string, tone: string}
-     */
     function status_pesanan_badge(string $status): array
     {
         return match ($status) {
@@ -147,9 +132,6 @@ if (! function_exists('status_pesanan_badge')) {
 }
 
 if (! function_exists('status_bayar_badge')) {
-    /**
-     * @return array{label: string, tone: string}
-     */
     function status_bayar_badge(array $pesanan): array
     {
         $metode   = (string) ($pesanan['pembayaran'] ?? 'cod');
@@ -185,11 +167,6 @@ if (! function_exists('metode_bayar_label')) {
 }
 
 if (! function_exists('tier_member_info')) {
-    /**
-     * Sistem Peringkat & Tier Member berdasarkan total belanja selesai.
-     *
-     * @return array{label: string, tone: string, min: int, next_label: ?string, next_min: ?int}
-     */
     function tier_member_info(int $totalBelanja): array
     {
         if ($totalBelanja >= 2000000) {

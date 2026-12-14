@@ -7,7 +7,6 @@ $flt   = $filters ?? ['channel' => '', 'interaction_type' => '', 'status' => '',
 $input = 'w-full rounded-2xl border border-momo-200 bg-momo-50/40 px-3.5 py-2.5 text-xs focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800';
 ?>
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-    <!-- Form Tambah Interaksi -->
     <form action="<?= site_url($base . '/interaksi/simpan') ?>" method="post"
           class="h-fit space-y-3.5 rounded-3xl border border-momo-200 bg-white p-6 text-xs shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-4">
         <?= csrf_field() ?>
@@ -71,7 +70,6 @@ $input = 'w-full rounded-2xl border border-momo-200 bg-momo-50/40 px-3.5 py-2.5 
         </button>
     </form>
 
-    <!-- Daftar & Filter Interaksi -->
     <div class="space-y-4 lg:col-span-8">
         <form method="get" class="grid grid-cols-1 items-end gap-2.5 rounded-3xl border border-momo-200 bg-white p-4 text-xs shadow-sm dark:border-plum-800 dark:bg-plum-900 sm:grid-cols-12">
             <div class="sm:col-span-4">

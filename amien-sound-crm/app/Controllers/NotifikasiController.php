@@ -6,12 +6,6 @@ use App\Models\NotifikasiModel;
 
 class NotifikasiController extends BaseController
 {
-    /**
-     * Tentukan penerima aktif berdasarkan parameter scope ('staff' / 'member')
-     * agar sesi Admin/Owner dan Member tidak bertabrakan bila dibuka di browser yang sama.
-     *
-     * @return array{role: ?string, id: ?int}
-     */
     private function resolveTarget(): array
     {
         $scope = strtolower(trim((string) ($this->request->getGet('scope') ?? $this->request->getPost('scope') ?? '')));
