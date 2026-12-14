@@ -89,6 +89,8 @@
     </a>
 </div>
 
+<?= view('shared/executive_indicators_card', ['execIndicators' => $execIndicators ?? [], 'baseRoute' => 'admin']) ?>
+
 <div class="grid gap-6 lg:grid-cols-12">
     <!-- Pesanan Terbaru -->
     <section class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-8">

@@ -14,7 +14,7 @@
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-momo-200 bg-white p-4 shadow-sm dark:border-plum-800 dark:bg-plum-900">
     <div class="flex items-center gap-2">
         <span class="rounded-full bg-momo-100 px-3.5 py-1 text-xs font-bold text-momo-700 dark:bg-plum-800 dark:text-momo-300">
-            <i class="bi bi-graph-up-arrow me-1"></i>Analitik CRM Real-Time (RFM + PBL)
+            <i class="bi bi-graph-up-arrow me-1"></i>Analitik CRM Real-Time &amp; Segmentasi RFM
         </span>
     </div>
     <form method="get" action="<?= site_url('owner/dashboard') ?>" class="flex flex-wrap items-center gap-2">
@@ -94,6 +94,8 @@
     </article>
 </section>
 
+<?= view('shared/executive_indicators_card', ['execIndicators' => $execIndicators ?? [], 'baseRoute' => 'owner']) ?>
+
 <!-- 2 Grafik Utama: Tren Pendapatan vs Target + Distribusi RFM -->
 <section class="mb-6 grid gap-6 lg:grid-cols-12">
     <div class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-7">
@@ -113,7 +115,7 @@
     </div>
 </section>
 
-<!-- Grafik Kategori Alat Pancing + Leaderboard Gamifikasi PBL -->
+<!-- Grafik Kategori Alat Pancing + Leaderboard Member Setia -->
 <section class="mb-6 grid gap-6 lg:grid-cols-12">
     <div class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-7">
         <div class="mb-3 flex items-center justify-between">
@@ -125,7 +127,7 @@
 
     <div class="rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900 lg:col-span-5">
         <div class="mb-3 flex items-center justify-between">
-            <h2 class="text-base font-bold"><i class="bi bi-trophy-fill me-1.5 text-amber-500"></i>Leaderboard Pemancing Setia (PBL)</h2>
+            <h2 class="text-base font-bold"><i class="bi bi-trophy-fill me-1.5 text-amber-500"></i>Leaderboard Pemancing Setia</h2>
             <a href="<?= site_url('owner/pelanggan') ?>" class="text-xs font-bold text-momo-600 hover:underline dark:text-momo-300">Semua Member</a>
         </div>
         <div class="space-y-2.5">

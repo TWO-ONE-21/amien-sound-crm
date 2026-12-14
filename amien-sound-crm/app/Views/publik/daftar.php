@@ -33,6 +33,9 @@
             <label class="block text-xs font-bold">No. HP / WhatsApp
                 <input type="tel" name="no_hp" value="<?= esc(old('no_hp'), 'attr') ?>" required class="<?= $input ?>">
             </label>
+            <label class="block text-xs font-bold">Tanggal Lahir <span class="font-normal text-plum-400">(opsional, untuk voucher ulang tahun)</span>
+                <input type="date" name="tanggal_lahir" value="<?= esc(old('tanggal_lahir'), 'attr') ?>" class="<?= $input ?>">
+            </label>
             <label class="block text-xs font-bold">Alamat Pengiriman (opsional)
                 <textarea name="alamat" rows="2" class="<?= $input ?>"><?= esc(old('alamat')) ?></textarea>
             </label>

@@ -51,6 +51,9 @@
             <label class="block text-xs font-bold">No. HP / WhatsApp
                 <input type="tel" name="no_hp" value="<?= esc(old('no_hp', $member['no_hp'] ?? ''), 'attr') ?>" required class="<?= $input ?>">
             </label>
+            <label class="block text-xs font-bold">Tanggal Lahir
+                <input type="date" name="tanggal_lahir" value="<?= esc(old('tanggal_lahir', $member['tanggal_lahir'] ?? ''), 'attr') ?>" class="<?= $input ?>">
+            </label>
             <label class="block text-xs font-bold">Alamat Pengiriman
                 <textarea name="alamat" rows="2" class="<?= $input ?>"><?= esc(old('alamat', $member['alamat'] ?? '')) ?></textarea>
             </label>

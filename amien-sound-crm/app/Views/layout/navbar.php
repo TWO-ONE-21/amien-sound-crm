@@ -29,7 +29,7 @@
             <div x-cloak x-show="open" x-transition @click.outside="open = false"
                  class="absolute right-0 mt-2 w-80 overflow-hidden rounded-3xl border border-momo-200 bg-white shadow-xl dark:border-plum-700 dark:bg-plum-900">
                 <div class="flex items-center justify-between border-b border-momo-100 px-4 py-3 dark:border-plum-800">
-                    <span class="text-sm font-bold">Notifikasi <?= esc(ucfirst($staffRole)) ?></span>
+                    <span class="text-sm font-bold">Notifikasi <?= esc(role_label($staffRole)) ?></span>
                     <button type="button" data-notif-read-all class="text-xs font-semibold text-momo-600 hover:underline dark:text-momo-300">Tandai semua dibaca</button>
                 </div>
                 <div data-notif-list class="max-h-72 divide-y divide-momo-100 overflow-y-auto text-sm dark:divide-plum-800">

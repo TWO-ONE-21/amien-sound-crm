@@ -30,6 +30,21 @@ class NotifikasiModel extends Model
         return (int) $this->getInsertID();
     }
 
+    public function pushUntukStaff(
+        string $judul,
+        string $pesan,
+        string $adminLink = '',
+        string $ownerLink = '',
+        string $tipe = 'info',
+        ?string $csLink = null
+    ): void {
+        $this->pushUntukRole('admin', $judul, $pesan, $adminLink, $tipe);
+        $this->pushUntukRole('owner', $judul, $pesan, $ownerLink, $tipe);
+        if ($csLink !== null) {
+            $this->pushUntukRole('cs', $judul, $pesan, $csLink, $tipe);
+        }
+    }
+
     public function pushUntukMember(int $memberId, string $judul, string $pesan, string $linkUrl = '', string $tipe = 'info'): int
     {
         $this->insert([

@@ -1,6 +1,32 @@
 <?= $this->extend('layout/publik') ?>
 
 <?= $this->section('content') ?>
+<?php if (! empty($member)): ?>
+    <?php
+    $katPel  = (string) ($member['kategori_pelanggan'] ?? 'Baru');
+    $katMeta = match ($katPel) {
+        'VIP'   => ['badge' => 'Pelanggan VIP Amien Sound', 'cls' => 'bg-amber-400 text-plum-950', 'desc' => 'Nikmati prioritas stok joran & racikan essen galatama terbaru, voucher eksklusif Champions, serta dukungan CS prioritas.'],
+        'Loyal' => ['badge' => 'Pelanggan Loyal Amien Sound', 'cls' => 'bg-momo-600 text-white', 'desc' => 'Terima kasih rutin berbelanja! Cek promo khusus pelanggan loyal & kumpulkan poin untuk tukar potongan harga.'],
+        default => ['badge' => 'Pelanggan Baru Amien Sound', 'cls' => 'bg-sky-500 text-white', 'desc' => 'Selamat datang pemancing baru! Manfaatkan voucher perdana untuk melengkapi perlengkapan mancing Anda.'],
+    };
+    ?>
+    <section class="border-b border-momo-200 bg-white/95 dark:border-plum-800 dark:bg-plum-900/90">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5">
+            <div class="space-y-0.5 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-full px-3 py-0.5 font-extrabold <?= esc($katMeta['cls']) ?>"><?= esc($katMeta['badge']) ?></span>
+                    <span class="font-bold text-plum-500 dark:text-plum-300">Poin Anda: <?= (int) ($member['poin'] ?? 0) ?> pts</span>
+                </div>
+                <p class="pt-0.5 font-bold text-plum-900 dark:text-white">Halo, <?= esc($member['nama']) ?>! <span class="font-normal text-plum-600 dark:text-plum-300"><?= esc($katMeta['desc']) ?></span></p>
+            </div>
+            <div class="flex gap-2 text-xs">
+                <a href="<?= site_url('promo') ?>" class="rounded-full bg-momo-600 px-4 py-1.5 font-bold text-white">Promo Saya</a>
+                <a href="<?= site_url('komplain') ?>" class="rounded-full border border-momo-300 px-4 py-1.5 font-bold text-momo-700 dark:border-plum-700 dark:text-momo-300">Komplain &amp; Bantuan</a>
+            </div>
+        </div>
+    </section>
+<?php endif ?>
+
 <!-- Hero -->
 <section class="relative overflow-hidden bg-gradient-to-br from-momo-100 via-momo-50 to-plum-100 dark:from-plum-900 dark:via-plum-950 dark:to-momo-900/30">
     <div class="mx-auto max-w-7xl px-4 py-14 md:py-20">

@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\ActivityLogger;
 use App\Libraries\AkunService;
 use App\Models\UserModel;
 
@@ -45,16 +46,23 @@ class Auth extends BaseController
         $user     = $this->userModel->findByLogin($identity);
 
         if (! $user) {
+            ActivityLogger::record('login_failed', 'auth', 'Percobaan login staff gagal untuk: ' . $identity, ['actor_type' => 'guest', 'actor_name' => $identity, 'actor_role' => 'guest']);
             return redirect()->back()->withInput()->with('gagal', ['Username tidak ditemukan.']);
         }
         if (! password_verify($password, (string) $user['password'])) {
+            ActivityLogger::record('login_failed', 'auth', 'Password salah saat login staff @' . $user['username'], ['actor_type' => 'staff', 'actor_id' => (int) $user['id'], 'actor_name' => (string) $user['nama'], 'actor_role' => (string) $user['role']]);
             return redirect()->back()->withInput()->with('gagal', ['Password tidak sesuai.']);
         }
         if (($user['aktif'] ?? 'N') !== 'Y') {
+            ActivityLogger::record('login_blocked', 'auth', 'Login ditolak karena akun staff nonaktif: @' . $user['username'], ['actor_type' => 'staff', 'actor_id' => (int) $user['id'], 'actor_name' => (string) $user['nama'], 'actor_role' => (string) $user['role']]);
             return redirect()->back()->withInput()->with('gagal', ['Akun Anda sedang nonaktif.']);
         }
 
-        $role = ($user['role'] ?? 'admin') === 'owner' ? 'owner' : 'admin';
+        $role = strtolower((string) ($user['role'] ?? 'admin'));
+        if (! in_array($role, ['owner', 'admin', 'cs'], true)) {
+            $role = 'admin';
+        }
+        $this->userModel->update((int) $user['id'], ['last_login_at' => date('Y-m-d H:i:s')]);
 
         session()->regenerate(true);
         session()->set([
@@ -65,6 +73,14 @@ class Auth extends BaseController
             'aktif'      => $user['aktif'],
             'isLoggedIn' => true,
         ]);
+
+        ActivityLogger::record(
+            'login',
+            'auth',
+            'Login staff berhasil sebagai ' . role_label($role) . ' (@' . $user['username'] . ')',
+            ['actor_type' => 'staff', 'actor_id' => (int) $user['id'], 'actor_name' => (string) $user['nama'], 'actor_role' => $role],
+            ['subject_type' => 'user', 'subject_id' => (int) $user['id']]
+        );
 
         return redirect()->to(staff_home_url($role))
             ->with('pesan', 'Login berhasil, selamat datang ' . $user['nama'] . '!');
@@ -96,6 +112,9 @@ class Auth extends BaseController
 
     public function logout()
     {
+        if (session()->get('isLoggedIn')) {
+            ActivityLogger::record('logout', 'auth', 'Logout staff @' . (string) session('username'));
+        }
         session()->remove(['id', 'username', 'nama', 'role', 'aktif', 'isLoggedIn']);
         session()->regenerate(true);
 

@@ -143,7 +143,7 @@
     </div>
 
     <!-- Toast Notifications -->
-    <div class="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2">
+    <div class="pointer-events-none fixed bottom-20 right-5 z-50 flex flex-col gap-2">
         <template x-for="t in $store.toast.items" :key="t.id">
             <div x-transition class="pointer-events-auto flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-lg"
                  :class="t.type === 'error' ? 'border-rose-300 bg-rose-600 text-white' : 'border-momo-300 bg-momo-600 text-white'">
@@ -151,6 +151,110 @@
                 <span x-text="t.message"></span>
             </div>
         </template>
+    </div>
+
+    <!-- Floating Live Chat Widget -->
+    <div x-data="{
+            open: false,
+            loading: false,
+            messages: [],
+            nama: '<?= esc(session('member_nama') ?? '', 'js') ?>',
+            email: '<?= esc(session('member_email') ?? '', 'js') ?>',
+            pesan: '',
+            async loadChat() {
+                try {
+                    const r = await fetch('<?= site_url('live-chat/poll') ?>');
+                    const d = await r.json();
+                    if (d.ok) this.messages = d.messages || [];
+                } catch (e) {}
+            },
+            async sendChat() {
+                if (!this.pesan.trim()) return;
+                this.loading = true;
+                try {
+                    const csrfName = document.querySelector('meta[name="csrf-name"]')?.content || 'csrf_test_name';
+                    const csrfHash = document.querySelector('meta[name="csrf-token"]')?.content || '';
+                    const fd = new FormData();
+                    if (csrfHash) fd.append(csrfName, csrfHash);
+                    fd.append('nama', this.nama || 'Pengunjung Web');
+                    fd.append('email', this.email);
+                    fd.append('pesan', this.pesan);
+                    const r = await fetch('<?= site_url('live-chat/kirim') ?>', {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                        body: fd
+                    });
+                    const d = await r.json();
+                    if (d.csrf_hash) {
+                        const meta = document.querySelector('meta[name="csrf-token"]');
+                        if (meta) meta.content = d.csrf_hash;
+                        document.querySelectorAll('input[name="' + csrfName + '"]').forEach(el => { el.value = d.csrf_hash; });
+                    }
+                    if (d.ok) {
+                        this.pesan = '';
+                        await this.loadChat();
+                    } else {
+                        Alpine.store('toast').show(d.message || 'Gagal mengirim pesan', 'error');
+                    }
+                } catch (e) {
+                    Alpine.store('toast').show('Koneksi gagal saat mengirim chat', 'error');
+                } finally {
+                    this.loading = false;
+                }
+            }
+        }"
+         x-init="setInterval(() => { if (open) loadChat(); }, 8000)"
+         class="fixed bottom-5 right-5 z-40">
+        <div x-cloak x-show="open" x-transition
+             class="mb-3 flex w-80 sm:w-96 flex-col overflow-hidden rounded-3xl border border-momo-200 bg-white shadow-2xl dark:border-plum-700 dark:bg-plum-900">
+            <div class="flex items-center justify-between bg-gradient-to-r from-momo-600 to-plum-800 px-4 py-3 text-white">
+                <div>
+                    <p class="text-xs font-bold"><i class="bi bi-chat-dots-fill me-1.5"></i>Live Chat Amien Sound</p>
+                    <p class="text-[10px] text-momo-100">Terhubung langsung ke Kotak Masuk CS</p>
+                </div>
+                <button type="button" @click="open = false" class="rounded-full p-1 hover:bg-white/20" aria-label="Tutup chat">
+                    <i class="bi bi-x-lg text-xs"></i>
+                </button>
+            </div>
+            <div class="h-60 space-y-2.5 overflow-y-auto bg-momo-50/40 p-3 text-xs dark:bg-plum-950/60">
+                <template x-if="messages.length === 0">
+                    <p class="py-8 text-center text-[11px] text-plum-500">Halo Sobat Angler! Ada yang ingin ditanyakan tentang joran, reel, umpan, atau pesanan?</p>
+                </template>
+                <template x-for="m in messages" :key="m.id">
+                    <div class="space-y-1.5">
+                        <div class="ml-6 rounded-2xl bg-momo-600 px-3 py-2 text-white shadow-sm">
+                            <p class="text-[10px] font-bold text-momo-100" x-text="m.sender"></p>
+                            <p x-text="m.message"></p>
+                        </div>
+                        <template x-if="m.reply_text">
+                            <div class="mr-6 rounded-2xl border border-momo-200 bg-white px-3 py-2 text-plum-800 shadow-sm dark:border-plum-700 dark:bg-plum-800 dark:text-plum-100">
+                                <p class="text-[10px] font-extrabold text-momo-600 dark:text-momo-300">CS Amien Sound</p>
+                                <p x-text="m.reply_text"></p>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+            <form @submit.prevent="sendChat()" class="space-y-2 border-t border-momo-100 p-3 text-xs dark:border-plum-800">
+                <?php if (! session()->get('member_logged_in')): ?>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <input type="text" x-model="nama" placeholder="Nama Anda" required class="rounded-xl border border-momo-200 px-2.5 py-1.5 text-[11px] focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800">
+                        <input type="email" x-model="email" placeholder="Email (opsional)" class="rounded-xl border border-momo-200 px-2.5 py-1.5 text-[11px] focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800">
+                    </div>
+                <?php endif ?>
+                <div class="flex gap-1.5">
+                    <input type="text" x-model="pesan" required placeholder="Tulis pesan ke CS..." class="flex-1 rounded-full border border-momo-200 px-3.5 py-1.5 text-xs focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800">
+                    <button type="submit" :disabled="loading" class="rounded-full bg-momo-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-momo-700 disabled:opacity-50">
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+        <button type="button" @click="open = !open; if (open) loadChat();"
+                class="flex items-center gap-2 rounded-full bg-gradient-to-r from-momo-600 to-plum-800 px-4 py-3 text-xs font-bold text-white shadow-xl hover:opacity-95">
+            <i class="bi bi-chat-dots-fill text-base"></i>
+            <span>Live Chat</span>
+        </button>
     </div>
 
     <script>

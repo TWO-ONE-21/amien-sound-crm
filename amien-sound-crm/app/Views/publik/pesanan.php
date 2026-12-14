@@ -13,7 +13,7 @@
         </a>
     </div>
 
-    <!-- Ringkasan Loyalitas RFM + Gamifikasi PBL -->
+    <!-- Ringkasan Loyalitas RFM & Tier Member -->
     <div class="mb-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-3xl bg-gradient-to-br from-momo-600 to-momo-700 p-4 text-white shadow-md">
             <p class="text-xs text-momo-100">Segmen RFM</p>

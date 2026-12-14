@@ -2,9 +2,13 @@
 
 namespace App\Controllers;
 
+use App\Controllers\Traits\EcrmStaffTrait;
+use App\Libraries\ActivityLogger;
 use App\Libraries\AkunService;
+use App\Libraries\AutomationService;
 use App\Libraries\KuponCrudService;
 use App\Libraries\ProdukCrudService;
+use App\Models\ActivityLogModel;
 use App\Models\KeranjangAktifModel;
 use App\Models\KuponModel;
 use App\Models\MemberModel;
@@ -15,8 +19,17 @@ use App\Models\UlasanPesananModel;
 
 class AdminController extends BaseController
 {
+    use EcrmStaffTrait;
+
+    protected function staffPrefix(): string
+    {
+        return 'admin';
+    }
+
     public function dashboard(): string
     {
+        (new AutomationService())->runDailyAutomation(false);
+
         $db           = db_connect();
         $today        = date('Y-m-d');
         $tujuhHari    = date('Y-m-d H:i:s', strtotime('-7 days'));
@@ -47,6 +60,7 @@ class AdminController extends BaseController
             'activeCarts'    => (new KeranjangAktifModel())->countAktif(),
             'memberBaru7h'   => $memberBaru7h,
             'ratingToko'     => $ulasanModel->getRingkasanToko(),
+            'execIndicators' => (new RfmAnalyticsModel())->getExecutiveIndicators(),
             'recentOrders'   => array_slice($pesananModel->getDaftarAdmin(), 0, 8),
             'recentReviews'  => $ulasanModel->getDaftarUlasan(null, false, 4),
         ]);
@@ -321,48 +335,6 @@ class AdminController extends BaseController
         return redirect()->to(site_url('admin/produk'))->with($res['ok'] ? 'pesan' : 'error', $res['message']);
     }
 
-    public function pelanggan(): string
-    {
-        return view('shared/pelanggan_index', [
-            'title'     => 'Data Pelanggan Member',
-            'pageTitle' => 'Data Pelanggan & Loyalitas Member',
-            'baseRoute' => 'admin',
-            'canEdit'   => true,
-            'customers' => (new RfmAnalyticsModel())->getDaftarMemberRfm(),
-        ]);
-    }
-
-    public function detailPelanggan(int $id)
-    {
-        $member = (new MemberModel())->find($id);
-        if (! $member) {
-            return redirect()->to(site_url('admin/pelanggan'))->with('error', 'Data member tidak ditemukan.');
-        }
-
-        return view('shared/pelanggan_detail', [
-            'title'     => 'Detail Pelanggan - ' . $member['nama'],
-            'pageTitle' => 'Detail Pelanggan & Bukti Pembayaran',
-            'baseRoute' => 'admin',
-            'member'    => $member,
-            'rfm'       => (new RfmAnalyticsModel())->getRfmUntukMember($id),
-            'orders'    => (new PesananModel())->getDaftarUntukMember($id),
-        ]);
-    }
-
-    public function tambahPelanggan()
-    {
-        $res = (new AkunService())->simpanMember($this->request, null, false, false, 'member123');
-        return redirect()->to(site_url('admin/pelanggan'))
-            ->with($res['ok'] ? 'pesan' : 'error', $res['ok'] ? 'Member baru berhasil didaftarkan (password awal: member123).' : implode(' ', $res['errors']));
-    }
-
-    public function updatePelanggan(int $id)
-    {
-        $res = (new AkunService())->simpanMember($this->request, $id, false, false);
-        return redirect()->to(site_url('admin/pelanggan'))
-            ->with($res['ok'] ? 'pesan' : 'error', $res['ok'] ? 'Data member berhasil diperbarui.' : implode(' ', $res['errors']));
-    }
-
     public function keranjang(): string
     {
         return view('shared/keranjang_aktif', [
@@ -435,5 +407,20 @@ class AdminController extends BaseController
             (string) $this->request->getPost('balasan_admin')
         );
         return redirect()->back()->with($res['ok'] ? 'pesan' : 'error', $res['message']);
+    }
+
+    public function logAktivitas(): string
+    {
+        $filters = [
+            'module'     => trim((string) $this->request->getGet('module')),
+            'actor_type' => trim((string) $this->request->getGet('actor_type')),
+            'q'          => trim((string) $this->request->getGet('q')),
+        ];
+
+        return view('shared/activity_logs', array_merge([
+            'title'     => 'Log Aktivitas Operasional Toko',
+            'pageTitle' => 'Log Aktivitas Operasional Toko',
+            'baseRoute' => 'admin',
+        ], (new ActivityLogModel())->buildFilterViewData($filters, 120)));
     }
 }

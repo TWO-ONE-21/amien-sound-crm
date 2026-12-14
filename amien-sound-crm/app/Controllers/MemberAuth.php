@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\ActivityLogger;
 use App\Libraries\AkunService;
 use App\Libraries\Keranjang;
 use App\Models\KeranjangAktifModel;
@@ -38,6 +39,7 @@ class MemberAuth extends BaseController
 
         $member = (new MemberModel())->findByLogin($identity);
         if (! $member || ! password_verify($password, (string) $member['password'])) {
+            ActivityLogger::record('member_login_failed', 'auth', 'Percobaan login member gagal: ' . $identity, ['actor_type' => 'guest', 'actor_name' => $identity, 'actor_role' => 'guest']);
             return redirect()->back()->withInput()->with('error', 'Email/username atau password salah.');
         }
 
@@ -52,6 +54,14 @@ class MemberAuth extends BaseController
             'member_username' => $member['username'] ?? '',
             'member_email'    => $member['email'],
         ]);
+
+        ActivityLogger::record(
+            'member_login',
+            'auth',
+            'Member login: ' . $member['nama'] . ' (@' . ($member['username'] ?? '-') . ')',
+            ['actor_type' => 'member', 'actor_id' => (int) $member['id'], 'actor_name' => (string) $member['nama'], 'actor_role' => 'member'],
+            ['subject_type' => 'member', 'subject_id' => (int) $member['id']]
+        );
 
         // Sinkronisasi atau pemulihan keranjang persisten lintas login
         $cartModel = new KeranjangAktifModel();
@@ -94,6 +104,14 @@ class MemberAuth extends BaseController
 
     public function logout()
     {
+        if (session('member_id')) {
+            ActivityLogger::record(
+                'member_logout',
+                'auth',
+                'Member logout: @' . (string) session('member_username'),
+                ['actor_type' => 'member', 'actor_id' => (int) session('member_id'), 'actor_name' => (string) session('member_nama'), 'actor_role' => 'member']
+            );
+        }
         session()->remove(['member_id', 'member_nama', 'member_username', 'member_email', 'keranjang', 'kupon', 'tujuan']);
         session()->regenerate(true);
 

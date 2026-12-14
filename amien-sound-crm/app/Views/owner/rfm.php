@@ -5,7 +5,7 @@
 <section class="mb-6 rounded-3xl border border-momo-200 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-plum-900">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-            <h2 class="text-lg font-bold">Segmentasi RFM Dinamis &amp; Gamifikasi PBL</h2>
+            <h2 class="text-lg font-bold">Segmentasi RFM Dinamis &amp; Tier Loyalitas</h2>
             <p class="text-xs text-plum-500">Skor Recency (R), Frequency (F), dan Monetary (M) dihitung otomatis dari pesanan berstatus Selesai, dipadukan dengan Poin &amp; Tier Member.</p>
         </div>
         <a href="<?= site_url('owner/profil') ?>#rfm-config" class="rounded-full border border-momo-300 px-4 py-1.5 text-xs font-bold text-momo-700 hover:bg-momo-50 dark:border-plum-700 dark:text-momo-300">

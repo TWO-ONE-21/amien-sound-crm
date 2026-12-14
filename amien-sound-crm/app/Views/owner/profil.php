@@ -31,6 +31,12 @@
                 <label class="block text-xs font-bold">No. WhatsApp
                     <input type="text" name="no_wa" value="<?= esc($profil['no_wa'] ?? 'xyz', 'attr') ?>" class="<?= $input ?>">
                 </label>
+                <label class="block text-xs font-bold">Email Layanan Pelanggan
+                    <input type="email" name="contact_email" value="<?= esc($profil['contact_email'] ?? 'halo@amiensound.id', 'attr') ?>" class="<?= $input ?>">
+                </label>
+                <label class="block text-xs font-bold">Akun Instagram Resmi
+                    <input type="text" name="contact_instagram" value="<?= esc($profil['contact_instagram'] ?? '@amiensound.pancing', 'attr') ?>" class="<?= $input ?>">
+                </label>
                 <label class="block text-xs font-bold">Tautan Google Maps
                     <input type="text" name="maps_url" value="<?= esc($profil['maps_url'] ?? 'xyz', 'attr') ?>" class="<?= $input ?>">
                 </label>

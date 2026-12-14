@@ -26,6 +26,7 @@ class AkunService
         $email    = trim((string) $request->getPost('email'));
         $noHp     = trim((string) $request->getPost('no_hp'));
         $alamat   = trim((string) $request->getPost('alamat'));
+        $tglLahir = trim((string) $request->getPost('tanggal_lahir'));
         $password = (string) $request->getPost('password');
 
         if ($username === '' && $email !== '') {
@@ -81,20 +82,32 @@ class AkunService
             'no_hp'    => $noHp,
             'alamat'   => $alamat,
         ];
+        if ($tglLahir !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $tglLahir)) {
+            $payload['tanggal_lahir'] = $tglLahir;
+        }
 
         if ($memberId === null) {
-            $rawPwd              = $wajibPasswordBaru ? $password : ($password !== '' ? $password : $passwordDefault);
-            $payload['password'] = password_hash($rawPwd, PASSWORD_DEFAULT);
-            $payload['poin']     = 0;
-            $newId               = (int) $model->insert($payload, true);
-            $payload['id']       = $newId;
+            $rawPwd                        = $wajibPasswordBaru ? $password : ($password !== '' ? $password : $passwordDefault);
+            $payload['password']           = password_hash($rawPwd, PASSWORD_DEFAULT);
+            $payload['poin']               = 0;
+            $payload['kategori_pelanggan'] = 'Baru';
+            $payload['pipeline_stage']     = 'prospek';
+            $newId                         = (int) $model->insert($payload, true);
+            $payload['id']                 = $newId;
 
             if ($kirimNotifDaftar) {
                 $notif = new NotifikasiModel();
                 $pesan = $nama . ' (@' . $username . ') baru saja mendaftar sebagai member.';
-                $notif->pushUntukRole('admin', 'Member Baru Mendaftar', $pesan, 'admin/pelanggan/' . $newId, 'success');
-                $notif->pushUntukRole('owner', 'Member Baru Mendaftar', $pesan, 'owner/pelanggan/' . $newId, 'info');
+                $notif->pushUntukStaff($pesan === '' ? 'Member Baru' : 'Member Baru Mendaftar', $pesan, 'admin/pelanggan/' . $newId, 'owner/pelanggan/' . $newId, 'success', 'cs/pelanggan/' . $newId);
             }
+
+            ActivityLogger::record(
+                'register_member',
+                'pelanggan',
+                'Registrasi member: ' . $nama . ' (@' . $username . ')',
+                $kirimNotifDaftar ? ['actor_type' => 'member', 'actor_id' => $newId, 'actor_name' => $nama, 'actor_role' => 'member'] : null,
+                ['subject_type' => 'member', 'subject_id' => $newId]
+            );
 
             return ['ok' => true, 'errors' => [], 'member' => $payload];
         }

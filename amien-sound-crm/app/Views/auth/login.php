@@ -37,7 +37,7 @@
                 <i class="bi bi-shield-lock-fill"></i>
             </a>
             <h1 class="text-2xl font-bold text-plum-900 dark:text-white">Portal Staff CRM</h1>
-            <p class="mt-1 text-xs font-semibold text-momo-600 dark:text-momo-300"><?= esc(toko_profil()['nama_toko'] ?? 'Toko Pancing Amien Sound') ?> &middot; Owner &amp; Admin</p>
+            <p class="mt-1 text-xs font-semibold text-momo-600 dark:text-momo-300"><?= esc(toko_profil()['nama_toko'] ?? 'Toko Pancing Amien Sound') ?> &middot; Owner, Admin &amp; CS</p>
         </div>
 
         <?php if (session()->getFlashdata('gagal')): ?>
@@ -57,7 +57,7 @@
         <form action="<?= site_url('proses-login') ?>" method="post" class="space-y-4">
             <?= csrf_field() ?>
             <label class="block text-xs font-bold">Username atau Email
-                <input type="text" name="username" value="<?= esc(old('username'), 'attr') ?>" required autofocus placeholder="owner atau admin"
+                <input type="text" name="username" value="<?= esc(old('username'), 'attr') ?>" required autofocus placeholder="owner, admin, atau cs"
                        class="mt-1 w-full rounded-2xl border border-momo-200 bg-white px-3.5 py-2.5 text-sm focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800">
             </label>
             <label class="block text-xs font-bold">Password

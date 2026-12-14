@@ -8,7 +8,17 @@
             <h1 class="mt-1 text-3xl font-bold text-plum-900 dark:text-white">Voucher &amp; Promo Tersedia</h1>
             <p class="mt-1 text-sm text-plum-500 dark:text-plum-300">Gunakan kode voucher saat checkout untuk potongan harga spesial.</p>
         </div>
-        <?php if ($rfm): ?>
+        <?php if (! empty($member)): ?>
+            <?php $katPel = (string) ($member['kategori_pelanggan'] ?? 'Baru'); ?>
+            <div class="rounded-2xl border border-momo-200 bg-white px-4 py-2.5 text-sm shadow-sm dark:border-plum-700 dark:bg-plum-900">
+                <span class="text-xs text-plum-500">Status Anda:</span>
+                <strong class="ms-1 text-momo-600 dark:text-momo-300"><?= esc($katPel) ?></strong>
+                <?php if ($rfm): ?>
+                    <span class="mx-1.5 text-plum-300">|</span>
+                    <span class="text-xs font-bold"><?= esc($rfm['segment_label']) ?> &middot; Tier <?= esc($rfm['tier']['label']) ?></span>
+                <?php endif ?>
+            </div>
+        <?php elseif ($rfm): ?>
             <div class="rounded-2xl border border-momo-200 bg-white px-4 py-2.5 text-sm shadow-sm dark:border-plum-700 dark:bg-plum-900">
                 <span class="text-xs text-plum-500">Segmen RFM Anda:</span>
                 <strong class="ms-1 text-momo-600 dark:text-momo-300"><?= esc($rfm['segment_label']) ?></strong>

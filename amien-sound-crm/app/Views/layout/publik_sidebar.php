@@ -92,11 +92,20 @@
                 <i class="bi bi-person-badge text-base"></i>
                 <span>Profil &amp; Loyalitas</span>
             </a>
+            <a href="<?= site_url('komplain') ?>" class="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold transition <?= $linkClass($isActive('komplain')) ?>">
+                <i class="bi bi-headset text-base"></i>
+                <span>Komplain &amp; Bantuan</span>
+            </a>
         <?php endif ?>
 
         <a href="<?= site_url('ulasan') ?>" class="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold transition <?= $linkClass($isActive('ulasan')) ?>">
             <i class="bi bi-star text-base"></i>
             <span>Ulasan Pelanggan</span>
+        </a>
+
+        <a href="<?= site_url('kontak') ?>" class="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold transition <?= $linkClass($isActive('kontak')) ?>">
+            <i class="bi bi-chat-square-text text-base"></i>
+            <span>Hubungi Kami</span>
         </a>
 
         <a href="<?= site_url('dokumentasi') ?>" class="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold transition <?= $linkClass($isActive('dokumentasi')) ?>">

@@ -82,6 +82,28 @@ class RfmAnalyticsModel
         return 1;
     }
 
+    public static function deriveCategory(int $freq, int $monetary): string
+    {
+        if ($monetary >= 1200000 || $freq >= 6) {
+            return 'VIP';
+        }
+        if ($freq >= 2 || $monetary >= 350000) {
+            return 'Loyal';
+        }
+        return 'Baru';
+    }
+
+    public static function derivePipelineStage(int $freq, int $monetary): string
+    {
+        if ($freq >= 2 || $monetary >= 350000) {
+            return 'loyal';
+        }
+        if ($freq >= 1) {
+            return 'deal';
+        }
+        return 'prospek';
+    }
+
     public static function scoreFrequency(int $count, array $config = []): int
     {
         $f = $config['frequency'] ?? ProfilTokoModel::defaultRfmConfig()['frequency'];
@@ -228,11 +250,15 @@ class RfmAnalyticsModel
                 'id'             => $mid,
                 'nama'           => $m['nama'],
                 'username'       => $m['username'] ?? '',
-                'email'          => $m['email'],
-                'no_hp'          => $m['no_hp'],
-                'alamat'         => $m['alamat'] ?? '',
-                'poin'           => (int) ($m['poin'] ?? 0),
-                'created_at'     => $m['created_at'] ?? null,
+                'email'              => $m['email'],
+                'no_hp'              => $m['no_hp'],
+                'alamat'             => $m['alamat'] ?? '',
+                'tanggal_lahir'      => $m['tanggal_lahir'] ?? null,
+                'poin'               => (int) ($m['poin'] ?? 0),
+                'kategori_pelanggan' => ($m['kategori_pelanggan'] ?? '') !== '' ? $m['kategori_pelanggan'] : self::deriveCategory($freq, $monetary),
+                'pipeline_stage'     => ($m['pipeline_stage'] ?? '') !== '' ? $m['pipeline_stage'] : self::derivePipelineStage($freq, $monetary),
+                'pipeline_notes'     => $m['pipeline_notes'] ?? '',
+                'created_at'         => $m['created_at'] ?? null,
                 'recency_days'   => $days,
                 'last_order_at'  => $lastAt,
                 'frequency'      => $freq,
@@ -259,7 +285,7 @@ class RfmAnalyticsModel
     /**
      * Data lengkap Dashboard Analitik Owner:
      * 10 KPI CRM, 3 Grafik Chart.js (Tren vs Target, Distribusi RFM, Kategori Alat Pancing),
-     * Leaderboard Gamifikasi PBL, dan ringkasan transaksi.
+     * Leaderboard Pemancing Setia, dan ringkasan transaksi.
      */
     public function getOwnerDashboardData(?string $periode = null): array
     {
@@ -367,7 +393,7 @@ class RfmAnalyticsModel
             $catValues[] = (int) $cr['omzet'];
         }
 
-        // Leaderboard Gamifikasi PBL (Top 5 Pemancing Setia berdasarkan Poin & Total Belanja)
+        // Leaderboard Pemancing Setia (Top 5 berdasarkan Poin & Total Belanja)
         $leaderboard = $members;
         usort($leaderboard, static fn ($a, $b) => [$b['poin'], $b['monetary']] <=> [$a['poin'], $a['monetary']]);
         $leaderboard = array_slice($leaderboard, 0, 5);
@@ -449,6 +475,73 @@ class RfmAnalyticsModel
             'total_ongkir'   => $totalOngk,
             'online_revenue' => $onlineRev,
             'kasir_revenue'  => $kasirRev,
+        ];
+    }
+
+    /**
+     * 4 Indikator Utama Analisis Pelanggan & Penjualan E-CRM:
+     * 1. Jumlah pelanggan baru bulan ini
+     * 2. Pelanggan paling aktif
+     * 3. Produk paling laku
+     * 4. Pelanggan lama tidak belanja (>= 30 hari)
+     */
+    public function getExecutiveIndicators(): array
+    {
+        $monthStart = date('Y-m-01 00:00:00');
+        $cutoff30   = date('Y-m-d H:i:s', strtotime('-30 days'));
+
+        $newMembersMonth = (int) $this->db->table('members')
+            ->where('created_at >=', $monthStart)
+            ->countAllResults();
+
+        $activeCustomers = $this->db->table('members m')
+            ->select('m.id, m.nama, m.email, m.no_hp, m.kategori_pelanggan, COUNT(p.id) AS jumlah_trx, COALESCE(SUM(p.total), 0) AS total_belanja, MAX(p.created_at) AS last_order_at')
+            ->join('pesanan p', "p.member_id = m.id AND p.status = 'Selesai'", 'inner')
+            ->groupBy('m.id')
+            ->orderBy('jumlah_trx', 'DESC')
+            ->orderBy('total_belanja', 'DESC')
+            ->limit(5)
+            ->get()
+            ->getResultArray();
+
+        $topProducts = $this->db->table('pesanan_item pi')
+            ->select('pi.produk_id, pi.nmproduk AS nama_produk, pr.kategori, SUM(pi.qty) AS total_qty, COALESCE(SUM(pi.qty * pi.harga), 0) AS total_omzet')
+            ->join('pesanan p', "p.id = pi.pesanan_id AND p.status = 'Selesai'", 'inner')
+            ->join('produk pr', 'pr.id = pi.produk_id', 'left')
+            ->groupBy('pi.produk_id, pi.nmproduk, pr.kategori')
+            ->orderBy('total_qty', 'DESC')
+            ->orderBy('total_omzet', 'DESC')
+            ->limit(5)
+            ->get()
+            ->getResultArray();
+
+        $allMemberOrders = $this->db->table('members m')
+            ->select('m.id, m.nama, m.email, m.no_hp, m.kategori_pelanggan, m.created_at, MAX(p.created_at) AS last_order_at, COUNT(p.id) AS total_orders')
+            ->join('pesanan p', "p.member_id = m.id AND p.status != 'Dibatalkan'", 'left')
+            ->groupBy('m.id')
+            ->get()
+            ->getResultArray();
+
+        $dormantCustomers = [];
+        $nowTs            = time();
+        foreach ($allMemberOrders as $m) {
+            $ref = $m['last_order_at'] ?: $m['created_at'];
+            if (! $ref || $ref > $cutoff30) {
+                continue;
+            }
+            $m['hari_pasif']    = (int) floor(($nowTs - strtotime((string) $ref)) / 86400);
+            $dormantCustomers[] = $m;
+        }
+        usort($dormantCustomers, static fn ($a, $b) => $b['hari_pasif'] <=> $a['hari_pasif']);
+        $dormantCount = count($dormantCustomers);
+        $dormantTop   = array_slice($dormantCustomers, 0, 5);
+
+        return [
+            'new_members_month'  => $newMembersMonth,
+            'top_active'         => $activeCustomers,
+            'top_products'       => $topProducts,
+            'dormant_count'      => $dormantCount,
+            'dormant_customers'  => $dormantTop,
         ];
     }
 }

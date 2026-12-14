@@ -19,8 +19,7 @@ class RoleFilter implements FilterInterface
             if ($request->isAJAX() || str_contains((string) $request->getHeaderLine('Accept'), 'application/json')) {
                 return service('response')->setStatusCode(403)->setJSON(['ok' => false, 'message' => 'Akses ditolak untuk peran Anda.']);
             }
-            $home = $role === 'owner' ? 'owner/dashboard' : 'admin/dashboard';
-            return redirect()->to(site_url($home))->with('error', 'Anda tidak memiliki hak akses ke halaman tersebut.');
+            return redirect()->to(staff_home_url($role))->with('error', 'Anda tidak memiliki hak akses ke halaman tersebut.');
         }
     }
 

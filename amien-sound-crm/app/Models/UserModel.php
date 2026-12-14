@@ -10,7 +10,14 @@ class UserModel extends Model
     protected $primaryKey    = 'id';
     protected $returnType    = 'array';
     protected $useTimestamps = true;
-    protected $allowedFields = ['nama', 'username', 'email', 'no_hp', 'role', 'password', 'aktif'];
+    protected $allowedFields = ['nama', 'username', 'email', 'no_hp', 'role', 'password', 'aktif', 'last_login_at'];
+
+    public function getStaffAccounts(): array
+    {
+        return $this->orderBy("FIELD(role, 'owner', 'admin', 'cs')", '', false)
+            ->orderBy('id', 'ASC')
+            ->findAll();
+    }
 
     public function findByLogin(string $identity): ?array
     {

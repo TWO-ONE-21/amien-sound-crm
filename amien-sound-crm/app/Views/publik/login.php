@@ -37,7 +37,7 @@
             Belum punya akun member? <a class="font-bold text-momo-600 hover:underline dark:text-momo-300" href="<?= site_url('member/daftar') ?>">Daftar di sini</a>
         </p>
         <p class="mt-2 text-center text-[11px] text-plum-400">
-            Owner / Admin? <a class="font-semibold hover:text-momo-600" href="<?= site_url('login') ?>">Masuk Portal Staff</a>
+            Owner / Admin / CS? <a class="font-semibold hover:text-momo-600" href="<?= site_url('login') ?>">Masuk Portal Staff</a>
         </p>
     </div>
 </section>

@@ -2,8 +2,13 @@
 
 namespace App\Controllers;
 
+use App\Controllers\Traits\EcrmStaffTrait;
+use App\Libraries\ActivityLogger;
+use App\Libraries\AutomationService;
 use App\Libraries\KuponCrudService;
 use App\Libraries\ProdukCrudService;
+use App\Models\ActivityLogModel;
+use App\Models\EmailLogModel;
 use App\Models\KeranjangAktifModel;
 use App\Models\KuponModel;
 use App\Models\MemberModel;
@@ -13,11 +18,21 @@ use App\Models\ProfilTokoModel;
 use App\Models\RfmAnalyticsModel;
 use App\Models\TargetPenjualanModel;
 use App\Models\UlasanPesananModel;
+use App\Models\UserModel;
 
 class OwnerController extends BaseController
 {
+    use EcrmStaffTrait;
+
+    protected function staffPrefix(): string
+    {
+        return 'owner';
+    }
+
     public function dashboard(): string
     {
+        (new AutomationService())->runDailyAutomation(false);
+
         $periode     = (string) ($this->request->getGet('periode') ?? 'all');
         $analytics   = new RfmAnalyticsModel();
         $dashboard   = $analytics->getOwnerDashboardData($periode === 'all' ? null : $periode);
@@ -30,6 +45,7 @@ class OwnerController extends BaseController
             'periode'        => $periode,
             'profil'         => toko_profil(),
             'dashboard'      => $dashboard,
+            'execIndicators' => $analytics->getExecutiveIndicators(),
             'activeCarts'    => (new KeranjangAktifModel())->countAktif(),
             'lowStocks'      => $produkModel->getStokMenipis(6),
             'lowStockCount'  => $produkModel->countStokMenipis(),
@@ -44,41 +60,13 @@ class OwnerController extends BaseController
         $analytics = new RfmAnalyticsModel();
 
         return view('owner/rfm', [
-            'title'     => 'Metode CRM, RFM & Gamifikasi PBL',
-            'pageTitle' => 'Metode CRM, Segmentasi RFM & PBL',
+            'title'     => 'Metode CRM, RFM & Loyalitas',
+            'pageTitle' => 'Metode CRM, Segmentasi RFM & Poin',
             'segmen'    => $segmen,
             'segments'  => RfmAnalyticsModel::SEGMENTS,
             'customers' => $analytics->getDaftarMemberRfm($segmen === 'all' ? null : $segmen),
             'allCount'  => count($analytics->getDaftarMemberRfm()),
             'rfmConfig' => (new ProfilTokoModel())->getRfmConfig(),
-        ]);
-    }
-
-    public function pelanggan(): string
-    {
-        return view('shared/pelanggan_index', [
-            'title'     => 'Data Pelanggan - Owner',
-            'pageTitle' => 'Data Pelanggan & Loyalitas Member',
-            'baseRoute' => 'owner',
-            'canEdit'   => false,
-            'customers' => (new RfmAnalyticsModel())->getDaftarMemberRfm(),
-        ]);
-    }
-
-    public function detailPelanggan(int $id)
-    {
-        $member = (new MemberModel())->find($id);
-        if (! $member) {
-            return redirect()->to(site_url('owner/pelanggan'))->with('error', 'Data member tidak ditemukan.');
-        }
-
-        return view('shared/pelanggan_detail', [
-            'title'     => 'Detail Pelanggan - ' . $member['nama'],
-            'pageTitle' => 'Detail Member, RFM & Bukti Pembayaran',
-            'baseRoute' => 'owner',
-            'member'    => $member,
-            'rfm'       => (new RfmAnalyticsModel())->getRfmUntukMember($id),
-            'orders'    => (new PesananModel())->getDaftarUntukMember($id),
         ]);
     }
 
@@ -329,9 +317,11 @@ class OwnerController extends BaseController
             'alamat'        => trim((string) $this->request->getPost('alamat')) ?: 'xyz',
             'maps_url'      => trim((string) $this->request->getPost('maps_url')) ?: 'xyz',
             'jam_buka'      => trim((string) $this->request->getPost('jam_buka')) ?: 'xyz',
-            'no_wa'         => trim((string) $this->request->getPost('no_wa')) ?: 'xyz',
-            'rekening_json' => json_encode($rekening, JSON_UNESCAPED_UNICODE),
-            'updated_at'    => date('Y-m-d H:i:s'),
+            'no_wa'             => trim((string) $this->request->getPost('no_wa')) ?: 'xyz',
+            'contact_email'     => trim((string) $this->request->getPost('contact_email')) ?: 'halo@amiensound.id',
+            'contact_instagram' => trim((string) $this->request->getPost('contact_instagram')) ?: '@amiensound.pancing',
+            'rekening_json'     => json_encode($rekening, JSON_UNESCAPED_UNICODE),
+            'updated_at'        => date('Y-m-d H:i:s'),
         ];
 
         // Upload opsional gambar QRIS & 3 foto dokumentasi UMKM
@@ -420,6 +410,8 @@ class OwnerController extends BaseController
         $tables = [
             'users', 'members', 'produk', 'kupon', 'pesanan', 'pesanan_item',
             'keranjang_aktif', 'ulasan_pesanan', 'notifikasi', 'target_penjualan', 'profil_toko',
+            'customer_interactions', 'complaints', 'complaint_replies', 'omnichannel_messages',
+            'email_logs', 'activity_logs',
         ];
 
         $sql  = "-- Backup Database Toko Pancing Amien Sound CRM\n";
@@ -451,5 +443,219 @@ class OwnerController extends BaseController
             ->setHeader('Content-Type', 'application/sql')
             ->setHeader('Content-Disposition', 'attachment; filename="backup_amien_sound_crm_' . date('Ymd_His') . '.sql"')
             ->setBody($sql);
+    }
+
+    // ==================== MANAJEMEN STAFF & KEAMANAN ====================
+
+    public function staff(): string
+    {
+        $staffList   = (new UserModel())->getStaffAccounts();
+        $activeCount = count(array_filter($staffList, static fn ($s) => ($s['aktif'] ?? 'N') === 'Y'));
+        $csCount     = count(array_filter($staffList, static fn ($s) => strtolower((string) ($s['role'] ?? '')) === 'cs'));
+
+        return view('owner/staff', [
+            'title'       => 'Kelola Akses Staff & Tim CS',
+            'pageTitle'   => 'Kelola Akses Staff & Tim CS',
+            'staffList'   => $staffList,
+            'activeCount' => $activeCount,
+            'csCount'     => $csCount,
+        ]);
+    }
+
+    public function simpanStaff()
+    {
+        $nama     = trim((string) $this->request->getPost('nama'));
+        $username = strtolower(trim((string) $this->request->getPost('username')));
+        $email    = strtolower(trim((string) $this->request->getPost('email')));
+        $role     = strtolower(trim((string) $this->request->getPost('role')));
+        $password = (string) $this->request->getPost('password');
+
+        if ($nama === '' || $username === '' || $email === '' || $password === '') {
+            return redirect()->back()->withInput()->with('error', 'Nama, username, email, dan password staff wajib diisi.');
+        }
+        if (! preg_match('/^[a-z0-9._-]{3,40}$/', $username) || ! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return redirect()->back()->withInput()->with('error', 'Username minimal 3 karakter dan format email harus valid.');
+        }
+        if (! in_array($role, ['owner', 'admin', 'cs'], true) || mb_strlen($password) < 6) {
+            return redirect()->back()->withInput()->with('error', 'Role tidak valid atau password kurang dari 6 karakter.');
+        }
+
+        $userModel = new UserModel();
+        if ($userModel->where('username', $username)->first() || $userModel->where('email', $email)->first()) {
+            return redirect()->back()->withInput()->with('error', 'Username atau email sudah dipakai akun staff lain.');
+        }
+
+        $newId = (int) $userModel->insert([
+            'nama'     => $nama,
+            'username' => $username,
+            'email'    => $email,
+            'password' => password_hash($password, PASSWORD_DEFAULT),
+            'role'     => $role,
+            'aktif'    => 'Y',
+        ], true);
+
+        ActivityLogger::record(
+            'create_staff',
+            'staff',
+            'Menambahkan staff baru: ' . $nama . ' (@' . $username . ', role ' . role_label($role) . ')',
+            null,
+            ['subject_type' => 'user', 'subject_id' => $newId, 'after' => ['username' => $username, 'role' => $role]]
+        );
+
+        return redirect()->to(site_url('owner/staff'))->with('pesan', 'Akun staff ' . $nama . ' berhasil ditambahkan.');
+    }
+
+    public function updateStaff(int $id)
+    {
+        $userModel = new UserModel();
+        $target    = $userModel->find($id);
+        if (! $target) {
+            return redirect()->to(site_url('owner/staff'))->with('error', 'Akun staff tidak ditemukan.');
+        }
+
+        $nama     = trim((string) $this->request->getPost('nama'));
+        $email    = strtolower(trim((string) $this->request->getPost('email')));
+        $role     = strtolower(trim((string) $this->request->getPost('role')));
+        $password = (string) $this->request->getPost('password');
+
+        if ($nama === '' || ! filter_var($email, FILTER_VALIDATE_EMAIL) || ! in_array($role, ['owner', 'admin', 'cs'], true)) {
+            return redirect()->to(site_url('owner/staff'))->with('error', 'Nama, email valid, dan role wajib diisi.');
+        }
+        if ($userModel->where('email', $email)->where('id !=', $id)->first()) {
+            return redirect()->to(site_url('owner/staff'))->with('error', 'Email tersebut sudah dipakai akun lain.');
+        }
+        if ($id === (int) session('id') && $role !== 'owner') {
+            return redirect()->to(site_url('owner/staff'))->with('error', 'Anda tidak dapat menurunkan role akun Anda sendiri.');
+        }
+
+        $update = ['nama' => $nama, 'email' => $email, 'role' => $role];
+        if ($password !== '') {
+            if (mb_strlen($password) < 6) {
+                return redirect()->to(site_url('owner/staff'))->with('error', 'Password baru minimal 6 karakter.');
+            }
+            $update['password'] = password_hash($password, PASSWORD_DEFAULT);
+        }
+
+        $userModel->update($id, $update);
+        ActivityLogger::record('update_staff', 'staff', 'Memperbarui staff @' . $target['username'] . ' (' . role_label($role) . ')', null, ['subject_type' => 'user', 'subject_id' => $id]);
+
+        return redirect()->to(site_url('owner/staff'))->with('pesan', 'Data staff ' . $nama . ' berhasil diperbarui.');
+    }
+
+    public function toggleStaff(int $id)
+    {
+        $userModel = new UserModel();
+        $target    = $userModel->find($id);
+        if (! $target) {
+            return redirect()->to(site_url('owner/staff'))->with('error', 'Akun staff tidak ditemukan.');
+        }
+        if ($id === (int) session('id')) {
+            return redirect()->to(site_url('owner/staff'))->with('error', 'Akun Owner aktif tidak bisa dinonaktifkan.');
+        }
+
+        $newStatus = ($target['aktif'] ?? 'Y') === 'Y' ? 'N' : 'Y';
+        $userModel->update($id, ['aktif' => $newStatus]);
+
+        ActivityLogger::record(
+            $newStatus === 'N' ? 'deactivate_staff' : 'activate_staff',
+            'staff',
+            ($newStatus === 'N' ? 'Menonaktifkan akses staff @' : 'Mengaktifkan kembali staff @') . $target['username'],
+            null,
+            ['subject_type' => 'user', 'subject_id' => $id, 'after' => ['aktif' => $newStatus]]
+        );
+
+        $msg = $newStatus === 'N'
+            ? 'Akun @' . $target['username'] . ' dinonaktifkan. Sesi aktif staff tersebut akan otomatis diputus.'
+            : 'Akun @' . $target['username'] . ' berhasil diaktifkan kembali.';
+
+        return redirect()->to(site_url('owner/staff'))->with('pesan', $msg);
+    }
+
+    public function logAktivitas(): string
+    {
+        $filters = [
+            'module'     => trim((string) $this->request->getGet('module')),
+            'actor_type' => trim((string) $this->request->getGet('actor_type')),
+            'q'          => trim((string) $this->request->getGet('q')),
+        ];
+
+        return view('shared/activity_logs', array_merge([
+            'title'     => 'Log Aktivitas & Audit Keamanan',
+            'pageTitle' => 'Log Aktivitas & Audit Keamanan',
+            'baseRoute' => 'owner',
+        ], (new ActivityLogModel())->buildFilterViewData($filters, 150)));
+    }
+
+    public function otomatisasi(): string
+    {
+        $profilModel = new ProfilTokoModel();
+        $cfg         = $profilModel->getAutomationConfig();
+        $logs        = (new EmailLogModel())->getRecent(60);
+
+        return view('shared/otomatisasi', [
+            'title'      => 'Otomatisasi & Email Campaign',
+            'pageTitle'  => 'Otomatisasi Layanan & Outbox Email',
+            'baseRoute'  => 'owner',
+            'cfg'        => $cfg,
+            'logs'       => $logs,
+            'members'    => (new MemberModel())->orderBy('nama', 'ASC')->findAll(),
+            'indicators' => (new RfmAnalyticsModel())->getExecutiveIndicators(),
+        ]);
+    }
+
+    public function simpanOtomatisasi()
+    {
+        $profilModel = new ProfilTokoModel();
+        $current     = $profilModel->first();
+        $oldCfg      = $profilModel->getAutomationConfig();
+
+        $newCfg = [
+            'enabled'                  => (bool) $this->request->getPost('enabled'),
+            'inactive_days'            => max(7, min(365, (int) ($this->request->getPost('inactive_days') ?? 30))),
+            'birthday_enabled'         => (bool) $this->request->getPost('birthday_enabled'),
+            'birthday_voucher_code'    => strtoupper(trim((string) ($this->request->getPost('birthday_voucher_code') ?: 'STRIKE10'))),
+            'winback_enabled'          => (bool) $this->request->getPost('winback_enabled'),
+            'winback_voucher_code'     => strtoupper(trim((string) ($this->request->getPost('winback_voucher_code') ?: 'WINBACK15K'))),
+            'payment_reminder_enabled' => (bool) $this->request->getPost('payment_reminder_enabled'),
+            'smtp_enabled'             => (bool) $this->request->getPost('smtp_enabled'),
+            'smtp_host'                => trim((string) ($this->request->getPost('smtp_host') ?: 'smtp.gmail.com')),
+            'smtp_port'                => (int) ($this->request->getPost('smtp_port') ?: 587),
+            'smtp_crypto'              => trim((string) ($this->request->getPost('smtp_crypto') ?: 'tls')),
+            'smtp_user'                => trim((string) $this->request->getPost('smtp_user')),
+            'smtp_pass'                => trim((string) $this->request->getPost('smtp_pass')) !== '' ? (string) $this->request->getPost('smtp_pass') : (string) ($oldCfg['smtp_pass'] ?? ''),
+            'from_name'                => trim((string) ($this->request->getPost('from_name') ?: 'Toko Pancing Amien Sound')),
+            'from_email'               => trim((string) ($this->request->getPost('from_email') ?: 'halo@amiensound.id')),
+            'last_daily_run'           => (string) ($oldCfg['last_daily_run'] ?? ''),
+        ];
+
+        if ($current) {
+            $profilModel->update((int) $current['id'], [
+                'automation_config_json' => json_encode($newCfg, JSON_UNESCAPED_UNICODE),
+                'updated_at'             => date('Y-m-d H:i:s'),
+            ]);
+        }
+
+        ActivityLogger::record('update', 'otomatisasi', 'Memperbarui konfigurasi otomatisasi & SMTP email', 'profil_toko', (int) ($current['id'] ?? 1));
+        return redirect()->to(site_url('owner/otomatisasi'))->with('pesan', 'Konfigurasi otomatisasi dan SMTP berhasil disimpan.');
+    }
+
+    public function jalankanOtomatisasi()
+    {
+        $res = (new AutomationService())->runDailyAutomation(true, (int) session('id'));
+        $msg = 'Otomatisasi selesai dijalankan. Ucapan Ultah: ' . ($res['birthday_sent'] ?? 0)
+            . ', Promo Reaktivasi 30 Hari: ' . ($res['winback_sent'] ?? 0)
+            . ', Pengingat Bayar: ' . ($res['payment_reminder'] ?? 0) . '.';
+
+        return redirect()->to(site_url('owner/otomatisasi'))->with('pesan', $msg);
+    }
+
+    public function kirimOtomatisasiManual()
+    {
+        $memberId = (int) $this->request->getPost('member_id');
+        $subject  = (string) $this->request->getPost('subject');
+        $message  = (string) $this->request->getPost('message');
+
+        $res = (new AutomationService())->sendManual($memberId, $subject, $message, (int) session('id'));
+        return redirect()->to(site_url('owner/otomatisasi'))->with($res['ok'] ? 'pesan' : 'error', $res['message']);
     }
 }

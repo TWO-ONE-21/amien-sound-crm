@@ -186,7 +186,7 @@ if (! function_exists('metode_bayar_label')) {
 
 if (! function_exists('tier_member_info')) {
     /**
-     * Sistem Gamifikasi PBL (Badge Tier berdasarkan total belanja selesai).
+     * Sistem Peringkat & Tier Member berdasarkan total belanja selesai.
      *
      * @return array{label: string, tone: string, min: int, next_label: ?string, next_min: ?int}
      */
@@ -228,7 +228,47 @@ if (! function_exists('wa_link')) {
 if (! function_exists('staff_home_url')) {
     function staff_home_url(?string $role): string
     {
-        return $role === 'owner' ? site_url('owner/dashboard') : site_url('admin/dashboard');
+        return match (strtolower((string) $role)) {
+            'owner' => site_url('owner/dashboard'),
+            'cs'    => site_url('cs/dashboard'),
+            default => site_url('admin/dashboard'),
+        };
+    }
+}
+
+if (! function_exists('role_label')) {
+    function role_label(?string $role): string
+    {
+        return match (strtolower((string) $role)) {
+            'owner'  => 'OWNER',
+            'admin'  => 'ADMIN',
+            'cs'     => 'CS / SALES',
+            'member' => 'MEMBER',
+            default  => 'TAMU',
+        };
+    }
+}
+
+if (! function_exists('kategori_pelanggan_badge')) {
+    function kategori_pelanggan_badge(?string $kategori): array
+    {
+        return match ($kategori) {
+            'VIP'   => ['label' => 'VIP', 'tone' => 'warning', 'bg' => 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'],
+            'Loyal' => ['label' => 'Loyal', 'tone' => 'primary', 'bg' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'],
+            default => ['label' => 'Baru', 'tone' => 'info', 'bg' => 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300'],
+        };
+    }
+}
+
+if (! function_exists('pipeline_stage_meta')) {
+    function pipeline_stage_meta(?string $stage): array
+    {
+        return match ($stage) {
+            'negosiasi' => ['key' => 'negosiasi', 'label' => 'Negosiasi', 'tone' => 'warning', 'bg' => 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300', 'desc' => 'Menanyakan stok joran, reel, atau paket umpan'],
+            'deal'      => ['key' => 'deal', 'label' => 'Deal', 'tone' => 'info', 'bg' => 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300', 'desc' => 'Sudah menyetujui & membuat pesanan'],
+            'loyal'     => ['key' => 'loyal', 'label' => 'Loyal', 'tone' => 'success', 'bg' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300', 'desc' => 'Pemancing langganan Toko Pancing Amien Sound'],
+            default     => ['key' => 'prospek', 'label' => 'Prospek', 'tone' => 'secondary', 'bg' => 'bg-plum-100 text-plum-700 dark:bg-plum-800 dark:text-plum-200', 'desc' => 'Pelanggan baru mendaftar atau bertanya'],
+        };
     }
 }
 
