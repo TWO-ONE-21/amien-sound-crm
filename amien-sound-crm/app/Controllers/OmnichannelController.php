@@ -17,9 +17,6 @@ class OmnichannelController extends BaseController
         return $key;
     }
 
-    /**
-     * Resolve active logged-in member ID consistently even for pre-existing sessions.
-     */
     private function resolveMemberId(): ?int
     {
         $memberId = (int) (session()->get('member_id') ?? 0);
