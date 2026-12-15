@@ -123,6 +123,30 @@
             </button>
         </form>
 
+        <div class="mt-6 border-t border-momo-100 pt-5 dark:border-plum-800">
+            <h4 class="mb-3 text-sm font-bold text-plum-900 dark:text-white"><i class="bi bi-envelope-plus-fill me-1.5 text-momo-600"></i>Kirim Email Kustom (Alamat Email Bebas)</h4>
+            <form action="<?= site_url('owner/otomatisasi/kirim-kustom') ?>" method="post" class="space-y-3 text-xs">
+                <?= csrf_field() ?>
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <label class="block font-bold">Email Tujuan *
+                        <input type="email" name="custom_email" required class="<?= $input ?>" placeholder="contoh@gmail.com">
+                    </label>
+                    <label class="block font-bold">Nama Penerima (Opsional)
+                        <input type="text" name="custom_name" class="<?= $input ?>" placeholder="Nama penerima / tamu">
+                    </label>
+                </div>
+                <label class="block font-bold">Subjek Email *
+                    <input type="text" name="subject" required class="<?= $input ?>" placeholder="Misal: Uji SMTP Gmail atau Penawaran Khusus">
+                </label>
+                <label class="block font-bold">Isi Pesan *
+                    <textarea name="message" rows="4" required class="<?= $input ?>" placeholder="Tulis isi email kustom untuk alamat email bebas..."></textarea>
+                </label>
+                <button type="submit" class="rounded-full bg-momo-600 px-6 py-2.5 text-xs font-bold text-white hover:bg-momo-700">
+                    <i class="bi bi-send-fill me-1"></i>Kirim Email Kustom
+                </button>
+            </form>
+        </div>
+
         <div class="mt-6 rounded-2xl border border-momo-100 bg-momo-50/50 p-4 dark:border-plum-800 dark:bg-plum-800/40">
             <h4 class="mb-2 text-xs font-extrabold uppercase text-momo-700 dark:text-momo-300">Ringkasan Target Pelanggan Pasif (&ge; 30 Hari)</h4>
             <?php $dormants = $indicators['dormant_customers'] ?? []; ?>

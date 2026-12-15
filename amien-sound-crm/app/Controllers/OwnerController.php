@@ -654,4 +654,15 @@ class OwnerController extends BaseController
         $res = (new AutomationService())->sendManual($memberId, $subject, $message, (int) session('id'));
         return redirect()->to(site_url('owner/otomatisasi'))->with($res['ok'] ? 'pesan' : 'error', $res['message']);
     }
+
+    public function kirimOtomatisasiKustom()
+    {
+        $toEmail = (string) $this->request->getPost('custom_email');
+        $toName  = (string) $this->request->getPost('custom_name');
+        $subject = (string) $this->request->getPost('subject');
+        $message = (string) $this->request->getPost('message');
+
+        $res = (new AutomationService())->sendCustomEmail($toEmail, $toName, $subject, $message, (int) session('id'));
+        return redirect()->to(site_url('owner/otomatisasi'))->with($res['ok'] ? 'pesan' : 'error', $res['message']);
+    }
 }

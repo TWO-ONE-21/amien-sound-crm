@@ -97,6 +97,7 @@ $routes->group('owner', ['filter' => ['auth', 'role:owner']], static function ($
     $routes->post('otomatisasi/simpan', 'OwnerController::simpanOtomatisasi');
     $routes->post('otomatisasi/jalankan', 'OwnerController::jalankanOtomatisasi');
     $routes->post('otomatisasi/kirim-manual', 'OwnerController::kirimOtomatisasiManual');
+    $routes->post('otomatisasi/kirim-kustom', 'OwnerController::kirimOtomatisasiKustom');
 
     $routes->get('keranjang', 'OwnerController::keranjang');
     $routes->get('keranjang/data', 'OwnerController::keranjangData');

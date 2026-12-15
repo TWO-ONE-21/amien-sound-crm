@@ -250,13 +250,58 @@ class AutomationService
             'info'
         );
 
-        if (empty($member['email']) || ! filter_var($member['email'], FILTER_VALIDATE_EMAIL)) {
-            return ['ok' => false, 'message' => 'Email member tidak valid atau belum diisi.'];
+        return $this->dispatchAndBuildResult(
+            (string) ($member['email'] ?? ''),
+            (string) $member['nama'],
+            $subject,
+            $message,
+            $type,
+            $memberId,
+            $triggeredBy,
+            'Mengirim email manual ke ' . $member['nama'] . ' (' . $subject . ')'
+        );
+    }
+
+    public function sendCustomEmail(string $toEmail, string $toName, string $subject, string $message, int $triggeredBy): array
+    {
+        $toEmail = trim($toEmail);
+        $toName  = trim($toName) !== '' ? trim($toName) : 'Pelanggan';
+        $subject = trim($subject);
+        $message = trim($message);
+
+        if ($subject === '' || $message === '') {
+            return ['ok' => false, 'message' => 'Subjek dan isi pesan wajib diisi.'];
+        }
+
+        return $this->dispatchAndBuildResult(
+            $toEmail,
+            $toName,
+            $subject,
+            $message,
+            'custom_email',
+            null,
+            $triggeredBy,
+            'Mengirim email kustom ke ' . $toEmail . ' (' . $subject . ')'
+        );
+    }
+
+    private function dispatchAndBuildResult(
+        string $toEmail,
+        string $toName,
+        string $subject,
+        string $message,
+        string $type,
+        ?int $memberId,
+        int $triggeredBy,
+        string $auditLabel
+    ): array {
+        if ($toEmail === '' || ! filter_var($toEmail, FILTER_VALIDATE_EMAIL)) {
+            return ['ok' => false, 'message' => 'Alamat email tujuan tidak valid atau belum diisi.'];
         }
 
         $res = (new EmailDispatcher())->dispatch(
-            (string) $member['email'],
-            (string) $member['nama'],
+            $toEmail,
+            $toName,
             $subject,
             $subject,
             '<p>' . nl2br(esc($message)) . '</p>',
@@ -268,13 +313,20 @@ class AutomationService
         );
 
         if ($res['ok']) {
-            ActivityLogger::record('send_email', 'otomatisasi', 'Mengirim email manual ke ' . $member['nama'] . ' (' . $subject . ')', 'email_logs', $memberId);
+            ActivityLogger::record('send_email', 'otomatisasi', $auditLabel, 'email_logs', $memberId);
+        }
+
+        if (($res['delivery_mode'] ?? '') === 'smtp' && ($res['status'] ?? '') !== 'sent') {
+            return [
+                'ok'      => false,
+                'message' => 'SMTP gagal mengirim ke ' . $toEmail . ' (tersimpan di Outbox): ' . ($res['error'] ?? 'Periksa konfigurasi SMTP.'),
+            ];
         }
 
         return [
             'ok'      => $res['ok'],
             'message' => $res['ok']
-                ? 'Email dikirim ke ' . $member['email'] . ' (mode: ' . $res['delivery_mode'] . ').'
+                ? 'Email dikirim ke ' . $toEmail . ' (mode: ' . $res['delivery_mode'] . ', status: ' . $res['status'] . ').'
                 : ('Gagal mengirim email: ' . ($res['error'] ?? 'Kesalahan tidak diketahui')),
         ];
     }
