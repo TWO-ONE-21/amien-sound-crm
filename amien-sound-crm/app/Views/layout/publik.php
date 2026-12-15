@@ -188,10 +188,10 @@
                         this.pesan = '';
                         await this.loadChat();
                     } else {
-                        Alpine.store('toast').show(d.message || 'Gagal mengirim pesan', 'error');
+                        Alpine.store('toast').push(d.message || 'Gagal mengirim pesan', 'error');
                     }
                 } catch (e) {
-                    Alpine.store('toast').show('Koneksi gagal saat mengirim chat', 'error');
+                    Alpine.store('toast').push('Koneksi gagal saat mengirim chat', 'error');
                 } finally {
                     this.loading = false;
                 }
@@ -230,7 +230,7 @@
                 </template>
             </div>
             <form @submit.prevent="sendChat()" class="space-y-2 border-t border-momo-100 p-3 text-xs dark:border-plum-800">
-                <?php if (! session()->get('member_logged_in')): ?>
+                <?php if (! session()->get('member_id')): ?>
                     <div class="grid grid-cols-2 gap-1.5">
                         <input type="text" x-model="nama" placeholder="Nama Anda" required class="rounded-xl border border-momo-200 px-2.5 py-1.5 text-[11px] focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800">
                         <input type="email" x-model="email" placeholder="Email (opsional)" class="rounded-xl border border-momo-200 px-2.5 py-1.5 text-[11px] focus:border-momo-500 focus:outline-none dark:border-plum-700 dark:bg-plum-800">

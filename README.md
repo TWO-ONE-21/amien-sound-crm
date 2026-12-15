@@ -36,15 +36,24 @@ Aplikasi **Customer Relationship Management (CRM) & E-Commerce** untuk UMKM **To
 - **Notifikasi Real-Time & Live Polling** (lonceng notifikasi + auto-refresh status pesanan & daftar transaksi).
 - **Halaman Dokumentasi UMKM** (`/dokumentasi`) yang menampilkan profil toko, lokasi, jam operasional, dan galeri dokumentasi yang dapat diedit langsung oleh Owner.
 
+### D. Modul E-CRM Terpadu & Omnichannel
+- **Pemisahan 3 Peran Staff (`Owner`, `Admin / Kasir`, `CS & Sales`)** lengkap dengan menu **Kelola Staff & CS** (`/owner/staff`) serta **Log Aktivitas Audit** (`/owner/log-aktivitas`, `/admin/log-aktivitas`, `/cs/log-aktivitas`).
+- **Riwayat Interaksi & Sales Pipeline** (`Leads`, `Prospek`, `Pelanggan Aktif`, `Repeat Buyer`, `VIP`) untuk melacak follow-up pelanggan secara terstruktur.
+- **Tiket Komplain & Pusat Bantuan** (`/komplain` pada portal member) dengan nomor tiket otomatis, upload lampiran, eskalasi prioritas, serta **Merge Tiket Duplikat** di panel Owner/Admin/CS.
+- **Omnichannel Inbox & Widget Live Chat**: halaman `/kontak`, widget **Live Chat** melayang yang terhubung langsung ke sesi Member maupun Guest, dan **Omnichannel Inbox** (`/owner/inbox`, `/admin/inbox`, `/cs/inbox`) lengkap dengan konversi pesan menjadi tiket komplain.
+- **Otomatisasi CRM & Email Outbox** (`/owner/otomatisasi`) untuk pengingat keranjang tertinggal (*abandoned cart*), follow-up pasca pembelian, dan kampanye promo/ulang tahun tercatat di log email.
+
 ---
 
 ## 2. Akun Demo Siap Pakai
 
-### Login Staff (Owner & Admin) — `/login`
+### Login Staff (Owner, Admin & CS) — `/login`
 | Role | Username | Email | Password |
 | :--- | :--- | :--- | :--- |
 | **Owner** | `owner` | `owner@amiensound.local` | `owner123` |
 | **Admin / Kasir** | `admin` | `admin@amiensound.local` | `admin123` |
+| **CS & Sales** | `cs` | `cs@amiensound.local` | `cs123` |
+| **CS Follow-Up** | `cs_rina` | `rina.cs@amiensound.local` | `cs123` |
 
 ### Login Member — `/member/login`
 Semua akun member demo menggunakan password **`member123`** (bisa login dengan `username` atau `email`):
@@ -152,6 +161,7 @@ commands:
   - git reset --hard origin/main
   - . amien-sound-crm/deploy-domcloud.sh
 ```
+*(Catatan upgrade: `migrate --all` akan menambahkan tabel dan kolom E-CRM baru secara aman. Jika database sudah terisi data sebelumnya, `app:seed-awal` sengaja melewati seeding agar data live tidak tertimpa — akun CS tambahan dapat dibuat langsung dari menu **Owner -> Kelola Staff & CS** (`/owner/staff`).)*
 
 ### B. Hosting Manual / cPanel / Alwaysdata
 1. Upload seluruh isi folder `amien-sound-crm/` ke server hosting (atau clone lalu jalankan `composer install --no-dev` dan salin `.env.example` ke `.env`).
@@ -182,3 +192,6 @@ commands:
    - Tunjukkan **Kasir POS (`+`/`-`)** & **Cetak Struk** (`AMS-...`).
 3. **CRM Analitikal (RFM + Gamifikasi PBL) & Panel Owner**:
    - Login sebagai **Owner** -> tunjukkan **10 KPI**, **3 Grafik Chart.js** (Omzet, Distribusi RFM, Penjualan per Kategori Pancing), **Low-Stock Alert**, **Leaderboard Pemancing**, halaman **Analitik RFM** (termasuk kenaikan segmen otomatis pasca transaksi), **Laporan Penjualan + Cetak**, **Edit Profil Toko**, dan **Backup Database `.sql`**.
+4. **E-CRM Omnichannel, Tiket Komplain, Pipeline & Otomatisasi**:
+   - Kirim pesan melalui widget **Live Chat** atau `/kontak` sebagai Member maupun Guest, lalu buka **Omnichannel Inbox** (`/cs/inbox` atau `/owner/inbox`) untuk membalas atau mengonversi pesan ke tiket.
+   - Ajukan komplain di portal Member (`/komplain`), tangani di panel **CS & Sales** (`/login` -> `cs` / `cs123`), perbarui status **Sales Pipeline** (`/cs/pipeline`), serta tunjukkan **Otomatisasi CRM** (`/owner/otomatisasi`), **Kelola Staff** (`/owner/staff`), dan **Log Aktivitas** (`/owner/log-aktivitas`).

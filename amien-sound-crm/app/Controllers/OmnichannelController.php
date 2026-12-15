@@ -17,12 +17,20 @@ class OmnichannelController extends BaseController
         return $key;
     }
 
+    /**
+     * Resolve active logged-in member ID consistently even for pre-existing sessions.
+     */
+    private function resolveMemberId(): ?int
+    {
+        $memberId = (int) (session()->get('member_id') ?? 0);
+
+        return $memberId > 0 ? $memberId : null;
+    }
+
     public function kontak(): string
     {
-        $member = null;
-        if (session()->get('member_logged_in') && session()->get('member_id')) {
-            $member = (new \App\Models\MemberModel())->find((int) session()->get('member_id'));
-        }
+        $memberId = $this->resolveMemberId();
+        $member = $memberId ? (new \App\Models\MemberModel())->find($memberId) : null;
 
         $key = $this->resolveChatSessionKey();
         $recentLiveChats = (new OmnichannelMessageModel())->getLiveChatThread(
@@ -42,7 +50,7 @@ class OmnichannelController extends BaseController
 
     public function kirimKontak()
     {
-        $memberId = session()->get('member_logged_in') ? (int) session()->get('member_id') : null;
+        $memberId = $this->resolveMemberId();
 
         $res = (new OmnichannelService())->captureIncoming([
             'member_id'     => $memberId,
@@ -60,7 +68,7 @@ class OmnichannelController extends BaseController
 
     public function pollLiveChat()
     {
-        $memberId = session()->get('member_logged_in') ? (int) session()->get('member_id') : null;
+        $memberId = $this->resolveMemberId();
         $key      = $this->resolveChatSessionKey();
         $rows     = (new OmnichannelMessageModel())->getLiveChatThread($memberId, $key, 30);
 
@@ -79,7 +87,7 @@ class OmnichannelController extends BaseController
 
     public function kirimLiveChat()
     {
-        $memberId = session()->get('member_logged_in') ? (int) session()->get('member_id') : null;
+        $memberId = $this->resolveMemberId();
         $key      = $this->resolveChatSessionKey();
 
         $nama  = trim((string) $this->request->getPost('nama'));

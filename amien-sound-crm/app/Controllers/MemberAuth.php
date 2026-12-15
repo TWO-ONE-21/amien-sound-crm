@@ -49,10 +49,11 @@ class MemberAuth extends BaseController
 
         session()->regenerate(true);
         session()->set([
-            'member_id'       => (int) $member['id'],
-            'member_nama'     => $member['nama'],
-            'member_username' => $member['username'] ?? '',
-            'member_email'    => $member['email'],
+            'member_logged_in' => true,
+            'member_id'        => (int) $member['id'],
+            'member_nama'      => $member['nama'],
+            'member_username'  => $member['username'] ?? '',
+            'member_email'     => $member['email'],
         ]);
 
         ActivityLogger::record(
@@ -111,7 +112,7 @@ class MemberAuth extends BaseController
                 ['actor_type' => 'member', 'actor_id' => (int) session('member_id'), 'actor_name' => (string) session('member_nama'), 'actor_role' => 'member']
             );
         }
-        session()->remove(['member_id', 'member_nama', 'member_username', 'member_email', 'keranjang', 'kupon', 'tujuan']);
+        session()->remove(['member_logged_in', 'member_id', 'member_nama', 'member_username', 'member_email', 'keranjang', 'kupon', 'tujuan']);
         session()->regenerate(true);
 
         return redirect()->to(site_url('/'))->with('success', 'Anda telah keluar dari akun member.');
