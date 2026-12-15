@@ -82,6 +82,61 @@
                     }, 3500);
                 }
             });
+            Alpine.data('liveChatWidget', () => ({
+                open: false,
+                loading: false,
+                messages: [],
+                nama: <?= json_encode((string) (session('member_nama') ?? ''), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?>,
+                email: <?= json_encode((string) (session('member_email') ?? ''), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?>,
+                pesan: '',
+                pollTimer: null,
+                init() {
+                    this.pollTimer = setInterval(() => {
+                        if (this.open) this.loadChat();
+                    }, 8000);
+                },
+                async loadChat() {
+                    try {
+                        const r = await fetch(<?= json_encode(site_url('live-chat/poll'), JSON_HEX_TAG) ?>);
+                        const d = await r.json();
+                        if (d.ok) this.messages = d.messages || [];
+                    } catch (e) {}
+                },
+                async sendChat() {
+                    if (!this.pesan.trim()) return;
+                    this.loading = true;
+                    try {
+                        const csrfName = document.querySelector('meta[name="csrf-name"]')?.content || 'csrf_test_name';
+                        const csrfHash = document.querySelector('meta[name="csrf-token"]')?.content || '';
+                        const fd = new FormData();
+                        if (csrfHash) fd.append(csrfName, csrfHash);
+                        fd.append('nama', this.nama || 'Pengunjung Web');
+                        fd.append('email', this.email);
+                        fd.append('pesan', this.pesan);
+                        const r = await fetch(<?= json_encode(site_url('live-chat/kirim'), JSON_HEX_TAG) ?>, {
+                            method: 'POST',
+                            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                            body: fd
+                        });
+                        const d = await r.json();
+                        if (d.csrf_hash) {
+                            const meta = document.querySelector('meta[name="csrf-token"]');
+                            if (meta) meta.content = d.csrf_hash;
+                            document.querySelectorAll('input[name="' + csrfName + '"]').forEach(el => { el.value = d.csrf_hash; });
+                        }
+                        if (d.ok) {
+                            this.pesan = '';
+                            await this.loadChat();
+                        } else {
+                            Alpine.store('toast').push(d.message || 'Gagal mengirim pesan', 'error');
+                        }
+                    } catch (e) {
+                        Alpine.store('toast').push('Koneksi gagal saat mengirim chat', 'error');
+                    } finally {
+                        this.loading = false;
+                    }
+                }
+            }));
         });
 
         function salinTeks(teks, label = 'Berhasil disalin') {
@@ -148,57 +203,7 @@
         </template>
     </div>
 
-    <div x-data="{
-            open: false,
-            loading: false,
-            messages: [],
-            nama: '<?= esc(session('member_nama') ?? '', 'js') ?>',
-            email: '<?= esc(session('member_email') ?? '', 'js') ?>',
-            pesan: '',
-            async loadChat() {
-                try {
-                    const r = await fetch('<?= site_url('live-chat/poll') ?>');
-                    const d = await r.json();
-                    if (d.ok) this.messages = d.messages || [];
-                } catch (e) {}
-            },
-            async sendChat() {
-                if (!this.pesan.trim()) return;
-                this.loading = true;
-                try {
-                    const csrfName = document.querySelector('meta[name="csrf-name"]')?.content || 'csrf_test_name';
-                    const csrfHash = document.querySelector('meta[name="csrf-token"]')?.content || '';
-                    const fd = new FormData();
-                    if (csrfHash) fd.append(csrfName, csrfHash);
-                    fd.append('nama', this.nama || 'Pengunjung Web');
-                    fd.append('email', this.email);
-                    fd.append('pesan', this.pesan);
-                    const r = await fetch('<?= site_url('live-chat/kirim') ?>', {
-                        method: 'POST',
-                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
-                        body: fd
-                    });
-                    const d = await r.json();
-                    if (d.csrf_hash) {
-                        const meta = document.querySelector('meta[name="csrf-token"]');
-                        if (meta) meta.content = d.csrf_hash;
-                        document.querySelectorAll('input[name="' + csrfName + '"]').forEach(el => { el.value = d.csrf_hash; });
-                    }
-                    if (d.ok) {
-                        this.pesan = '';
-                        await this.loadChat();
-                    } else {
-                        Alpine.store('toast').push(d.message || 'Gagal mengirim pesan', 'error');
-                    }
-                } catch (e) {
-                    Alpine.store('toast').push('Koneksi gagal saat mengirim chat', 'error');
-                } finally {
-                    this.loading = false;
-                }
-            }
-        }"
-         x-init="setInterval(() => { if (open) loadChat(); }, 8000)"
-         class="fixed bottom-5 right-5 z-40">
+    <div x-data="liveChatWidget()" class="fixed bottom-5 right-5 z-40">
         <div x-cloak x-show="open" x-transition
              class="mb-3 flex w-80 sm:w-96 flex-col overflow-hidden rounded-3xl border border-momo-200 bg-white shadow-2xl dark:border-plum-700 dark:bg-plum-900">
             <div class="flex items-center justify-between bg-gradient-to-r from-momo-600 to-plum-800 px-4 py-3 text-white">
