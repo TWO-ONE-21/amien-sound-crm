@@ -618,7 +618,7 @@ class OwnerController extends BaseController
             'smtp_port'                => (int) ($this->request->getPost('smtp_port') ?: 587),
             'smtp_crypto'              => trim((string) ($this->request->getPost('smtp_crypto') ?: 'tls')),
             'smtp_user'                => trim((string) $this->request->getPost('smtp_user')),
-            'smtp_pass'                => trim((string) $this->request->getPost('smtp_pass')) !== '' ? (string) $this->request->getPost('smtp_pass') : (string) ($oldCfg['smtp_pass'] ?? ''),
+            'smtp_pass'                => ($rawPass = preg_replace('/\s+/', '', (string) $this->request->getPost('smtp_pass'))) !== '' ? $rawPass : (string) ($oldCfg['smtp_pass'] ?? ''),
             'from_name'                => trim((string) ($this->request->getPost('from_name') ?: 'Toko Pancing Amien Sound')),
             'from_email'               => trim((string) ($this->request->getPost('from_email') ?: 'halo@amiensound.id')),
             'last_daily_run'           => (string) ($oldCfg['last_daily_run'] ?? ''),

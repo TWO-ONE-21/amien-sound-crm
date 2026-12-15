@@ -50,15 +50,17 @@ class EmailDispatcher
                 $mailer->clear(true);
                 if ($smtpFromUi) {
                     $mailer->initialize([
-                        'protocol'   => 'smtp',
-                        'SMTPHost'   => (string) $autoCfg['smtp_host'],
-                        'SMTPPort'   => (int) ($autoCfg['smtp_port'] ?? 587),
-                        'SMTPCrypto' => (string) ($autoCfg['smtp_crypto'] ?? 'tls'),
-                        'SMTPUser'   => (string) $autoCfg['smtp_user'],
-                        'SMTPPass'   => (string) $autoCfg['smtp_pass'],
-                        'mailType'   => 'html',
-                        'charset'    => 'utf-8',
-                        'newline'    => "\r\n",
+                        'protocol'    => 'smtp',
+                        'SMTPHost'    => (string) $autoCfg['smtp_host'],
+                        'SMTPPort'    => (int) ($autoCfg['smtp_port'] ?? 587),
+                        'SMTPCrypto'  => (string) ($autoCfg['smtp_crypto'] ?? 'tls'),
+                        'SMTPUser'    => trim((string) $autoCfg['smtp_user']),
+                        'SMTPPass'    => preg_replace('/\s+/', '', (string) $autoCfg['smtp_pass']),
+                        'SMTPTimeout' => 15,
+                        'mailType'    => 'html',
+                        'charset'     => 'utf-8',
+                        'newline'     => "\r\n",
+                        'CRLF'        => "\r\n",
                     ]);
                 }
                 $fromEmail = $smtpFromUi ? (string) ($autoCfg['from_email'] ?: $autoCfg['smtp_user']) : ($emailCfg->fromEmail ?: 'no-reply@amiensound.id');
@@ -67,11 +69,12 @@ class EmailDispatcher
                 $mailer->setTo($toEmail, $toName);
                 $mailer->setSubject($subject);
                 $mailer->setMessage($bodyHtml);
-                if ($mailer->send()) {
+                if ($mailer->send(false)) {
                     $status = 'sent';
                 } else {
                     $status   = 'logged';
-                    $errorMsg = 'SMTP tidak merespons penuh; tersimpan di Outbox Toko.';
+                    $debugTxt = trim(preg_replace('/\s+/', ' ', strip_tags((string) $mailer->printDebugger(['headers']))));
+                    $errorMsg = $debugTxt !== '' ? mb_substr($debugTxt, 0, 500) : 'SMTP gagal merespons; tersimpan di Outbox Toko.';
                 }
             } catch (\Throwable $e) {
                 $status   = 'logged';

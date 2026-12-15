@@ -186,6 +186,11 @@
                         <span class="text-[11px] text-plum-400"><?= esc(date('d M Y H:i', strtotime((string) $lg['created_at']))) ?></span>
                     </summary>
                     <div class="mt-3 rounded-xl border border-momo-100 bg-white p-4 text-xs dark:border-plum-700 dark:bg-plum-900">
+                        <?php if (! empty($lg['error_message'])): ?>
+                            <div class="mb-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[11px] font-semibold text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-200">
+                                <?= esc($lg['error_message']) ?>
+                            </div>
+                        <?php endif ?>
                         <?= $lg['body_html'] ?>
                     </div>
                 </details>
